@@ -1,0 +1,36 @@
+# cargo-deny: run in CI on every push (docs/dependencies.md).
+
+[advisories]
+version = 2
+# Each entry says why it does not reach Waypoint. Recheck with `node tools/osv-check.js` and
+# remove an entry as soon as a fixed version can be taken.
+ignore = [
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5 timing, through opaque-ke and voprf; the OPAQUE suite is Ristretto255 with Argon2, so the flagged code is not on the sign-in path" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono is marked unmaintained (informational, no flaw)" },
+    { id = "RUSTSEC-2026-0592", reason = "url 2.5.8, Url::origin() on nested blob URLs; never called on outside input. 2.5.9 can be taken from 2026-12-04" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek AVX-512 backend only: 4.x needs a nightly compiler and 5.0 needs an explicit cfg or target features; builds use stable with neither" },
+]
+
+[licenses]
+version = 2
+allow = [
+    "AGPL-3.0-only",
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "Zlib",
+]
+# Single crates allowed under a licence that is not allowed in general.
+exceptions = [
+    # Quoted-printable text for email (through lettre). Public-domain-like.
+    { crate = "quoted_printable", allow = ["0BSD"] },
+    # The Mozilla root certificate list (through reqwest and lettre). A data licence.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+]
+
+[bans]
+multiple-versions = "warn"

@@ -1,0 +1,17 @@
+[package]
+name = "waypoint-rootkey"
+description = "Makes and checks the collective's offline root key (kept only on two USB sticks)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+waypoint-core = { path = "../../core" }
+argon2 = "0.5"
+rpassword = "7"
+zeroize = "1"
+base64 = "0.22"
+
+[lints]
+workspace = true

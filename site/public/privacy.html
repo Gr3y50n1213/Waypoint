@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Waypoint privacy policy · waypoint</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>waypoint</span></a>
+<nav><a href="index.html">Home</a> <a href="privacy.html" aria-current="page">Privacy</a> <a href="rules.html">Community rules</a> <a href="terms.html">Terms</a> <a href="health-data.html">Health data</a> <a href="report.html">Report</a> <a href="delete-account.html">Delete your account</a> <a href="costs.html">Costs</a></nav>
+</header>
+<main>
+<h1>Waypoint privacy policy</h1>
+<p>Last updated 16 November 2026. Draft for review, not yet in force. It takes effect on [OWNER: the date it takes effect].</p>
+<p>Waypoint records your workouts on your phone. This page says what Waypoint keeps, where, for how long, who can see it, and what you can do about it. In short: your activities stay on your phone; anything private that goes to a server is locked on your phone first, so the server cannot read it; what you choose to make public can be read by anyone, including the server; and nothing about you is sold, used for ads or tracked.</p>
+<h2>Who is responsible</h2>
+<ul><li>
+Waypoint is run by [OWNER: the operator's full legal name, a person or a company], [OWNER: postal address for legal notices], [OWNER: company registration number, if a company].
+</li><li>
+In data protection law (the EU and UK GDPR), the operator is the "controller" of the personal data the Waypoint servers hold.
+</li><li>
+Contact for anything in this policy: waypoint@example.org [OWNER: confirm this is the address for privacy requests, or give another].
+</li><li>
+Representative in the European Union: [OWNER: name and address of the EU representative under GDPR article 27, or delete this line if the operator is in the EU].
+</li><li>
+Representative in the United Kingdom: [OWNER: name and address of the UK representative, or delete this line if the operator is in the UK].
+</li><li>
+Waypoint has no data protection officer, because the law does not require one for a service of this size. [LAWYER: confirm no DPO is needed, given that health data is handled but the server cannot read most of it.]
+</li></ul>
+<h2>The short version</h2>
+<ul><li>
+You can use Waypoint without an account. Then nothing about you reaches any server.
+</li><li>
+With an account, your activities, routes, heart rate, private profile, followers-only posts and messages are locked on your phone before they are sent. The server keeps scrambled data it has no key for.
+</li><li>
+What you make public (a public profile, public post, public route, segment time or public event) can be read by anyone, including the server, the person who runs it, and Cloudflare, which carries the connection.
+</li><li>
+No ads, no analytics, no tracking, no selling of data.
+</li></ul>
+<h2>What stays on your phone</h2>
+<ul><li>
+Your activities: routes, times, distances, heart rate, cadence, power, notes, photos you add, and how hard you said a workout was.
+</li><li>
+Your body details, if you give them: weight, year of birth, sex, and maximum and resting heart rate. They are used for calories, heart-rate zones and training load.
+</li><li>
+Your privacy zones and the private start areas Waypoint makes for you, settings, the sensors you paired, offline maps and your keys.
+</li><li>
+Everything Waypoint works out from them, such as training load, records, medals, goals and zones. It is worked out on your phone.
+</li><li>
+This is stored encrypted on your phone. Nobody who runs Waypoint can see it. It leaves the phone only if you back it up or share it, as described below.
+</li></ul>
+<h2>What is locked before it leaves your phone</h2>
+<p>If you make an account, these are sent only in locked form. Only your own devices, or the people you chose, hold the keys. The server, its host and Cloudflare cannot read them, and we cannot unlock them for anyone, including the police.</p>
+<ul><li>
+The backup of your activities, routes, strength routines and activity details, and of your privacy zones and private start areas (these follow your health data choice, below).
+</li><li>
+Posts, comments, photos and videos you share with your followers or a club, and your messages.
+</li><li>
+The bio, photo, cover and medals of a private profile, and the name and description of a private club.
+</li><li>
+Live share: where you are while you record, for the people you chose.
+</li><li>
+Your follow list in your backup.
+</li></ul>
+<p>What the server still sees about locked items: that they exist, when they were sent, roughly how big they are (sizes are padded, so they say little), what kind of item each backup is, and a number that goes up each time you change one.</p>
+<h2>What the server can read</h2>
+<p>The server, the person who runs it, and Cloudflare (which carries the connection) can read the following.</p>
+<ul><li>
+Your username and display name. They are public, so others can find you.
+</li><li>
+When your account was made, and your public keys, which let others check that messages really come from you.
+</li><li>
+A public profile's bio, photo and cover, and the medals you chose to show. Whether your profile is public, and whether people can find it in search. Profiles start private and not findable.
+</li><li>
+Anything you make public: public posts with everything in them (route, heart rate, distance, times, words, photos and videos), comments on public posts, public routes, segments you draw, segment times (the time, the day and the name you chose), challenge entries, and public clubs and events. A public post's photos are locked, but the key travels inside the public post, so anyone who can read the post can open them.
+</li><li>
+Who you follow and who follows you, and who you blocked. A newer way of following, in which the server cannot see who follows whom, is being introduced. This policy will be updated when it is in use for everyone.
+</li><li>
+Which clubs and conversations you are in, who cheered which post, when messages are sent (not what they say), and who you chose to watch a live share (not where you are).
+</li><li>
+The notifications kept for you (for example "someone cheered your post"): the newest 1,000.
+</li><li>
+For each signed-in device: the name you gave it, when it signed in and was last seen, and how it signed in (password, passkey, pairing or device key). For each passkey: its public part, the name you gave it, and when it was made and last used.
+</li><li>
+If you turn on notifications: the push token or push address of that phone.
+</li><li>
+An email address, only if you add one. It is never shown to anyone. [NEEDS CODE: the app has no screen to add an email address yet; server/src/email.rs exists. Remove this line if the feature will not ship.]
+</li><li>
+Reports, as described under "Reports, moderation and automatic checks".
+</li><li>
+A public record of account keys (the "ledger"), described under "How long things are kept".
+</li></ul>
+<p>Your password is never sent to the server in any form it could use. Waypoint signs in with a method (OPAQUE) in which the server never learns your password.</p>
+<h2>Your internet address</h2>
+<ul><li>
+The server sees your internet (IP) address while you are connected, as any website does. Cloudflare sees it too.
+</li><li>
+The server never writes addresses to disk or to its logs. It holds them only in its memory, to stop one address flooding the server: a count of requests per minute; of costly requests (new map squares, path data, pairing a device, chat requests) per hour; and of new accounts per day.
+</li><li>
+Each count is dropped once its time window has passed, so an address is held for at most one day, and everything is forgotten whenever the server restarts. [NEEDS CODE: today the server starts a fresh count when the window passes, but drops the entry itself only when 100,000 addresses are held or the server restarts (server/src/ratelimit.rs). Add a sweep of expired entries before this sentence is true.]
+</li><li>
+If you use a VPN or Tor, the server sees that address instead.
+</li><li>
+When you download maps or path data, the server learns which area you asked for, together with your address, while it answers. It does not keep this, and maps need no account. The server fetches map pictures from public sources itself; those sources see the server, never you.
+</li></ul>
+<h2>Health Connect</h2>
+<p>Only if you turn it on, on Android.</p>
+<ul><li>
+Waypoint reads workouts, their routes, heart rate and distance from Health Connect, to add workouts recorded by other apps (such as Fitbit or Samsung Health) to your Waypoint log. Only the last 30 days, and only the workouts you choose.
+</li><li>
+Waypoint writes your own recordings to Health Connect, with their heart rate and distance, only if you turn on Save to Health Connect. Routes are written only if you allow that separately.
+</li><li>
+What Waypoint reads from Health Connect is kept on your phone like your own recordings, and locked before any backup. It is used only to show your workouts to you, and to the people you choose when you share an activity. It is never sold, never used for ads, and never given to anyone else.
+</li><li>
+Waypoint's use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.
+</li><li>
+You can turn it off at any time in Health Connect, under App permissions. Workouts already added stay in your Waypoint log until you delete them.
+</li></ul>
+<h2>Location, sensors and the camera</h2>
+<ul><li>
+Location is used while you record, and to show where you are on the map. Waypoint does not ask for location in the background and does not follow you at other times.
+</li><li>
+Before a route is shared, the parts inside your privacy zones, and around its start and end, are removed on your phone. Where a route starts or ends outside any zone, Waypoint makes a private area there by itself and hides the same circle around it every time, so routes from one place do not each give away a different gap. A zone where you start most, such as home, is still the strongest choice. Hundreds of routes from exactly the same spot can still narrow a place down to tens of metres, by where they leave the circle. With health backup off, each of your phones keeps its own areas, so one place can get two different gaps. You can see and forget the areas made for you on the privacy zones page.
+</li><li>
+Bluetooth sensors, such as heart-rate straps, watches that share heart rate, footpods, bike sensors and smart treadmills, connect straight to your phone. Their readings go into your activity. Bluetooth is never used to find your location.
+</li><li>
+Physical activity access lets Waypoint count your steps while you record, for cadence. On Android 14 and newer it is also needed to record indoors, because Android runs an indoor recording as a workout.
+</li><li>
+The camera is used only to scan a code when you link a device. Photos and videos you add to a post come from the system photo picker, and their location and camera details are removed on your phone before they are sent.
+</li></ul>
+<h2>Notifications</h2>
+<ul><li>
+On phones with Google Play, the Google Play version of Waypoint can be woken at once through Google's push service (Firebase Cloud Messaging). The wake-up carries nothing about you: no names, no words, no account. Google learns that a phone was woken, and handles the push token under its own terms.
+</li><li>
+If you use a UnifiedPush app such as ntfy instead, its server sees only that something changed. You choose that server.
+</li><li>
+Without either, the app checks for news about every 15 minutes. The F-Droid version contains no Google code at all.
+</li></ul>
+<h2>Health data and your consent</h2>
+<ul><li>
+Heart rate, effort, body details and workouts can reveal things about your health. The law treats this as sensitive: "special category" data under the GDPR, and "consumer health data" under some US state laws.
+</li><li>
+On your phone, Waypoint uses it only for you.
+</li><li>
+Waypoint asks for your explicit consent before it backs up health data (your activities, with their routes, heart rate and details) in locked form, and you can withdraw it at any time in Settings, Your data. Until you answer, it stays on your phone. Withdrawing stops new backups of that data and deletes the locked copies of it on the server; your phones keep their own copies. [LAWYER: confirm whether locked data the server cannot read needs article 9 consent; this draft takes the cautious answer, yes.]
+</li><li>
+Making an activity public when it contains heart rate or other health data is your choice, one activity at a time. The app tells you first that anyone, including the server, can then read it. [NEEDS CODE: the one-time note before the first public activity with heart rate.] [LAWYER: check whether article 9(2)(e), data manifestly made public by the person, applies here alongside consent.]
+</li><li>
+For people in Washington State and other US states with health data laws, our separate Consumer Health Data Privacy Policy on the website says more.
+</li></ul>
+<h2>Why we use your data, and the legal basis</h2>
+<p>The EU and UK GDPR require a legal basis for each use. [LAWYER: confirm each basis.]</p>
+<ul><li>
+To run your account, back up your activities, sync your devices, and deliver posts, messages, follows, clubs, events, segments and live share as you ask: because it is needed for the service you signed up for (contract, GDPR article 6(1)(b)).
+</li><li>
+To back up health data in locked form, and to read from or write to Health Connect: your explicit consent (articles 6(1)(a) and 9(2)(a)). You can withdraw it at any time; this does not affect what was done before.
+</li><li>
+To send notifications to your phone, and to keep an email address you add: needed for the service you turned on (article 6(1)(b)).
+</li><li>
+To keep the service safe (limits per internet address, a small puzzle the phone solves at sign-up, lower limits for new accounts, reports, blocking, moderation and appeals): our legitimate interest, and yours, in a service free of abuse (article 6(1)(f)).
+</li><li>
+To keep the public record of account keys (the ledger) after an account is deleted: our legitimate interest, and that of every member, in a record no server can quietly change, so nobody can swap someone's keys and read their messages (article 6(1)(f)). The entry holds no username and no content.
+</li><li>
+To keep server backups for a short time, so data can be restored after a failure: legitimate interest (article 6(1)(f)).
+</li><li>
+To meet legal duties, such as reporting child sexual abuse material or answering a valid court order: legal obligation (article 6(1)(c)).
+</li></ul>
+<p>Giving data is up to you. You need a username and password to make an account; without an account, Waypoint works on your phone only. Everything else is optional. Where we rely on legitimate interest, you can object, and we will stop unless the reason to continue outweighs yours, or we need the data for a legal claim.</p>
+<h2>How long things are kept</h2>
+<ul><li>
+On your phone: until you delete it, use Delete data on this phone, or uninstall the app.
+</li><li>
+Your account, backups, profile, posts, comments, photos, follows, club memberships and everything else listed above: until you delete them or delete your account.
+</li><li>
+Messages: until everyone in the conversation has deleted them, or the sender's account is deleted.
+</li><li>
+Photos and videos uploaded for a post that never arrived: one day.
+</li><li>
+Live share: deleted when you stop it, or after 12 hours without an update.
+</li><li>
+Signed-in devices: until you sign that device out or remove it, or until its sign-in runs out 30 days after it signed in.
+</li><li>
+Push tokens and push addresses: until that device signs out, or the push service says the token is no longer valid.
+</li><li>
+Email confirmation codes: kept only in scrambled form, valid for 15 minutes.
+</li><li>
+Notifications: the newest 1,000 for each account.
+</li><li>
+Internet addresses: in memory only, at most one day, as above.
+</li><li>
+Reports, warnings ("strikes"), appeals and the moderation log: see "Reports, moderation and automatic checks".
+</li><li>
+Server backups: a daily copy is kept for 14 days on the server computer, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. [OWNER: confirm whether off-site backups are switched on; if not, say 14 days.]
+</li><li>
+The ledger: a public record of account changes, so no server can quietly swap someone's keys. For each account it holds a random account number, its public keys, a scrambled stand-in for the username (never the username itself) and the day of each change. It is kept after you delete your account, because a record that could be edited would prove nothing. Deleting adds a "deleted" line and frees your username.
+</li><li>
+Signed decisions to hide or show a public item: kept, so no server can quietly undo one. They name the item, not a person.
+</li></ul>
+<h2>Who else handles your data</h2>
+<p>We do not sell or share your data. A few companies handle it for us, under terms that let them use it only to provide their service ("processors"). [OWNER: confirm each one, and that its data processing terms are accepted.]</p>
+<ul><li>
+Cloudflare: carries every connection between your phone and the Waypoint server. [OWNER: say whether Cloudflare also hosts this website.] It sees what the server sees, and nothing more: it cannot read what is locked.
+</li><li>
+Google, through Firebase Cloud Messaging: only for the Google Play version, and only if you get instant notifications through Google. It receives the push token and the wake-up, nothing else.
+</li><li>
+[OWNER: the off-site backup storage, for example Cloudflare R2, and the country it is in; or delete this line]: holds the daily backup, locked with a key it does not have.
+</li><li>
+[OWNER: the email provider, if email confirmation is switched on; or delete this line]: sends the code that confirms your email address.
+</li><li>
+The server itself runs on a computer controlled by the operator, in [OWNER: the country where the server and its backups are].
+</li></ul>
+<p>Others who may see data are not our processors, and act on your choice: your passkey provider (such as your phone's password manager), a UnifiedPush server you chose, Health Connect on your phone, and the people you share with.</p>
+<h2>Data sent to other countries</h2>
+<ul><li>
+Cloudflare's network carries connections through data centres around the world, usually the one nearest you and the one nearest the server. Google's push service runs in the United States and elsewhere.
+</li><li>
+Where data leaves the EU, the EEA or the UK, we rely on [LAWYER: the transfer tool for each processor, such as the EU-US Data Privacy Framework, an adequacy decision, or standard contractual clauses]. You can ask us for a copy of these safeguards.
+</li></ul>
+<h2>Your rights</h2>
+<p>Wherever you live, you can:</p>
+<ul><li>
+see the data we hold about you, and get a copy in a form you can use elsewhere (access and portability);
+</li><li>
+correct it (most of it you can change in the app);
+</li><li>
+delete it (see "Deleting your data");
+</li><li>
+object to uses based on legitimate interest, and ask us to limit what we do with your data while a question is sorted out;
+</li><li>
+withdraw consent at any time, without affecting what was done before;
+</li><li>
+not be subject to a decision based only on automatic processing that significantly affects you (see "Reports, moderation and automatic checks"). Waypoint decides reports and appeals only by automatic processing. No person looks at them. [LAWYER: whether GDPR article 22 requires a person to look on request for an automatic hide, strike or suspension; if so, this line must change.]
+</li><li>
+complain to a data protection authority, where you live or work, or to [OWNER: the supervisory authority of the operator's country, with its website]. We would like the chance to help first.
+</li></ul>
+<p>How to use them:</p>
+<ul><li>
+In the app: export your activities (You, Your data, Export), change your profile, delete your account.
+</li><li>
+A copy of what the server holds about you: in the app, You, Settings, Download what the server holds. It includes what moderation decided about your things, your warnings and appeals, and how your own reports were judged. Locked items come out locked, for your phone to open. While a child-safety report about something of yours is still open, that item is left out until the hold ends. [LAWYER: confirm this restriction of the right of access.] It also has your ledger entries and the list of your photos and videos; the pictures themselves stay on your phone and can each be fetched again.
+</li><li>
+By email, to the contact address above. To protect your account, we act only on a request we can tie to the account: one sent from the verified email address on the account, or confirmed by signing in to the app.
+</li><li>
+We answer within one month. If a request is complex, we may take up to two more months, and we will tell you why within the first month. Where a US state law sets its own deadline, we keep to whichever is shorter.
+</li><li>
+It is free, and we do not treat you differently for using your rights.
+</li></ul>
+<h2>Deleting your data</h2>
+<ul><li>
+On your phone: You, Settings (the gear), Delete data on this phone.
+</li><li>
+On the server: You, Settings, Account, Delete account. This removes your account and everything the server holds for it, apart from what is listed on the website's Delete your account page (for example the ledger entry). Server backups age out within 30 days.
+</li><li>
+Workouts Waypoint saved to Health Connect stay there until you delete them in Health Connect.
+</li><li>
+No longer have the app? Install Waypoint on any Android phone, sign in with your username and password, and delete the account there. Or write to the contact address from the verified email address on your account. We cannot delete an account on the word of someone we cannot tie to it, because anyone could then delete anyone's account. The website's Delete your account page says more.
+</li></ul>
+<h2>Reports, moderation and automatic checks</h2>
+<ul><li>
+Anyone signed in can report a post, comment, message, profile, club, event, segment, segment time, route or challenge. Anyone, with or without an account, can send a notice about illegal content through the Report page on the website.
+</li><li>
+A report keeps what was reported, the reason, when, who sent it, and how much it counted. It carries no words of the reporter's own and nothing of what they saw: the reporter only picks a reason. Once a report is settled (when the time to appeal is over, or after 90 days at most), it no longer says who sent it. Nothing about where anyone was or which device they used.
+</li><li>
+Weighted reports (on unless the server's operator switches them off): each report counts according to how long the reporter has been a member and how often their reports were upheld. When enough reports add up, something shared is blurred for everyone; with more, from at least three members, it is hidden and its poster gets a warning ("strike"). Strikes stop counting after 90 days. Several active strikes limit posting for a time, or suspend the account. This is an automatic decision, and no person at Waypoint reviews it. You are told which rule applied and how it was decided, and you can appeal once within 30 days, also while your account is suspended. An appeal is a second automatic count that uses only the reports of long-standing members; if it comes out low, the item is put back and the strike is cleared. Reporters are told whether their report led to anything, never who else reported. [LAWYER: GDPR article 22 may require a person on request.]
+</li><li>
+Child-safety reports are never decided by scores. A qualifying report hides the item at once and holds it as evidence. The server sends it to the authorities itself. No person opens or looks at it. Holds cover posts, comments and profile photos: a held profile's photos and bio are taken down at once and kept sealed. Messages are locked so that the server cannot see them; reporting one stops that person messaging you. [NEEDS CODE: the automatic report to the authorities.] If you delete your own post while someone else's comment under it is held, the post goes and the held comment alone is kept, sealed, until the hold ends. [LAWYER: ADR 0029 open points on 18 U.S.C. 2258A and false reports.]
+</li><li>
+Notices from the website (intimate images, copyright, illegal content) act automatically when they are complete. No person reads them. An intimate-image notice removes the item within 48 hours. A copyright notice removes it, and it is put back after the waiting period if the poster sends a counter-notice, unless the sender says they have gone to court. [NEEDS CODE: the website notice form and its automatic handling.]
+</li><li>
+Hidden public photos posted again: when a public post is hidden after reports, the server opens its photos once and keeps only a short fingerprint of each (64 bits, which cannot be turned back into the picture) for up to a year. A new public post with a photo that is nearly the same is blurred for everyone. Photos shared with followers or a club are never opened.
+</li><li>
+The photo check on your phone: before you post, your phone checks your photos for nudity and graphic violence and, if it finds any, suggests marking the post sensitive. When you view a post, your phone checks its photos for nudity and blurs them on your screen only. No photo and no score leaves your phone. When you report a post for sexual content or violence, your phone sends only a yes or no with the report. That can add only a little to the report's weight, never enough to blur or hide anything on its own.
+</li><li>
+How long: a report is settled when its time for a second look is over (90 days at most, longer only while a child-safety hold runs; a confirmed hold runs one year after it was confirmed, as the law requires, and then ends), and from then on it no longer says who sent it; it is deleted 12 months after that. The moderation log is deleted after 24 months, except for anything still held as evidence. Strikes and appeals are kept while the account exists. The server deletes all of these by itself every hour.
+</li><li>
+If you delete your account, reports you made stay with your name removed. Reports about your items, and the moderation log, stay for the times above.
+</li><li>
+Material reported as child sexual abuse is kept as evidence, sealed, for one year or as long as the law requires, even if the account behind it is deleted. The server reports it to the authorities and hands the sealed copy over only to a valid legal order, without anyone opening it. [NEEDS CODE: the automatic report to the authorities, which needs the operator's registration with them.]
+</li></ul>
+<h2>Children</h2>
+<ul><li>
+Waypoint is not for children under 13. Where the law of the country your phone is set to asks for an older age to agree to an online service on your own (14, 15 or 16 in some European countries), that age applies. [OWNER: confirm these minimum ages, or choose 18 and over.]
+</li><li>
+At sign-up, the app asks for your year of birth and checks it on the phone only. The year is not sent or kept.
+</li><li>
+If we learn that an account belongs to a child under the minimum age, we delete it and its data. If you think a child is using Waypoint, write to the contact address.
+</li></ul>
+<h2>For people in California and other US states</h2>
+<ul><li>
+Waypoint collects the kinds of data described above: identifiers (username, push tokens, and an email address if you add one), what you post publicly (which can include precise location and fitness data), and your requests to the server (with internet addresses held briefly in memory).
+</li><li>
+Sources: you, and your phone.
+</li><li>
+Purposes: running the service you asked for, keeping it safe, and meeting legal duties.
+</li><li>
+We do not sell personal information or share it for targeted advertising, and never have. We use sensitive personal information only to provide the service you asked for.
+</li><li>
+You can ask to know, correct or delete your data, as described above, and we will not treat you differently for doing so. Someone you authorise can ask for you, with your signed permission.
+</li><li>
+[LAWYER: the CCPA likely does not apply below its thresholds; this section is kept as good practice. Check the wording against other state laws.]
+</li></ul>
+<h2>What Waypoint never does</h2>
+<ul><li>
+No ads, no analytics, no tracking and no third-party crash reporting.
+</li><li>
+No selling, renting or trading of your data, and no sharing with data brokers.
+</li><li>
+No locating people from their internet address, and no geofencing around any place.
+</li><li>
+Activities start as Only you. You choose who sees each one, and the start and end of every shared route are hidden.
+</li></ul>
+<h2>Changes</h2>
+<p>When this policy changes, the date at the top changes. The app tells you about anything important before it takes effect. Earlier versions stay readable in Waypoint's public source code at [OWNER: the source repository address].</p>
+<h2>Contact</h2>
+<p>Questions about your data, or a request about it: waypoint@example.org [OWNER: confirm].</p>
+<p>Post: [OWNER: postal address for legal notices].</p>
+</main>
+<footer>
+<p>Waypoint is free and open source (AGPL-3.0). No ads, no tracking, no cookies on this site.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# Draft build recipe for F-Droid's fdroiddata repository (docs/fdroid.md). Submit it once the
+# repository is public (plan-to-launch.md phase H) and tag the release as v<versionName>.
+# Versions here match this computer's builds on 2026-11-27: Flutter 3.47.9, Rust 1.96.0,
+# NDK 28.2.13676358.
+Categories:
+  - Sports & Health
+License: AGPL-3.0-only
+SourceCode: https://github.com/Gr3y50n1213/Waypoint
+IssueTracker: https://github.com/Gr3y50n1213/Waypoint/issues
+
+AutoName: Waypoint
+
+RepoType: git
+Repo: https://github.com/Gr3y50n1213/Waypoint.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y curl build-essential
+    output: build/app/outputs/flutter-apk/app-fdroid-release.apk
+    srclibs:
+      - flutter@3.47.9
+    prebuild:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+    scanignore:
+      - app/.pub-cache
+    scandelete:
+      - app/.pub-cache
+    build:
+      - curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.96.0
+        --target aarch64-linux-android,armv7-linux-androideabi
+      - source $HOME/.cargo/env
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - export WAYPOINT_UNSIGNED=1
+      - $$flutter$$/bin/flutter build apk --release --flavor fdroid
+        --dart-define=WAYPOINT_SERVER=https://waypoint.example.org
+    ndk: 28.2.13676358
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1

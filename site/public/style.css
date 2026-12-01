@@ -1,0 +1,72 @@
+/* The Waypoint website: the brand's ink, paper and Moss (docs/brand.md), the phone's own font. */
+:root {
+  --ink: #121212;
+  --muted: #4a4f4c;
+  --paper: #f5f5f2;
+  --card: #ffffff;
+  --line: #dcdcd6;
+  --accent: #327659;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1f3f2;
+    --muted: #b4bbb8;
+    --paper: #0b0d0b;
+    --card: #1a1e1c;
+    --line: #323936;
+    --accent: #8bc6ac;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header, main, footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.brand img { color: var(--ink); }
+nav { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a[aria-current="page"], nav a:hover { color: var(--accent); }
+main { padding-block: 12px 40px; }
+h1 { font-size: 36px; line-height: 1.15; margin: 16px 0 12px; text-wrap: balance; }
+h2 { font-size: 22px; margin: 32px 0 8px; }
+h3 { font-size: 18px; margin: 24px 0 6px; }
+p, li { color: var(--ink); }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+a { color: var(--accent); }
+code { font-size: 0.9em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; }
+strong { font-weight: 700; }
+footer { border-top: 1px solid var(--line); padding-block: 20px 40px; color: var(--muted); font-size: 14px; }
+footer p { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; }

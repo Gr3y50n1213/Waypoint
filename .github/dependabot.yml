@@ -1,0 +1,24 @@
+# Weekly pull requests for newer versions. A new version is taken only after it is at least two
+# weeks old and the full check passes (CONTRIBUTING.md).
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 14 }
+  - package-ecosystem: pub
+    directory: /app
+    schedule: { interval: weekly }
+    cooldown: { default-days: 14 }
+  - package-ecosystem: gradle
+    directory: /app/android
+    schedule: { interval: weekly }
+    cooldown: { default-days: 14 }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 14 }
+  - package-ecosystem: docker
+    directory: /deploy
+    schedule: { interval: weekly }
+    cooldown: { default-days: 14 }

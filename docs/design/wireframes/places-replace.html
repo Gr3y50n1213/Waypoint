@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places Copy Fix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&display=swap">
+<style>
+/* Page chrome tokens follow the viewer's theme. Phone frames carry the app's own Moss palette
+   (wp_palette.dart, hue 154) and are forced light or dark per frame. */
+:root { --page: #EEF0EE; --card: #FFFFFF; --text: #151A17; --sub: #4D5650; --line: #D3D9D5; --pin: #2B6A4E; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #0E110F; --card: #171B18; --text: #EBEFEC; --sub: #A9B2AC; --line: #2C332E; --pin: #8FD1B0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #0E110F; --card: #171B18; --text: #EBEFEC; --sub: #A9B2AC; --line: #2C332E; --pin: #8FD1B0; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: "Roboto Flex", Roboto, system-ui, sans-serif; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+main { max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; }
+p { margin: 0 0 10px; max-width: 68ch; }
+.lead { color: var(--sub); font-size: 16px; }
+section { margin-top: 48px; }
+.row { display: flex; flex-wrap: wrap; gap: 32px 28px; justify-content: center; margin: 22px 0 12px; }
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; max-width: 320px; }
+figcaption span { display: block; font-weight: 400; color: var(--sub); font-size: 12.5px; }
+.qs { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; max-width: 900px; }
+.qs li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+.qs b { color: var(--pin); }
+
+.phone {
+  --bg: hsl(154 10% 94%); --s1: #FFFFFF; --s2: hsl(154 12% 92%); --s3: hsl(154 12% 88%);
+  --ink: hsl(154 10% 7%); --mut: hsl(154 6% 32%); --ol: hsl(154 7% 46%); --ols: hsl(154 8% 86%);
+  --pri: hsl(154 40% 29%); --onpri: #FFFFFF; --pc: hsl(154 40% 87%); --onpc: hsl(154 40% 14%);
+  --warn: hsl(38 90% 88%); --onwarn: hsl(30 70% 16%);
+  width: 320px; max-width: 100%; height: 680px; border-radius: 38px; padding: 9px; background: #1A1D1B;
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 18px 40px -18px rgba(0,0,0,.45);
+}
+.phone.dark {
+  --bg: hsl(154 8% 4%); --s1: hsl(154 8% 11%); --s2: hsl(154 8% 14%); --s3: hsl(154 7% 19%);
+  --ink: hsl(154 6% 95%); --mut: hsl(154 5% 72%); --ol: hsl(154 6% 52%); --ols: hsl(154 7% 21%);
+  --pri: hsl(154 34% 66%); --onpri: hsl(154 40% 10%); --pc: hsl(154 30% 26%); --onpc: hsl(154 40% 92%);
+  --warn: hsl(34 40% 20%); --onwarn: hsl(38 80% 88%);
+  background: #000;
+}
+.scr { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--ink); font-size: 13px; line-height: 1.35; display: flex; flex-direction: column; }
+.sb { height: 26px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 11px; font-weight: 600; }
+.sb i { width: 54px; height: 9px; border-radius: 5px; background: currentColor; opacity: .18; }
+.top { display: flex; align-items: center; gap: 10px; padding: 6px 12px 8px; flex: none; }
+.ib { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; background: var(--s1); border: 1px solid var(--ols); flex: none; }
+.ic { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ttl { font-size: 20px; font-weight: 750; letter-spacing: -.01em; flex: 1; min-width: 0; }
+.body { flex: 1; overflow: hidden; padding: 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin-top: 4px; }
+.mut { color: var(--mut); }
+.small { font-size: 12px; color: var(--mut); }
+.notice { background: var(--warn); color: var(--onwarn); border-radius: 16px; padding: 12px; display: flex; gap: 10px; }
+.notice b { display: block; font-size: 14px; margin-bottom: 2px; }
+.notice .act { margin-top: 10px; display: inline-flex; height: 36px; align-items: center; padding: 0 14px; border-radius: 18px; border: 1px solid currentColor; font-weight: 700; font-size: 13px; }
+.seg { display: flex; gap: 3px; flex: none; }
+.seg div { flex: 1; height: 36px; display: grid; place-items: center; background: var(--s2); font-weight: 700; font-size: 12px; border-radius: 6px; }
+.seg div:first-child { border-radius: 18px 6px 6px 18px; }
+.seg div:last-child { border-radius: 6px 18px 18px 6px; }
+.seg div.on { background: var(--pri); color: var(--onpri); border-radius: 18px; }
+.map { height: 120px; border-radius: 14px; background: var(--s2); position: relative; overflow: hidden; flex: none; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.li { display: flex; align-items: center; gap: 10px; padding: 6px 2px; border-bottom: 1px solid var(--ols); }
+.li .tx { flex: 1; min-width: 0; }
+.li .tx b { display: block; font-size: 14px; }
+.li .tx span { font-size: 12px; color: var(--mut); }
+.btn { height: 40px; border-radius: 20px; display: inline-grid; place-items: center; font-weight: 700; font-size: 13.5px; padding: 0 16px; }
+.btn.pri { background: var(--pri); color: var(--onpri); }
+.btn.txt { color: var(--pri); padding: 0 10px; }
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.42); }
+.dialog { position: absolute; left: 18px; right: 18px; top: 170px; background: var(--s1); border-radius: 28px; padding: 22px 20px 14px; }
+.dialog h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.dialog p { font-size: 13.5px; color: var(--mut); margin: 0 0 8px; }
+.dialog .acts { display: flex; justify-content: flex-end; gap: 4px; margin-top: 12px; }
+.snack { position: absolute; left: 12px; right: 12px; bottom: 92px; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.snack .tx { flex: 1; }
+.snack b { color: color-mix(in srgb, var(--pri) 55%, var(--bg)); font-size: 13px; }
+.share { background: var(--s1); border: 1px solid var(--ols); border-radius: 20px; padding: 12px; }
+.trk { height: 150px; border-radius: 12px; background: var(--s2); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="area" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 2.6"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/></symbol>
+    <symbol id="del" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></symbol>
+  </defs>
+</svg>
+<main>
+<h1>A way out when your places copy cannot be opened</h1>
+<p class="lead">Mock-up for the follow-up in ADR 0032. When the copy of your zones and areas in your locked backup cannot be opened (damaged, changed by someone else, or too big for this app), Waypoint already stops every share until it can, so nothing private leaks. Today there is no way to fix it from the app. This adds one, built only from parts the app already has (the notice banner, the confirm dialog and a snackbar). Android shown; the iPhone version uses the native alert in the same structure. Nothing here is built yet.</p>
+
+<section>
+<h2>1. You find out, and you fix it</h2>
+<div class="row">
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><div class="ttl">Privacy zones</div></div>
+      <div class="body">
+        <div class="notice">
+          <svg class="ic"><use href="#warn"/></svg>
+          <div>
+            <b>Sharing is paused</b>
+            The copy of your places in your backup could not be opened, so nothing is shared until it is fixed. The zones on this phone are fine.
+            <div class="act">Use this phone's list</div>
+          </div>
+        </div>
+        <div class="lbl">Start and end of every route</div>
+        <div class="seg"><div>Off</div><div>200 m</div><div class="on">400 m</div><div>800 m</div></div>
+        <div class="lbl">Your zones and areas</div>
+        <div class="map"><svg viewBox="0 0 280 120"><circle cx="96" cy="62" r="30" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="196" cy="48" r="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" opacity=".45"/></svg></div>
+        <div class="li"><svg class="ic"><use href="#lock"/></svg><div class="tx"><b>Home</b><span>400 m around the place</span></div><svg class="ic"><use href="#edit"/></svg><svg class="ic"><use href="#del"/></svg></div>
+        <div class="li"><svg class="ic"><use href="#area"/></svg><div class="tx"><b>Area 1</b><span>Made 21 Nov, hides 450 m around</span></div><span class="btn txt">Forget</span></div>
+      </div>
+    </div></div>
+    <figcaption>Privacy zones, only while it is paused<span>A warning banner at the top of the page. It goes away by itself if the copy opens at a later sync.</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone dark"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><div class="ttl">Privacy zones</div></div>
+      <div class="body" style="opacity:.6">
+        <div class="notice" style="height:150px"></div>
+        <div class="map"></div>
+      </div>
+      <div class="scrim"></div>
+      <div class="dialog">
+        <h3>Replace your backup's copy?</h3>
+        <p>Your backup gets the zones and areas on this phone. Your other phones keep their own and add them back at their next sync. Until then, a zone added on another phone since this one last synced does not hide anything you share from here.</p>
+        <p>The copy that could not be opened is not read, so anything that was only in it is lost.</p>
+        <div class="acts"><span class="btn txt">Cancel</span><span class="btn pri">Replace</span></div>
+      </div>
+    </div></div>
+    <figcaption>Confirm before replacing<span>Replace runs a sync at once. If it cannot reach your backup, nothing changes and the banner stays.</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><div class="ttl">Share route</div></div>
+      <div class="body">
+        <div class="share"><div class="trk"></div><div style="margin-top:10px;font-weight:700">Morning run</div><div class="small">8.2 km</div></div>
+      </div>
+      <div class="snack"><div class="tx">Sharing is paused: the copy of your places in your backup could not be opened, so nothing was shared. Fix it under You, Settings, Privacy center, Privacy zones.</div></div>
+    </div></div>
+    <figcaption>A share tried while paused<span>Says why nothing was shared and where to fix it. The Privacy center row reads Sharing paused meanwhile.</span></figcaption>
+  </figure>
+</div>
+</section>
+
+<section>
+<h2>What to decide</h2>
+<ul class="qs">
+  <li><b>Approve the three screens above?</b> If yes, I build them with tests and show screenshots from a phone.</li>
+  <li><b>Why replace and not repair:</b> a copy that cannot be opened cannot be read by anyone, Waypoint included, so there is nothing in it to save. Replacing is the only fix that keeps your places locked.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

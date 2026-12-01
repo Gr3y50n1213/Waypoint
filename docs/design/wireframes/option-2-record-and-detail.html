@@ -1,0 +1,504 @@
+<title>Waypoint Wireframes Option 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Record and Activity detail drawn as layers (map, floating controls, sheet) on Android and iPhone, plus the single trail colour shown on light and dark maps. */
+:root {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0;
+  --ink: #1E2420; --muted: #5A625B; --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F;
+  --trail: #D4247C; --page: #F6F3EC;
+  --mapland: #E4DFD0; --maproad: #FFFFFF; --mappark: #D3DDC4; --mapwater: #C6D9DB;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+    --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A;
+    --page: #151815;
+    --mapland: #232823; --maproad: #3A413A; --mappark: #1D281D; --mapwater: #16242A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+  --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A;
+  --page: #151815;
+  --mapland: #232823; --maproad: #3A413A; --mappark: #1D281D; --mapwater: #16242A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--page); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.25; margin: 46px 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 65ch; }
+.lead { color: var(--muted); font-size: 16px; }
+.note { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--muted); max-width: 65ch; }
+.pair { display: flex; flex-wrap: wrap; gap: 28px 32px; justify-content: center; margin: 22px 0 18px; }
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; }
+figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+
+/* frame tokens: a frame can be forced dark */
+.phone.dark {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C; --ink: #ECE8DF; --muted: #A7AEA6;
+  --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A;
+  --mapland: #232823; --maproad: #3A413A; --mappark: #1D281D; --mapwater: #16242A; color-scheme: dark;
+}
+.phone.light {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0; --ink: #1E2420; --muted: #5A625B;
+  --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F;
+  --mapland: #E4DFD0; --maproad: #FFFFFF; --mappark: #D3DDC4; --mapwater: #C6D9DB;
+}
+.phone { position: relative; width: 264px; height: 548px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+.android { border-radius: 24px; }
+.ios { border-radius: 42px; }
+.map { position: absolute; inset: 0; z-index: -1; }
+.map svg { width: 100%; height: 100%; display: block; }
+.status { display: flex; justify-content: space-between; font-size: 10px; padding: 8px 18px 0; min-height: 22px; font-weight: 600; }
+.stack { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 10px 8px; gap: 8px; }
+.grow { flex: 1; }
+.row { display: flex; gap: 6px; align-items: center; }
+.row > * { min-width: 0; }
+
+/* layer 2: floating controls */
+.fab { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 99px; font-size: 10.5px; font-weight: 700; padding: 6px 11px; display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; }
+.fab i { width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; display: inline-block; }
+.ios .glass { border: 1.5px dashed var(--green); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.android .glass { background: var(--alt); }
+.fab.primary { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+.tag { position: absolute; font-size: 8px; font-weight: 800; letter-spacing: .04em; color: var(--green); background: var(--bg); padding: 0 4px; z-index: 5; }
+
+/* Record */
+.pills { display: flex; gap: 6px; }
+.pill-btn { flex: 1; text-align: center; font-size: 11.5px; font-weight: 800; padding: 11px 4px; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 14px; white-space: nowrap; }
+.ios .pill-btn { border-radius: 12px; }
+.pill-btn.sel { border: 2.5px solid var(--accent); }
+.pill-btn.more { flex: 0 0 auto; padding-inline: 10px; font-weight: 600; color: var(--muted); }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.chip { font-size: 9.5px; font-weight: 700; border: 1.5px solid var(--border); background: var(--surface); border-radius: 99px; padding: 2px 8px; color: var(--muted); }
+.chip.ok::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 4px; }
+.start { background: var(--accent); color: var(--accent-on); font-weight: 800; font-size: 15px; text-align: center; padding: 15px 8px; }
+.android .start { border-radius: 18px; }
+.ios .start { border-radius: 14px; }
+.text-btn { text-align: center; font-size: 11px; font-weight: 700; text-decoration: underline; padding: 2px; }
+.sheet-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 9px; display: flex; flex-direction: column; gap: 8px; }
+
+/* More sheet */
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 3; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--surface); border-top: 1.5px solid var(--border); padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.android .sheet { border-radius: 24px 24px 0 0; }
+.ios .sheet { left: 8px; right: 8px; bottom: 8px; border-radius: 34px; border: 1.5px dashed var(--green); padding-bottom: 12px; }
+.handle { width: 34px; height: 4px; border-radius: 3px; background: var(--border); margin: 0 auto 6px; }
+.sheet h4 { margin: 2px 4px 4px; font-size: 14px; }
+.li { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; padding: 9px 6px; border-top: 1px solid var(--border); }
+.li small { font-weight: 500; color: var(--muted); font-size: 10.5px; }
+
+/* Button colour options */
+.altrow { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0; }
+.alt { flex: 1 1 200px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.alt.pick { border: 2.5px solid var(--ink); }
+.altname { font-weight: 800; font-size: 14px; }
+.altname span { font-size: 11px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+.altbtn { background: var(--accent); color: var(--accent-on); font-weight: 800; text-align: center; padding: 10px; border-radius: 12px; font-size: 14px; }
+.alttab { font-size: 13px; font-weight: 800; color: var(--accent); border-bottom: 3px solid var(--accent); padding: 2px 0 5px; width: max-content; }
+.altdark { background: #0B0D0B; border-radius: 10px; padding: 8px; }
+/* Record menu over the map */
+.blurmap { position: absolute; inset: 0; z-index: -1; filter: blur(7px); -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 52%); mask-image: linear-gradient(to bottom, transparent 30%, #000 52%); }
+.blurmap svg { width: 100%; height: 100%; display: block; }
+.msheet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 9px 10px 8px; }
+.android .msheet { background: var(--surface); border-top: 1.5px solid var(--border); border-radius: 24px 24px 0 0; }
+.android .msheet.clear { background: color-mix(in srgb, var(--surface) 45%, transparent); border-style: dashed; }
+.ios .msheet { margin: 0 8px 6px; border: 1.5px dashed var(--green); border-radius: 34px; background: color-mix(in srgb, var(--surface) 35%, transparent); }
+.msheet .scard { padding: 5px 9px 6px; }
+.msheet .start-sm { margin-top: 5px; padding: 7px; }
+/* Sport cards */
+.scard { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 7px 9px 8px; }
+.ios .scard { border-radius: 14px; }
+.srow { display: flex; align-items: center; gap: 8px; }
+.srow .nm { font-weight: 800; font-size: 13.5px; flex: 1; }
+.srow .chev { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.ico { width: 20px; height: 20px; border-radius: 50%; background: var(--alt); border: 1.5px solid var(--border); display: inline-block; flex: none; }
+.ico.sm { width: 18px; height: 18px; margin-right: 9px; vertical-align: middle; }
+.start-sm { margin-top: 6px; background: var(--accent); color: var(--accent-on); font-weight: 800; font-size: 12.5px; text-align: center; padding: 8px; border-radius: 12px; }
+.more-btn { text-align: center; font-weight: 800; font-size: 12px; padding: 9px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface); }
+.sheet.tall { top: 9%; }
+.search { background: var(--alt); border-radius: 99px; padding: 7px 12px; font-size: 11px; color: var(--muted); margin: 0 2px 6px; }
+.glabel { font-size: 10.5px; font-weight: 800; padding: 6px 4px 2px; }
+.recent { display: flex; gap: 10px; padding: 2px 4px 6px; }
+.recent div { text-align: center; font-size: 9.5px; font-weight: 700; }
+.recent i { display: block; width: 36px; height: 36px; border-radius: 50%; background: var(--alt); border: 1.5px solid var(--border); margin: 0 auto 3px; }
+.sheet.tall .li { padding: 7px 4px; font-weight: 600; }
+/* Detail */
+.detail-top { display: flex; justify-content: space-between; padding: 4px 10px 0; }
+.info { margin: 0 6px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 22px 22px 0 0; padding: 8px 12px 0; display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 0; }
+.ios .info { margin: 0 8px 6px; border-radius: 30px; border: 1.5px dashed var(--green); padding-bottom: 8px; }
+.stat4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.stat4 div { font-size: 8.5px; color: var(--muted); }
+.stat4 b { display: block; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tabs { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--muted); border-bottom: 1.5px solid var(--border); }
+.tabs span { padding: 4px 4px 6px; }
+.tabs .on { color: var(--accent); border-bottom: 2.5px solid var(--accent); }
+.title { font-size: 16px; font-weight: 800; }
+.sub { font-size: 10px; color: var(--muted); }
+.lock { font-size: 9px; font-weight: 700; border: 1.5px solid var(--border); border-radius: 99px; padding: 1px 7px; color: var(--muted); display: inline-block; }
+.chart { border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); padding: 5px 8px 2px; font-size: 9.5px; font-weight: 700; }
+.chart svg { width: 100%; height: 30px; display: block; }
+
+/* bottom navigation */
+.nav { display: flex; justify-content: space-around; font-size: 9px; color: var(--muted); }
+.nav span { text-align: center; padding: 3px 0; }
+.nav .on { color: var(--accent); font-weight: 800; }
+.nav i { display: block; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; margin: 0 auto 2px; }
+.nav .on i { border-radius: 50%; }
+.nav-a { border-top: 1.5px solid var(--border); background: var(--surface); padding: 6px 4px 8px; }
+.nav-a .on i { width: 30px; height: 16px; border-radius: 9px; background: var(--alt); }
+.nav-i { margin: 0 10px 10px; border: 1.5px dashed var(--green); border-radius: 99px; padding: 5px 6px; position: relative; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+
+/* layers diagram */
+.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin: 16px 0; }
+.ldiag { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 16px 14px; }
+.ldiag h3 { margin: 0 0 10px; font-size: 15px; }
+.lay { border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 13px; margin-bottom: -6px; position: relative; background: var(--bg); }
+.lay b { display: block; }
+.lay span { color: var(--muted); font-size: 12px; }
+.lay.l2 { margin-left: 14px; margin-right: -6px; background: var(--alt); }
+.lay.l3 { margin-left: 28px; margin-right: -12px; background: var(--surface); }
+.ldiag.ios .lay.l2 { border-style: dashed; border-color: var(--green); }
+.lay-gap { height: 12px; }
+
+/* trail colour */
+.swatches { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 14px 0; align-items: flex-start; }
+.sw { width: 150px; }
+.sw .chipbox { height: 74px; border-radius: 10px; border: 1.5px solid var(--border); position: relative; overflow: hidden; }
+.sw .chipbox svg { width: 100%; height: 100%; display: block; }
+.sw div.cap { font-size: 12.5px; margin-top: 6px; color: var(--muted); }
+.big-swatch { width: 100px; height: 74px; border-radius: 10px; background: var(--trail); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 12px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.legend { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px 22px; font-size: 14px; }
+.legend li { display: flex; gap: 10px; align-items: baseline; }
+.legend .k { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.n { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 10px; font-weight: 700; display: grid; place-items: center; z-index: 6; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="basemap" viewBox="0 0 264 548" preserveAspectRatio="xMidYMid slice">
+      <rect width="264" height="548" style="fill:var(--mapland)"/>
+      <path d="M-10 90C40 70 90 110 140 95S230 60 280 90V190C220 170 170 200 120 185S30 170 -10 195Z" style="fill:var(--mappark)"/>
+      <path d="M150 300C190 280 240 300 280 290V420C240 410 200 440 160 420S120 330 150 300Z" style="fill:var(--mapwater)"/>
+      <g style="stroke:var(--maproad);fill:none;stroke-linecap:round">
+        <path d="M0 150H264" stroke-width="7"/><path d="M0 260H264" stroke-width="5"/><path d="M0 360H264" stroke-width="7"/><path d="M0 460H264" stroke-width="4"/>
+        <path d="M60 0V548" stroke-width="6"/><path d="M130 0V548" stroke-width="4"/><path d="M205 0V548" stroke-width="7"/>
+        <path d="M0 210L264 240" stroke-width="3"/><path d="M0 410L264 390" stroke-width="3"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <h1>Waypoint wireframes, option 2</h1>
+  <p class="lead">Record and Activity detail again, redrawn from your notes. Android and iPhone keep the same layout and differ only in how the controls are made.</p>
+  <div class="note">
+    <strong>What changed.</strong> Record has the map back, blurred behind the menu and clear above it. Your three recent sports are cards, each with its own Start, and Other sports opens a searchable sheet. Orange is replaced by ink blue. iPhone sheets float with rounded corners. Shorter words. A single Share button. The screens are built in clear layers: the map underneath, floating controls above it, and a sheet on top, so how it works is obvious without any instructions. Your route has one fixed colour everywhere, shown last.
+  </div>
+
+  <h2>1. Record, before you start</h2>
+  <p>The map is back, clear at the top. Behind the menu it blurs, and the blur fades out toward the top edge of the menu. Your three most recent sports are cards, each with its own Start, so one tap begins.</p>
+
+  <div class="pair">
+    <figure>
+      <div class="phone android light">
+        <div class="map"><svg><use href="#basemap"/></svg></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="stack">
+          <div class="row" style="padding:2px 4px"><span class="fab glass" style="font-size:16px;padding:6px 14px">Record</span><span class="grow"></span><span class="fab glass">Private</span></div>
+          <div class="chips"><span class="chip ok">GPS</span><span class="chip">Strap off</span><span class="chip ok">Map</span><span class="chip">82%</span></div>
+        </div>
+        <div class="msheet">
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Run</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Ride</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Walk</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="more-btn">Other sports</div>
+          <div class="text-btn">Add manually</div>
+        </div>
+        <div class="nav nav-a"><span><i></i>Feed</span><span><i></i>Maps</span><span class="on"><i></i>Record</span><span><i></i>Log</span><span><i></i>You</span></div>
+      </div>
+      <figcaption>Android<span>Solid sheet, map clear above it. No blur, as the spec requires</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone ios light">
+        <div class="map"><svg><use href="#basemap"/></svg></div>
+        <div class="blurmap"><svg><use href="#basemap"/></svg></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="stack">
+          <div class="row" style="padding:2px 4px"><span class="fab glass" style="font-size:16px;padding:6px 14px">Record</span><span class="grow"></span><span class="fab glass">Private</span></div>
+          <div class="chips"><span class="chip ok">GPS</span><span class="chip">Strap off</span><span class="chip ok">Map</span><span class="chip">82%</span></div>
+        </div>
+        <div class="msheet">
+          <span class="tag" style="right:20px;top:-7px">SYSTEM GLASS AND BLUR</span>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Run</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Ride</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Walk</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="more-btn">Other sports</div>
+          <div class="text-btn">Add manually</div>
+        </div>
+        <div class="nav nav-i"><span><i></i>Feed</span><span><i></i>Maps</span><span class="on"><i></i>Record</span><span><i></i>Log</span><span><i></i>You</span></div>
+      </div>
+      <figcaption>iPhone<span>Real system blur, strongest behind the cards, clear at the top edge</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone android light">
+        <div class="map"><svg><use href="#basemap"/></svg></div>
+        <div class="blurmap"><svg><use href="#basemap"/></svg></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="stack">
+          <div class="row" style="padding:2px 4px"><span class="fab glass" style="font-size:16px;padding:6px 14px">Record</span><span class="grow"></span><span class="fab glass">Private</span></div>
+          <div class="chips"><span class="chip ok">GPS</span><span class="chip">Strap off</span><span class="chip ok">Map</span><span class="chip">82%</span></div>
+        </div>
+        <div class="msheet clear">
+          <span class="tag" style="right:20px;top:-7px;color:var(--ink)">NOT ALLOWED TODAY</span>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Run</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Ride</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Walk</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div>
+          <div class="more-btn">Other sports</div>
+          <div class="text-btn">Add manually</div>
+        </div>
+        <div class="nav nav-a"><span><i></i>Feed</span><span><i></i>Maps</span><span class="on"><i></i>Record</span><span><i></i>Log</span><span><i></i>You</span></div>
+      </div>
+      <figcaption>Android with blur<span>Would be drawn by the app, which the rules ban. Shown only so you can compare</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="note" style="margin-bottom:14px">
+    <strong>Why Android is shown twice.</strong> The rules say glass or blur must never be imitated in Flutter, and that Android gets no glass effects. On iPhone the blur is made by the system itself, so it is allowed and it looks right. For Android, the left drawing keeps the map visible above a solid sheet. The right one shows what blur would look like if you decide to change that rule. I'd keep the left one.
+  </div>
+
+  <ol class="legend">
+    <li><span class="k">1</span><span>Map at the top, clear. Title and Private float over it.</span></li>
+    <li><span class="k">2</span><span>Ready chips. A green dot means ready.</span></li>
+    <li><span class="k">3</span><span>The menu: one card per recent sport, each with its own Start. Options opens that sport's settings.</span></li>
+    <li><span class="k">4</span><span>Other sports opens the full list. Add manually is plain text.</span></li>
+  </ol>
+
+  <h2>2. Other sports</h2>
+  <p>A tall sheet with search, your recent sports and a list in groups. Tapping a sport puts it first on Record and closes the sheet. It does not start anything, so a stray tap never begins a recording.</p>
+  <div class="pair">
+    <figure>
+      <div class="phone android light">
+        
+        <div class="map"><svg><use href="#basemap"/></svg></div><div class="scrim"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="sheet tall">
+          <div class="handle"></div>
+          <div class="srow" style="margin:0 2px 6px"><span class="nm" style="font-size:15px">Other sports</span><span class="chev">Close</span></div>
+          <div class="search">Search sports</div>
+          <div class="glabel">Recent</div>
+          <div class="recent"><div><i></i>Run</div><div><i></i>Ride</div><div><i></i>Walk</div><div><i></i>Hike</div></div>
+          <div class="glabel">On foot</div>
+          <div class="li"><span><span class="ico sm"></span>Run</span></div>
+          <div class="li"><span><span class="ico sm"></span>Walk</span></div>
+          <div class="li"><span><span class="ico sm"></span>Hike</span></div>
+          <div class="glabel">On wheels</div>
+          <div class="li"><span><span class="ico sm"></span>Ride</span></div>
+          <div class="li"><span><span class="ico sm"></span>Indoor trainer</span><small>Soon</small></div>
+        </div>
+      </div>
+      <figcaption>Android<span>Modal bottom sheet</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone ios light">
+        
+        <div class="map"><svg><use href="#basemap"/></svg></div><div class="scrim"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="sheet tall">
+          <span class="tag" style="right:18px;top:-7px">SYSTEM SHEET</span>
+          <div class="handle"></div>
+          <div class="srow" style="margin:0 2px 6px"><span class="nm" style="font-size:15px">Other sports</span><span class="chev">Close</span></div>
+          <div class="search">Search sports</div>
+          <div class="glabel">Recent</div>
+          <div class="recent"><div><i></i>Run</div><div><i></i>Ride</div><div><i></i>Walk</div><div><i></i>Hike</div></div>
+          <div class="glabel">On foot</div>
+          <div class="li"><span><span class="ico sm"></span>Run</span></div>
+          <div class="li"><span><span class="ico sm"></span>Walk</span></div>
+          <div class="li"><span><span class="ico sm"></span>Hike</span></div>
+          <div class="glabel">On wheels</div>
+          <div class="li"><span><span class="ico sm"></span>Ride</span></div>
+          <div class="li"><span><span class="ico sm"></span>Indoor trainer</span><small>Soon</small></div>
+        </div>
+      </div>
+      <figcaption>iPhone<span>Native sheet with search</span></figcaption>
+    </figure>
+  </div>
+  <ol class="legend">
+    <li><span class="k">1</span><span>Search at the top. It filters as you type.</span></li>
+    <li><span class="k">2</span><span>Recent sports as round buttons.</span></li>
+    <li><span class="k">3</span><span>Groups: on foot, on wheels, in water, strength and mobility. The list scrolls.</span></li>
+    <li><span class="k">4</span><span>Sports that need typing in by hand are marked Manual. Ones not built yet are marked Soon.</span></li>
+  </ol>
+  <p style="font-size:13px;color:var(--muted)">Icons here are blank circles. The real icons will be our own outline set, drawn for this app.</p>
+
+  <h2>3. Activity detail, light and dark</h2>
+  <p>The map fills the top. Back, Share and the menu float above it. The numbers sit on a sheet that scrolls up over the map.</p>
+
+  <div class="pair">
+    <figure>
+      <div class="phone android light">
+        <div class="map" style="bottom:46%"><svg viewBox="0 0 264 300" preserveAspectRatio="xMidYMid slice"><use href="#basemap"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" stroke="var(--bg)" stroke-width="8" stroke-linecap="round"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" style="stroke:var(--trail)" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="230" r="6" style="fill:var(--ink)"/><circle cx="165" cy="232" r="6" style="fill:var(--trail)"/></svg></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="detail-top"><span class="fab glass">Back</span><div class="row"><span class="fab glass"><i></i>Share</span><span class="fab glass">More</span></div></div>
+        <div class="grow"></div>
+        <div class="info" style="flex:0 0 52%">
+          <div class="handle" style="margin:0 auto"></div>
+          <div><span class="title">Afternoon run</span> <span class="lock">Private</span><div class="sub">Nov 2, 15:27</div></div>
+          <div class="stat4"><div>Distance<b>0.66</b>km</div><div>Time<b>03:27</b>moving</div><div>Pace<b>5:13</b>/km</div><div>Climb<b>0</b>m</div></div>
+          <div class="tabs"><span class="on">Overview</span><span>Analysis</span><span>Splits</span><span>Compare</span></div>
+          <div class="chart">Heart rate<svg viewBox="0 0 240 30"><path d="M0 22C20 14 30 24 50 12S90 20 110 8 150 22 170 10 210 16 240 6" fill="none" style="stroke:var(--trail)" stroke-width="2.2"/></svg></div>
+        </div>
+        <div class="nav nav-a"><span><i></i>Feed</span><span><i></i>Maps</span><span class="on"><i></i>Record</span><span><i></i>Log</span><span><i></i>You</span></div>
+      </div>
+      <figcaption>Android, light<span>Light map</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone ios light">
+        <div class="map" style="bottom:46%"><svg viewBox="0 0 264 300" preserveAspectRatio="xMidYMid slice"><use href="#basemap"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" stroke="var(--bg)" stroke-width="8" stroke-linecap="round"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" style="stroke:var(--trail)" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="230" r="6" style="fill:var(--ink)"/><circle cx="165" cy="232" r="6" style="fill:var(--trail)"/></svg></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="detail-top"><span class="fab glass">Back</span><div class="row"><span class="fab glass"><i></i>Share</span><span class="fab glass">More</span></div></div>
+        <div class="grow"></div>
+        <div class="info" style="flex:0 0 52%">
+          <div class="handle" style="margin:0 auto"></div>
+          <div><span class="title">Afternoon run</span> <span class="lock">Private</span><div class="sub">Nov 2, 15:27</div></div>
+          <div class="stat4"><div>Distance<b>0.66</b>km</div><div>Time<b>03:27</b>moving</div><div>Pace<b>5:13</b>/km</div><div>Climb<b>0</b>m</div></div>
+          <div class="tabs"><span class="on">Overview</span><span>Analysis</span><span>Splits</span><span>Compare</span></div>
+          <div class="chart">Heart rate<svg viewBox="0 0 240 30"><path d="M0 22C20 14 30 24 50 12S90 20 110 8 150 22 170 10 210 16 240 6" fill="none" style="stroke:var(--trail)" stroke-width="2.2"/></svg></div>
+        </div>
+        <div class="nav nav-i"><span><i></i>Feed</span><span><i></i>Maps</span><span class="on"><i></i>Record</span><span><i></i>Log</span><span><i></i>You</span></div>
+      </div>
+      <figcaption>iPhone, light<span>Floating buttons are real glass</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone android dark">
+        <div class="map" style="bottom:46%"><svg viewBox="0 0 264 300" preserveAspectRatio="xMidYMid slice"><use href="#basemap"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" stroke="var(--bg)" stroke-width="8" stroke-linecap="round"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" style="stroke:var(--trail)" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="230" r="6" style="fill:var(--ink)"/><circle cx="165" cy="232" r="6" style="fill:var(--trail)"/></svg></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="detail-top"><span class="fab glass">Back</span><div class="row"><span class="fab glass"><i></i>Share</span><span class="fab glass">More</span></div></div>
+        <div class="grow"></div>
+        <div class="info" style="flex:0 0 52%">
+          <div class="handle" style="margin:0 auto"></div>
+          <div><span class="title">Afternoon run</span> <span class="lock">Private</span><div class="sub">Nov 2, 15:27</div></div>
+          <div class="stat4"><div>Distance<b>0.66</b>km</div><div>Time<b>03:27</b>moving</div><div>Pace<b>5:13</b>/km</div><div>Climb<b>0</b>m</div></div>
+          <div class="tabs"><span class="on">Overview</span><span>Analysis</span><span>Splits</span><span>Compare</span></div>
+          <div class="chart">Heart rate<svg viewBox="0 0 240 30"><path d="M0 22C20 14 30 24 50 12S90 20 110 8 150 22 170 10 210 16 240 6" fill="none" style="stroke:var(--trail)" stroke-width="2.2"/></svg></div>
+        </div>
+        <div class="nav nav-a"><span><i></i>Feed</span><span><i></i>Maps</span><span class="on"><i></i>Record</span><span><i></i>Log</span><span><i></i>You</span></div>
+      </div>
+      <figcaption>Android, dark<span>Dark map, same route colour</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone ios dark">
+        <div class="map" style="bottom:46%"><svg viewBox="0 0 264 300" preserveAspectRatio="xMidYMid slice"><use href="#basemap"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" stroke="var(--bg)" stroke-width="8" stroke-linecap="round"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" style="stroke:var(--trail)" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="230" r="6" style="fill:var(--ink)"/><circle cx="165" cy="232" r="6" style="fill:var(--trail)"/></svg></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="detail-top"><span class="fab glass">Back</span><div class="row"><span class="fab glass"><i></i>Share</span><span class="fab glass">More</span></div></div>
+        <div class="grow"></div>
+        <div class="info" style="flex:0 0 52%">
+          <div class="handle" style="margin:0 auto"></div>
+          <div><span class="title">Afternoon run</span> <span class="lock">Private</span><div class="sub">Nov 2, 15:27</div></div>
+          <div class="stat4"><div>Distance<b>0.66</b>km</div><div>Time<b>03:27</b>moving</div><div>Pace<b>5:13</b>/km</div><div>Climb<b>0</b>m</div></div>
+          <div class="tabs"><span class="on">Overview</span><span>Analysis</span><span>Splits</span><span>Compare</span></div>
+          <div class="chart">Heart rate<svg viewBox="0 0 240 30"><path d="M0 22C20 14 30 24 50 12S90 20 110 8 150 22 170 10 210 16 240 6" fill="none" style="stroke:var(--trail)" stroke-width="2.2"/></svg></div>
+        </div>
+        <div class="nav nav-i"><span><i></i>Feed</span><span><i></i>Maps</span><span class="on"><i></i>Record</span><span><i></i>Log</span><span><i></i>You</span></div>
+      </div>
+      <figcaption>iPhone, dark<span>Dark map, same route colour</span></figcaption>
+    </figure>
+  </div>
+
+  <ol class="legend">
+    <li><span class="k">1</span><span>Map layer: fills the top and switches light or dark with the app.</span></li>
+    <li><span class="k">2</span><span>Floating controls: Back, Share, More. The button says Share, not Share card.</span></li>
+    <li><span class="k">3</span><span>Sheet layer: name, four numbers, tabs and charts. Drag it up to read more.</span></li>
+    <li><span class="k">4</span><span>Route and chart line: the one trail colour.</span></li>
+  </ol>
+
+  <h2>How the layers work</h2>
+  <p>Every main screen follows the same three layers, so you learn it once.</p>
+  <div class="layers">
+    <div class="ldiag">
+      <h3>Android</h3>
+      <div class="lay"><b>1 Content</b><span>Map, numbers, charts. Flat and solid.</span></div>
+      <div class="lay l2"><b>2 Controls</b><span>Tonal, rounded surfaces that float above the map.</span></div>
+      <div class="lay l3"><b>3 Sheet</b><span>Slides up over the content. Springs when it moves.</span></div>
+    </div>
+    <div class="ldiag ios">
+      <h3>iPhone</h3>
+      <div class="lay"><b>1 Content</b><span>Map, numbers, charts. Flat and solid, never glass.</span></div>
+      <div class="lay l2"><b>2 Controls</b><span>Real Liquid Glass: tab bar, Back, Share, More.</span></div>
+      <div class="lay l3"><b>3 Sheet</b><span>Native sheet that rests at set heights.</span></div>
+    </div>
+  </div>
+
+  <h2>4. The trail colour</h2>
+  <p>One colour for where you have been, and it never changes. It is the same in light and dark, on every map, thumbnail, chart line and picture you share. Nobody can recolour it. It is the only colour used for recorded data, so heart rate, pace and the route all use it.</p>
+  <div class="swatches">
+    <div>
+      <div class="big-swatch">#D4247C</div>
+      <div style="font-size:13px;margin-top:6px;font-weight:700">Trail flag</div>
+      <div style="font-size:12px;color:var(--muted)">Survey-tape pink</div>
+    </div>
+    <div class="sw"><div class="chipbox phone light" style="border-radius:10px;width:150px;height:74px;display:block;border:1.5px solid var(--border)"><svg viewBox="0 0 150 74" preserveAspectRatio="xMidYMid slice"><rect width="150" height="74" style="fill:var(--mapland)"/><path d="M0 50H150M40 0V74" style="stroke:var(--maproad)" stroke-width="5" fill="none"/><path d="M12 58C30 20 70 14 100 30S130 22 140 12" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/><path d="M12 58C30 20 70 14 100 30S130 22 140 12" fill="none" style="stroke:var(--trail)" stroke-width="4" stroke-linecap="round"/></svg></div><div class="cap">On a light map</div></div>
+    <div class="sw"><div class="chipbox phone dark" style="border-radius:10px;width:150px;height:74px;display:block;border:1.5px solid var(--border)"><svg viewBox="0 0 150 74" preserveAspectRatio="xMidYMid slice"><rect width="150" height="74" style="fill:var(--mapland)"/><path d="M0 50H150M40 0V74" style="stroke:var(--maproad)" stroke-width="5" fill="none"/><path d="M12 58C30 20 70 14 100 30S130 22 140 12" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/><path d="M12 58C30 20 70 14 100 30S130 22 140 12" fill="none" style="stroke:var(--trail)" stroke-width="4" stroke-linecap="round"/></svg></div><div class="cap">On a dark map</div></div>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Surface</th><th>Contrast with the line</th></tr>
+    <tr><td>Paper (light background)</td><td>4.4 to 1</td></tr>
+    <tr><td>Light map land</td><td>3.6 to 1</td></tr>
+    <tr><td>Near-black (dark background)</td><td>4.0 to 1</td></tr>
+    <tr><td>Dark map land</td><td>3.1 to 1</td></tr>
+  </table></div>
+  <p>All are above 3 to 1, the usual minimum for lines. A thin halo in the background colour keeps the line clear on busy maps. Teal and marigold were tested too and each failed on one theme. The button colour (ink blue) is reserved for buttons, the active tab and selection, so the route is never mistaken for an action.</p>
+
+  <h2>5. Button colour, replacing orange</h2>
+  <p>Orange is gone. The new colour is <strong>ink blue</strong>, the blue of a logbook pen. It marks Start, the active tab and your current selection, and nothing else. Two alternatives are shown so you can swap without another round.</p>
+  <div class="altrow">
+    <div class="alt pick" style="--accent:#1D4E89;--accent-on:#FFFFFF">
+      <div class="altname">Ink blue <span>chosen</span></div>
+      <div class="altbtn">Start</div>
+      <div class="alttab">Record</div>
+      <div class="altdark" style="--accent:#7DB2EE;--accent-on:#07182B"><div class="altbtn">Start</div></div>
+    </div>
+    <div class="alt" style="--accent:#0F6B6B;--accent-on:#FFFFFF">
+      <div class="altname">Lake teal</div>
+      <div class="altbtn">Start</div>
+      <div class="alttab">Record</div>
+      <div class="altdark" style="--accent:#5CC8C2;--accent-on:#06201F"><div class="altbtn">Start</div></div>
+    </div>
+    <div class="alt" style="--accent:#1E5B3F;--accent-on:#FFFFFF">
+      <div class="altname">Pine</div>
+      <div class="altbtn">Start</div>
+      <div class="alttab">Record</div>
+      <div class="altdark" style="--accent:#6FCB9A;--accent-on:#06200F"><div class="altbtn">Start</div></div>
+    </div>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Colour</th><th>Light</th><th>Dark</th><th>Why</th></tr>
+    <tr><td>Ink blue</td><td>#1D4E89, 8.4 to 1 with white text</td><td>#7DB2EE, 8.8 to 1 on black</td><td>Logbook ink. Clearly different from the route pink and the green used for success</td></tr>
+    <tr><td>Lake teal</td><td>#0F6B6B, 6.3 to 1</td><td>#5CC8C2, 9.7 to 1</td><td>Distinctive, but close to the success green in light mode</td></tr>
+    <tr><td>Pine</td><td>#1E5B3F, 8.0 to 1</td><td>#6FCB9A, 9.9 to 1</td><td>On theme, but too close to the success green and to other trail apps</td></tr>
+  </table></div>
+  <p>The route stays pink in all three. Pink and blue are far apart, so a route can never be mistaken for a button.</p>
+
+  <h2>What to look at</h2>
+  <p>Check the three sports and More, the shorter words, the layers and the trail colour. If you like the direction I will draw the rest: Feed, Maps, Log, You, Share and Privacy.</p>
+</main>

@@ -1,0 +1,8 @@
+# Secret scanning (CI job "secrets"). Everything the default rules find fails the build, except
+# the one file below.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "A private key made only for the push relay's tests; it opens nothing"
+paths = ['''server/tests/data/relay_test_key\.pem''']

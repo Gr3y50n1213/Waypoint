@@ -1,0 +1,25 @@
+Waypoint records runs, rides, walks, swims, gym sessions and more, 40 sports in all, and keeps them private. Everything you record is encrypted on your phone before it is backed up. The server stores locked data it cannot read.
+
+Recording
+* GPS recording with auto-pause, laps, intervals and turn cues, in a foreground service that shows its notification.
+* Heart-rate straps, power meters, cadence and speed sensors over Bluetooth, and indoor workouts (treadmill, trainer, strength, VR games).
+* Strength logging with sets, reps and weights, pool swims by length, and session plans.
+* Offline maps of the area you choose, routes that follow paths, and a route to follow while you record.
+
+Your log
+* Every activity with its map, splits, heart-rate zones, best efforts and personal records.
+* Training load, your week, streaks and goals, worked out on the phone.
+* Import from FIT, GPX and TCX files, a Strava export or Health Connect; export everything at any time.
+* Privacy zones hide the start and end of every route you share.
+
+Friends, without the advertising
+* Follow people, share activities with your followers, cheer and comment.
+* Clubs, events, segments with leaderboards you choose to join, challenges and shared routes.
+* Messages encrypted end to end, and live location sharing only while you record, only with people you both follow.
+* Public posts are public; everything else is locked for the people you chose.
+
+What Waypoint does not do
+* No ads, no analytics, no tracking, nothing sold. Every feature is free for everyone.
+* No account needed to record or to use maps. Without an account your activities never leave the phone; maps come from the Waypoint server without your account attached.
+
+Waypoint is free software (AGPL-3.0). The server can be run by anyone; what it can and cannot see is written down in the source repository (docs/what-the-server-sees.md).

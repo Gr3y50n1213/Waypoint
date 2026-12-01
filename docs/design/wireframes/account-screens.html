@@ -1,0 +1,340 @@
+<title>Waypoint Account Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: four account screens, each on Android and iPhone in light, then a second state in dark, with a short behaviour list; a button-states strip closes the page. Tokens match option-2-all-screens.html. */
+:root {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0;
+  --ink: #1E2420; --muted: #5A625B; --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F; --warn: #9A3B12;
+  --page: #F6F3EC;
+  --mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+    --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A; --warn: #F0A57E;
+    --page: #151815; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+  --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A; --warn: #F0A57E;
+  --page: #151815; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--page); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.25; margin: 56px 0 4px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 65ch; }
+.lead { color: var(--muted); font-size: 16px; }
+.sec-sub { color: var(--muted); font-size: 14px; margin: 0; }
+.pair { display: flex; flex-wrap: wrap; gap: 28px 26px; justify-content: center; margin: 22px 0 14px; }
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; }
+figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 12px; max-width: 250px; margin: 0 auto; }
+.behave { list-style: none; margin: 6px auto 0; padding: 14px 16px; max-width: 820px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 10px 26px; font-size: 13.5px; }
+.behave li { min-width: 0; }
+.behave b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* frame tokens: a frame can be forced dark or light whatever the page theme */
+.phone.dark {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C; --ink: #ECE8DF; --muted: #A7AEA6;
+  --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A; --warn: #F0A57E; color-scheme: dark;
+}
+.phone.light {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0; --ink: #1E2420; --muted: #5A625B;
+  --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F; --warn: #9A3B12;
+}
+/* Screen corner radius R and edge inset E. iOS bottom controls sit E from the sides and the bottom with radius R - E, so the gap to the screen edge is even all the way round the corner. */
+.phone { --R: 24px; --E: 12px; position: relative; width: 252px; height: 532px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--R); display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+.phone.ios { --R: 44px; --E: 14px; }
+.phone.dark { border-color: #5A625B; }
+.status { display: flex; justify-content: space-between; font-size: 10px; padding: 8px 18px 0; min-height: 22px; font-weight: 600; }
+.ios .status { padding-inline: 26px; }
+.stack { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 2px var(--E) var(--E); gap: 8px; overflow: hidden; }
+.grow { flex: 1; }
+
+/* chrome, same as the main wireframes */
+.fab { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 99px; font-size: 10.5px; font-weight: 700; padding: 5px 11px; display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; align-self: flex-start; }
+.ios .glass { border: 1.5px dashed var(--green); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.android .glass { background: var(--alt); }
+.hdr-a { font-size: 20px; font-weight: 800; padding: 0 2px; }
+.hdr-i { font-size: 26px; font-weight: 800; letter-spacing: -.01em; padding: 0 2px; line-height: 1.15; }
+.seg { display: flex; border: 1.5px solid var(--border); background: var(--surface); overflow: hidden; flex: none; border-radius: 99px; padding: 2px; gap: 2px; }
+.seg span { flex: 1; text-align: center; font-size: 10.5px; font-weight: 700; padding: 5px 2px; color: var(--muted); white-space: nowrap; border-radius: 99px; }
+.seg .on { background: var(--accent); color: var(--accent-on); }
+.ios .seg { background: var(--alt); border-color: var(--alt); }
+.ios .seg .on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.glab { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 4px 0; }
+.grp { border: 1.5px solid var(--border); background: var(--surface); border-radius: 14px; overflow: hidden; flex: none; }
+.ios .grp { border-radius: 12px; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; padding: 9px 10px; border-top: 1px solid var(--border); }
+.grp .item:first-child { border-top: 0; }
+.item small { font-weight: 500; color: var(--muted); font-size: 10px; }
+.item .go::after { content: "  >"; color: var(--muted); }
+.item.off { color: var(--muted); font-weight: 600; }
+.item.warn { color: var(--warn); }
+
+/* fields: Android filled fields, iOS one inset group with dividers */
+.form { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.field { border: 1.5px solid var(--border); background: var(--surface); border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; display: flex; align-items: flex-end; gap: 6px; min-height: 38px; }
+.field > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.field small { display: block; color: var(--muted); font-size: 8.5px; font-weight: 500; }
+.field em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--accent); padding-bottom: 1px; }
+/* Android: outlined fields, label set into the top border */
+.phone { --fieldbg: var(--bg); }
+.sheet { --fieldbg: var(--surface); }
+.android .form { gap: 12px; padding-top: 4px; }
+.android .field { position: relative; border: 1.5px solid var(--border); border-radius: 10px; background: var(--fieldbg); padding: 10px 12px 9px; align-items: center; min-height: 40px; }
+.android .field small { position: absolute; top: -7px; left: 9px; padding: 0 4px; background: var(--fieldbg); font-size: 8.5px; line-height: 12px; }
+.android .field.focus { border: 2px solid var(--accent); padding: 9.5px 11.5px 8.5px; }
+.android .field.focus small { color: var(--accent); font-weight: 700; }
+.android .field.err { border: 2px solid var(--warn); padding: 9.5px 11.5px 8.5px; }
+.android .field.err small { color: var(--warn); font-weight: 700; }
+.android .trio { padding-top: 4px; }
+.ios .form { gap: 0; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; overflow: hidden; }
+.ios .form .field { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+.ios .form .field:first-child { border-top: 0; }
+.ios .field.focus small { color: var(--accent); font-weight: 700; }
+.ios .field.err small { color: var(--warn); font-weight: 700; }
+.ios .field.solo { border: 1.5px solid var(--border); border-radius: 12px; }
+.ios .field.solo.focus { border-color: var(--accent); }
+.ios .field.solo.err { border-color: var(--warn); }
+.caret { display: inline-block; width: 1.5px; height: 11px; background: var(--accent); vertical-align: -1px; margin-left: 1px; }
+.dots { letter-spacing: .12em; }
+.mono { font-family: var(--mono); letter-spacing: .03em; }
+.hint { font-size: 9px; color: var(--muted); padding: 0 4px; line-height: 1.4; }
+.hint.err { color: var(--warn); font-weight: 700; }
+.meter { display: flex; gap: 3px; padding: 0 4px; }
+.meter i { flex: 1; height: 4px; border-radius: 2px; background: var(--border); }
+.meter i.on { background: var(--green); }
+
+/* buttons */
+.fin { background: var(--accent); color: var(--accent-on); text-align: center; font-weight: 800; font-size: 13.5px; padding: 12px; border-radius: 18px; flex: none; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; }
+.ios .fin, .ios .ghost, .ios .idp { border-radius: 99px; }
+.fin.dim { opacity: .38; }
+.ghost { text-align: center; font-weight: 800; font-size: 12.5px; padding: 10px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 18px; flex: none; min-height: 40px; }
+.ghost.dim { opacity: .38; }
+.text-btn { text-align: center; font-size: 11px; font-weight: 700; color: var(--accent); flex: none; padding: 2px; }
+.text-btn.end { text-align: right; padding-right: 4px; }
+.small { font-size: 9.5px; color: var(--muted); text-align: center; line-height: 1.4; padding: 0 6px; }
+.body { font-size: 11px; line-height: 1.45; padding: 0 2px; }
+.mark { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 12px; padding: 0 2px; }
+.mark svg { width: 18px; height: 18px; flex: none; }
+
+/* third-party sign-in: secondary weight, below the main form */
+.idp { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 11.5px; font-weight: 700; padding: 9px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 18px; flex: none; min-height: 38px; }
+.idp i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--muted); display: inline-block; font-style: normal; font-size: 8px; font-weight: 800; color: var(--muted); text-align: center; line-height: 11px; }
+.idps { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.or { display: flex; align-items: center; gap: 8px; font-size: 9.5px; color: var(--muted); flex: none; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* recovery key */
+.key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 6px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 9px 10px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .03em; flex: none; }
+.key span { display: flex; gap: 4px; align-items: baseline; }
+.key span.hl { color: var(--accent); }
+.key em { font-style: normal; font-size: 7.5px; color: var(--muted); width: 11px; text-align: right; font-family: system-ui, sans-serif; }
+.btnrow { display: flex; gap: 6px; flex: none; }
+.btnrow > div { flex: 1; text-align: center; font-weight: 800; font-size: 11px; padding: 8px 4px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; }
+.ios .btnrow > div { border-radius: 99px; }
+.trio { display: flex; gap: 6px; flex: none; }
+.trio .field { flex: 1; min-height: 36px; padding: 5px 7px; font-size: 11px; }
+
+/* overlays and system parts */
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 3; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--surface); padding: 8px var(--E) var(--E); display: flex; flex-direction: column; gap: 9px; border-radius: 26px 26px 0 0; }
+.ios .sheet { left: 8px; right: 8px; bottom: 8px; border-radius: calc(var(--R) - 8px); border: 1.5px dashed var(--green); background: color-mix(in srgb, var(--surface) 92%, transparent); padding: 8px 10px 10px; }
+.handle { width: 34px; height: 4px; border-radius: 3px; background: var(--border); margin: 0 auto; }
+.sheet h4 { margin: 0; font-size: 14px; padding: 0 2px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 10.5px; line-height: 1.4; font-weight: 600; padding: 0 2px; }
+.check i { flex: none; width: 15px; height: 15px; border: 1.5px solid var(--ink); border-radius: 4px; margin-top: 1px; }
+.ios .check i { border-radius: 50%; }
+.banner { border: 1.5px solid var(--warn); color: var(--warn); border-radius: 10px; padding: 7px 10px; font-size: 10.5px; font-weight: 700; flex: none; }
+.kbd { flex: none; background: var(--alt); border-top: 1px solid var(--border); padding: 6px 4px 10px; display: flex; flex-direction: column; gap: 5px; }
+.kbd div { display: flex; gap: 3px; justify-content: center; }
+.kbd i { height: 22px; flex: 0 0 20px; border-radius: 4px; background: var(--surface); }
+.kbd i.w { flex: 1 1 auto; }
+.kbd i.go { flex: 0 0 46px; background: var(--accent); }
+.spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; }
+
+/* button states strip */
+.states { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 18px; }
+.states > div { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 14px; min-width: 0; }
+.states h3 { margin: 0 0 10px; font-size: 15px; }
+.srow { display: grid; grid-template-columns: 76px 1fr; gap: 8px 12px; align-items: center; font-size: 12.5px; }
+.srow > span { color: var(--muted); }
+.srow .fin { font-size: 12.5px; min-height: 38px; padding: 8px; }
+.pa .fin.press { border-radius: 10px; filter: brightness(.88); }
+.pi .fin { border-radius: 99px; }
+.pi .fin.press { opacity: .7; transform: scale(.97); }
+
+/* questions */
+.q { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.q li { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 12px 14px; font-size: 14px; min-width: 0; }
+.q b { display: block; margin-bottom: 4px; }
+.q .rec { color: var(--green); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<main>
+  <h1>Account screens</h1>
+  <p class="lead">Four screens: Sign in, Recovery key, Recover account and Account. Each is shown on Android and iPhone in light, then in a second state in dark, followed by how it behaves.</p>
+
+  <section id="s1"></section>
+  <section id="s2"></section>
+  <section id="s3"></section>
+  <section id="s4"></section>
+
+  <h2>Buttons</h2>
+  <p class="sec-sub">One primary button per screen. On iPhone, buttons at the bottom keep the same gap to the screen edge on the sides, the bottom and around the corner.</p>
+  <div class="states">
+    <div class="pa"><h3>Android</h3><div class="srow">
+      <span>Ready</span><div class="fin">Log in</div>
+      <span>Pressed</span><div class="fin press">Log in</div>
+      <span>Working</span><div class="fin"><i class="spin"></i>Logging in</div>
+      <span>Unavailable</span><div class="fin dim">Log in</div>
+    </div></div>
+    <div class="pi"><h3>iPhone</h3><div class="srow">
+      <span>Ready</span><div class="fin">Log in</div>
+      <span>Pressed</span><div class="fin press">Log in</div>
+      <span>Working</span><div class="fin"><i class="spin"></i>Logging in</div>
+      <span>Unavailable</span><div class="fin dim">Log in</div>
+    </div></div>
+  </div>
+  <ul class="behave">
+    <li><b>Press</b>Android: the corners tighten with a short spring. iPhone: the native press dims the button slightly.</li>
+    <li><b>Working</b>The label stays, a progress mark appears, and the fields lock so nothing changes mid-request.</li>
+    <li><b>Unavailable</b>Shown only while required fields are empty. Every other problem is explained in words beside the field.</li>
+    <li><b>Reduce motion</b>Springs become a plain fade. Nothing moves on its own.</li>
+  </ul>
+
+  <h2>Decisions needed</h2>
+  <ol class="q">
+    <li><b>1. Is an account optional?</b><span class="rec">Recommended:</span> yes. Waypoint works fully without one, as it does today. First launch offers Sign in once, with Not now.</li>
+    <li><b>2. Confirming the key</b><span class="rec">Recommended:</span> enter 3 random groups. Skipping requires an explicit acknowledgement. No plain "I saved it" checkbox.</li>
+    <li><b>3. Email and phone</b><span class="rec">Recommended:</span> not collected at sign-up. Requested later, when finding friends is built, with the reason stated.</li>
+    <li><b>4. Google and Apple</b><span class="rec">Recommended:</span> show both buttons now; until implemented, they say so when tapped. They identify you; your password or recovery key still unlocks your encrypted data (open question 34).</li>
+  </ol>
+</main>
+
+<script>
+const KEY = ['7Q4MZ', 'K2D9R', 'HX3TB', '0WFNA', '5JC8V', 'Y6E1P', 'RM2KQ', 'G9TZX', '4BHN7', 'D0SVW', '3F8E2'];
+const $ = (id) => document.getElementById(id);
+const hdr = (p, t) => `<div class="${p === 'ios' ? 'hdr-i' : 'hdr-a'}">${t}</div>`;
+const back = (p, label) => `<span class="fab glass">${p === 'ios' ? '&lt; ' + label : 'Back'}</span>`;
+const seg = (a, on) => `<div class="seg">${a.map((t, i) => `<span class="${i === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const item = (label, val = '', cls = '', kind = 'go') => `<div class="item ${cls}"><span>${label}</span><small class="${kind}">${val}</small></div>`;
+const grp = (...items) => `<div class="grp">${items.join('')}</div>`;
+const field = (label, value, o = {}) =>
+  `<div class="field ${o.state || ''} ${o.solo ? 'solo' : ''}"><div><small>${label}</small><span class="${o.mono ? 'mono' : ''} ${o.dots ? 'dots' : ''}">${value}</span>${o.state === 'focus' ? '<i class="caret"></i>' : ''}</div>${o.show ? '<em>Show</em>' : ''}</div>`;
+const form = (...f) => `<div class="form">${f.join('')}</div>`;
+const pw = (n) => '&#8226;'.repeat(n);
+const meter = (n, word) => `<div class="meter">${[0, 1, 2, 3].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div><div class="hint">${word}</div>`;
+const mark = `<div class="mark"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5c-3 0-5.5 2.4-5.5 5.4 0 4 5.5 9.6 5.5 9.6s5.5-5.6 5.5-9.6C14.5 3.9 12 1.5 9 1.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg>Waypoint</div>`;
+const idps = `<div class="or">or continue with</div><div class="idps"><div class="idp"><i>G</i>Continue with Google</div><div class="idp"><i>A</i>Continue with Apple</div></div>`;
+const keyGrid = (hl = []) => `<div class="key" aria-label="Example recovery key">${KEY.map((g, i) => `<span class="${hl.includes(i + 1) ? 'hl' : ''}"><em>${i + 1}</em>${g}</span>`).join('')}</div>`;
+const kbd = () => {
+  const r = (n) => `<div>${'<i></i>'.repeat(n)}</div>`;
+  return `<div class="kbd">${r(10)}${r(9)}${r(7)}<div><i></i><i class="w"></i><i class="go"></i></div></div>`;
+};
+
+const frame = (p, theme, s) =>
+  `<div class="phone ${p} ${theme}"><div class="status"><span>9:41</span><span>5G 100%</span></div><div class="stack">${s.body}</div>${s.after || ''}${s.overlay || ''}</div>`;
+const fig = (html, cap, sub) => `<figure>${html}<figcaption>${cap}<span>${sub}</span></figcaption></figure>`;
+const section = (id, title, sub, main, alt, capMain, capAlt, behave) => {
+  $(id).innerHTML = `<h2>${title}</h2><p class="sec-sub">${sub}</p><div class="pair">
+    ${fig(frame('android', 'light', main('android')), 'Android', capMain)}
+    ${fig(frame('ios', 'light', main('ios')), 'iPhone', capMain)}
+    ${fig(frame('android', 'dark', alt('android')), 'Android, dark', capAlt)}
+    ${fig(frame('ios', 'dark', alt('ios')), 'iPhone, dark', capAlt)}
+  </div><ul class="behave">${behave.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join('')}</ul>`;
+};
+
+/* 1. Sign in */
+section('s1', 'Sign in', 'Opened from the Account row on You, and once on first launch. Logging in and creating an account share one screen.',
+  (p) => ({ body: `${back(p, 'You')}${mark}${hdr(p, 'Sign in')}${seg(['Log in', 'Create account'], 0)}
+    ${form(field('Username', 'maria.runs'), field('Password', pw(10), { dots: true, show: true }))}
+    <div class="text-btn end">Forgot password?</div>
+    <div class="fin">Log in</div>${idps}
+    <div class="grow"></div><div class="small">Encrypted on this device before upload. <span style="color:var(--accent);font-weight:700">What the server can see</span></div>` }),
+  (p) => ({
+    body: `${back(p, 'You')}${hdr(p, 'Sign in')}${seg(['Log in', 'Create account'], 1)}
+      ${form(field('Username', 'maria.runs'), field('Password', pw(12), { dots: true, show: true, state: 'focus' }))}
+      ${meter(3, 'Strong. Passwords cannot be reset, so choose one you will remember.')}
+      <div class="grow"></div><div class="fin">Create account</div>`,
+    after: kbd(),
+  }),
+  'Log in. Email and password first; Google and Apple below.',
+  'Create account while typing. The button rides above the keyboard.',
+  [['Keyboard', 'Username shows Next, password shows Go. Password managers can fill both, and the phone can suggest a strong password.'],
+   ['Checks', 'Name rules and password strength update while typing. The server is only contacted on Log in or Create account.'],
+   ['Errors', 'A wrong password reads "Incorrect username or password." Repeated attempts show a wait time in place of the button.'],
+   ['Google and Apple', 'Until implemented, tapping shows "Not available yet." in a brief message. Nothing is sent.']]);
+
+/* 2. Recovery key */
+section('s2', 'Recovery key', 'Follows Create account and a recovery. The key is shown once and confirmed on the same screen.',
+  (p) => ({ body: `${hdr(p, 'Recovery key')}<div class="body">If you forget your password, this key is the only way to restore your account. Waypoint cannot reset it for you.</div>
+    ${keyGrid([3, 7, 10])}<div class="btnrow"><div>Copy</div><div>Save to file</div></div>
+    <div class="glab">Confirm groups 3, 7 and 10</div>
+    <div class="trio">${field('3', 'HX3TB', { mono: true, solo: true })}${field('7', 'RM2', { mono: true, state: 'focus', solo: true })}${field('10', '', { mono: true, solo: true })}</div>
+    <div class="grow"></div><div class="text-btn">Skip</div><div class="fin dim">Done</div>` }),
+  (p) => ({
+    body: `${hdr(p, 'Recovery key')}<div class="body">If you forget your password, this key is the only way to restore your account.</div>${keyGrid()}`,
+    overlay: `<div class="scrim"></div><div class="sheet"><div class="handle"></div><h4>Skip confirmation?</h4>
+      <div class="body">Without this key, a forgotten password means your activities cannot be recovered by anyone.</div>
+      <div class="check"><i></i><span>I understand my data will be lost if I forget my password.</span></div>
+      <div class="fin">Return to key</div><div class="ghost dim">Skip</div></div>`,
+  }),
+  'The groups to confirm are picked at random and marked in the key.',
+  'Skip stays unavailable until the box is ticked.',
+  [['Entering groups', 'Each box moves to the next after 5 characters. Case, spaces and dashes are ignored. Done becomes available when all three match.'],
+   ['Copy', 'The clip is marked sensitive, so it is hidden from previews, and it is cleared after 60 seconds.'],
+   ['Save to file', 'Opens the system file picker. Waypoint never chooses a location or uploads the file.'],
+   ['Leaving', 'Back is disabled on this screen. Until the key is confirmed, the Account page shows "Not confirmed".']]);
+
+/* 3. Recover account */
+section('s3', 'Recover account', 'Opened from Forgot password. Ends on the Recovery key screen with a new key.',
+  (p) => ({ body: `${back(p, 'Sign in')}${hdr(p, 'Recover account')}
+    ${form(field('Username', 'maria.runs'), field('Recovery key', '7Q4MZ-K2D9R-HX3TB-0WFNA-5JC8V-Y6E1P-RM2KQ-G9TZX-4BHN7-D0SVW-3F8E2', { mono: true }), field('New password', pw(11), { dots: true, show: true, state: 'focus' }))}
+    ${meter(3, 'Strong.')}
+    <div class="grow"></div><div class="small">Your activities are kept. All devices are signed out and a new key is issued.</div><div class="fin">Recover account</div>` }),
+  (p) => ({ body: `${back(p, 'Sign in')}${hdr(p, 'Recover account')}
+      ${form(field('Username', 'maria.runs'), field('Recovery key', '7Q4MZ-K2D9R-HX3TB-0WFNA-5JC8V-Y6E1P-RM2KQ-G9TZK-4BHN7-D0SVW-3F8E2', { mono: true, state: 'err' }))}
+      <div class="hint err">This key contains a typo. Check each group against your saved copy.</div>
+      ${form(field('New password', pw(11), { dots: true, show: true }))}
+      <div class="grow"></div><div class="fin dim">Recover account</div>` }),
+  'Paste is accepted; the key is tidied into groups as it is entered.',
+  'A typo is caught on the phone, and the message sits directly under the key.',
+  [['Entering the key', 'Dashes are added automatically after every 5 characters. Letters that look alike, such as O and 0, are read as the same.'],
+   ['Checks', 'The key\'s built-in check finds typos before anything is sent. The server answers every failure the same way.'],
+   ['Too many attempts', 'No banner. The fields stay as typed and the button reads "Try again in 0:28", counting down until it becomes available again.'],
+   ['Success', 'The new key is shown at once. The old key and the old password stop working.']]);
+
+/* 4. Account */
+section('s4', 'Account', 'Replaces Sign in on the You tab once signed in. Items marked Later are not part of this step.',
+  (p) => ({ body: `${back(p, 'You')}${hdr(p, 'Account')}${grp(item('Username', 'maria.runs', '', ''))}
+    <div class="glab">Backup</div>${grp(item('Back up now', 'Just now'))}
+    <div class="glab">Security</div>${grp(item('Change password'), item('Recovery key', 'Set up'), item('Devices', 'Later', 'off', ''))}
+    <div class="glab">Linked sign-in</div>${grp(item('Google', 'Later', 'off', ''), item('Apple', 'Later', 'off', ''))}
+    ${grp(item('Sign out', '', 'warn', ''))}<div class="grow"></div>` }),
+  (p) => ({
+    body: `${back(p, 'You')}${hdr(p, 'Account')}${grp(item('Username', 'maria.runs', '', ''))}<div class="glab">Backup</div>${grp(item('Back up now', 'Syncing', '', ''))}<div class="glab">Security</div>${grp(item('Change password'), item('Recovery key', 'Set up'))}`,
+    overlay: `<div class="scrim"></div><div class="sheet"><div class="handle"></div><h4>Change password</h4>
+      ${form(field('Current password', pw(9), { dots: true, show: true }), field('New password', pw(12), { dots: true, show: true, state: 'focus' }))}
+      ${meter(3, 'Strong. Other devices will be signed out.')}
+      <div class="fin">Change password</div></div>`,
+  }),
+  'Grouped the same way as the rest of You.',
+  'Change password opens as a sheet.',
+  [['Backup', 'Shows when the last backup worked, or Syncing, Problem (with the reason beneath) or Off. Tap to back up now. When Off, it asks for the password once on this phone.'],
+   ['Change password', 'Asks for the current password because the server only allows a change shortly after signing in. The recovery key stays valid.'],
+   ['Recovery key', 'Shows Set up, Not confirmed or Not set up. Opens a sheet to replace the key, which signs nothing out. The old key stops working once the new one is confirmed.'],
+   ['Sign out', 'Asks to confirm. Activities stay on this phone; nothing is deleted.'],
+   ['Delete account', 'Comes with account export, in a later step.']]);
+</script>

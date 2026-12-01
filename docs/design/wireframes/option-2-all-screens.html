@@ -1,0 +1,497 @@
+<title>Waypoint Wireframes All Screens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Record and Activity detail drawn as layers (map, floating controls, sheet) on Android and iPhone, plus the single trail colour shown on light and dark maps. */
+:root {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0;
+  --ink: #1E2420; --muted: #5A625B; --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F;
+  --trail: #D4247C; --page: #F6F3EC;
+  --mapland: #E4DFD0; --maproad: #FFFFFF; --mappark: #D3DDC4; --mapwater: #C6D9DB;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+    --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A;
+    --page: #151815;
+    --mapland: #232823; --maproad: #3A413A; --mappark: #1D281D; --mapwater: #16242A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+  --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A;
+  --page: #151815;
+  --mapland: #232823; --maproad: #3A413A; --mappark: #1D281D; --mapwater: #16242A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--page); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.25; margin: 46px 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 65ch; }
+.lead { color: var(--muted); font-size: 16px; }
+.note { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--muted); max-width: 65ch; }
+.pair { display: flex; flex-wrap: wrap; gap: 28px 32px; justify-content: center; margin: 22px 0 18px; }
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; }
+figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+
+/* frame tokens: a frame can be forced dark */
+.phone.dark {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C; --ink: #ECE8DF; --muted: #A7AEA6;
+  --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A;
+  --mapland: #232823; --maproad: #3A413A; --mappark: #1D281D; --mapwater: #16242A; color-scheme: dark;
+}
+.phone.light {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0; --ink: #1E2420; --muted: #5A625B;
+  --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F;
+  --mapland: #E4DFD0; --maproad: #FFFFFF; --mappark: #D3DDC4; --mapwater: #C6D9DB;
+}
+.phone { position: relative; width: 264px; height: 548px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+.android { border-radius: 24px; }
+.ios { border-radius: 42px; }
+.map { position: absolute; inset: 0; z-index: -1; }
+.map svg { width: 100%; height: 100%; display: block; }
+.status { display: flex; justify-content: space-between; font-size: 10px; padding: 8px 18px 0; min-height: 22px; font-weight: 600; }
+.stack { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 10px 8px; gap: 8px; }
+.grow { flex: 1; }
+.row { display: flex; gap: 6px; align-items: center; }
+.row > * { min-width: 0; }
+
+/* layer 2: floating controls */
+.fab { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 99px; font-size: 10.5px; font-weight: 700; padding: 6px 11px; display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; }
+.fab i { width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; display: inline-block; }
+.ios .glass { border: 1.5px dashed var(--green); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.android .glass { background: var(--alt); }
+.fab.primary { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+.tag { position: absolute; font-size: 8px; font-weight: 800; letter-spacing: .04em; color: var(--green); background: var(--bg); padding: 0 4px; z-index: 5; }
+
+/* Record */
+.pills { display: flex; gap: 6px; }
+.pill-btn { flex: 1; text-align: center; font-size: 11.5px; font-weight: 800; padding: 11px 4px; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 14px; white-space: nowrap; }
+.ios .pill-btn { border-radius: 12px; }
+.pill-btn.sel { border: 2.5px solid var(--accent); }
+.pill-btn.more { flex: 0 0 auto; padding-inline: 10px; font-weight: 600; color: var(--muted); }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.chip { font-size: 9.5px; font-weight: 700; border: 1.5px solid var(--border); background: var(--surface); border-radius: 99px; padding: 2px 8px; color: var(--muted); }
+.chip.ok::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 4px; }
+.start { background: var(--accent); color: var(--accent-on); font-weight: 800; font-size: 15px; text-align: center; padding: 15px 8px; }
+.android .start { border-radius: 18px; }
+.ios .start { border-radius: 14px; }
+.text-btn { text-align: center; font-size: 11px; font-weight: 700; text-decoration: underline; padding: 2px; }
+.sheet-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 9px; display: flex; flex-direction: column; gap: 8px; }
+
+/* More sheet */
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 3; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--surface); border-top: 1.5px solid var(--border); padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.android .sheet { border-radius: 24px 24px 0 0; }
+.ios .sheet { left: 8px; right: 8px; bottom: 8px; border-radius: 34px; border: 1.5px dashed var(--green); padding-bottom: 12px; }
+.handle { width: 34px; height: 4px; border-radius: 3px; background: var(--border); margin: 0 auto 6px; }
+.sheet h4 { margin: 2px 4px 4px; font-size: 14px; }
+.li { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; padding: 9px 6px; border-top: 1px solid var(--border); }
+.li small { font-weight: 500; color: var(--muted); font-size: 10.5px; }
+
+/* Button colour options */
+.altrow { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0; }
+.alt { flex: 1 1 200px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.alt.pick { border: 2.5px solid var(--ink); }
+.altname { font-weight: 800; font-size: 14px; }
+.altname span { font-size: 11px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+.altbtn { background: var(--accent); color: var(--accent-on); font-weight: 800; text-align: center; padding: 10px; border-radius: 12px; font-size: 14px; }
+.alttab { font-size: 13px; font-weight: 800; color: var(--accent); border-bottom: 3px solid var(--accent); padding: 2px 0 5px; width: max-content; }
+.altdark { background: #0B0D0B; border-radius: 10px; padding: 8px; }
+/* Record menu over the map */
+.blurmap { position: absolute; inset: 0; z-index: -1; filter: blur(7px); -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 52%); mask-image: linear-gradient(to bottom, transparent 30%, #000 52%); }
+.blurmap svg { width: 100%; height: 100%; display: block; }
+.stack { overflow: hidden; }
+.msheet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 9px 10px 8px; }
+.android .msheet { background: var(--surface); border-top: 1.5px solid var(--border); border-radius: 24px 24px 0 0; }
+.android .msheet.clear { background: color-mix(in srgb, var(--surface) 45%, transparent); border-style: dashed; }
+.ios .msheet { margin: 0 8px 6px; border: 1.5px dashed var(--green); border-radius: 34px; background: color-mix(in srgb, var(--surface) 35%, transparent); }
+.msheet .scard { padding: 5px 9px 6px; }
+.msheet .start-sm { margin-top: 5px; padding: 7px; }
+/* Sport cards */
+.scard { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 7px 9px 8px; }
+.ios .scard { border-radius: 14px; }
+.srow { display: flex; align-items: center; gap: 8px; }
+.srow .nm { font-weight: 800; font-size: 13.5px; flex: 1; }
+.srow .chev { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.ico { width: 20px; height: 20px; border-radius: 50%; background: var(--alt); border: 1.5px solid var(--border); display: inline-block; flex: none; }
+.ico.sm { width: 18px; height: 18px; margin-right: 9px; vertical-align: middle; }
+.start-sm { margin-top: 6px; background: var(--accent); color: var(--accent-on); font-weight: 800; font-size: 12.5px; text-align: center; padding: 8px; border-radius: 12px; }
+.more-btn { text-align: center; font-weight: 800; font-size: 12px; padding: 9px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface); }
+.sheet.tall { top: 9%; }
+.search { background: var(--alt); border-radius: 99px; padding: 7px 12px; font-size: 11px; color: var(--muted); margin: 0 2px 6px; }
+.glabel { font-size: 10.5px; font-weight: 800; padding: 6px 4px 2px; }
+.recent { display: flex; gap: 10px; padding: 2px 4px 6px; }
+.recent div { text-align: center; font-size: 9.5px; font-weight: 700; }
+.recent i { display: block; width: 36px; height: 36px; border-radius: 50%; background: var(--alt); border: 1.5px solid var(--border); margin: 0 auto 3px; }
+.sheet.tall .li { padding: 7px 4px; font-weight: 600; }
+/* Detail */
+.detail-top { display: flex; justify-content: space-between; padding: 4px 10px 0; }
+.info { margin: 0 6px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 22px 22px 0 0; padding: 8px 12px 0; display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 0; }
+.ios .info { margin: 0 8px 6px; border-radius: 30px; border: 1.5px dashed var(--green); padding-bottom: 8px; }
+.stat4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.stat4 div { font-size: 8.5px; color: var(--muted); }
+.stat4 b { display: block; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tabs { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--muted); border-bottom: 1.5px solid var(--border); }
+.tabs span { padding: 4px 4px 6px; }
+.tabs .on { color: var(--accent); border-bottom: 2.5px solid var(--accent); }
+.title { font-size: 16px; font-weight: 800; }
+.sub { font-size: 10px; color: var(--muted); }
+.lock { font-size: 9px; font-weight: 700; border: 1.5px solid var(--border); border-radius: 99px; padding: 1px 7px; color: var(--muted); display: inline-block; }
+.chart { border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); padding: 5px 8px 2px; font-size: 9.5px; font-weight: 700; }
+.chart svg { width: 100%; height: 30px; display: block; }
+
+/* bottom navigation */
+.nav { display: flex; justify-content: space-around; font-size: 9px; color: var(--muted); }
+.nav span { text-align: center; padding: 3px 0; }
+.nav .on { color: var(--accent); font-weight: 800; }
+.nav i { display: block; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; margin: 0 auto 2px; }
+.nav .on i { border-radius: 50%; }
+.nav-a { border-top: 1.5px solid var(--border); background: var(--surface); padding: 6px 4px 8px; }
+.nav-a .on i { width: 30px; height: 16px; border-radius: 9px; background: var(--alt); }
+.nav-i { margin: 0 10px 10px; border: 1.5px dashed var(--green); border-radius: 99px; padding: 5px 6px; position: relative; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+
+/* layers diagram */
+.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin: 16px 0; }
+.ldiag { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 16px 14px; }
+.ldiag h3 { margin: 0 0 10px; font-size: 15px; }
+.lay { border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 13px; margin-bottom: -6px; position: relative; background: var(--bg); }
+.lay b { display: block; }
+.lay span { color: var(--muted); font-size: 12px; }
+.lay.l2 { margin-left: 14px; margin-right: -6px; background: var(--alt); }
+.lay.l3 { margin-left: 28px; margin-right: -12px; background: var(--surface); }
+.ldiag.ios .lay.l2 { border-style: dashed; border-color: var(--green); }
+.lay-gap { height: 12px; }
+
+/* trail colour */
+.swatches { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 14px 0; align-items: flex-start; }
+.sw { width: 150px; }
+.sw .chipbox { height: 74px; border-radius: 10px; border: 1.5px solid var(--border); position: relative; overflow: hidden; }
+.sw .chipbox svg { width: 100%; height: 100%; display: block; }
+.sw div.cap { font-size: 12.5px; margin-top: 6px; color: var(--muted); }
+.big-swatch { width: 100px; height: 74px; border-radius: 10px; background: var(--trail); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 12px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.legend { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px 22px; font-size: 14px; }
+.legend li { display: flex; gap: 10px; align-items: baseline; }
+.legend .k { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.n { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 10px; font-weight: 700; display: grid; place-items: center; z-index: 6; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="basemap" viewBox="0 0 264 548" preserveAspectRatio="xMidYMid slice">
+      <rect width="264" height="548" style="fill:var(--mapland)"/>
+      <path d="M-10 90C40 70 90 110 140 95S230 60 280 90V190C220 170 170 200 120 185S30 170 -10 195Z" style="fill:var(--mappark)"/>
+      <path d="M150 300C190 280 240 300 280 290V420C240 410 200 440 160 420S120 330 150 300Z" style="fill:var(--mapwater)"/>
+      <g style="stroke:var(--maproad);fill:none;stroke-linecap:round">
+        <path d="M0 150H264" stroke-width="7"/><path d="M0 260H264" stroke-width="5"/><path d="M0 360H264" stroke-width="7"/><path d="M0 460H264" stroke-width="4"/>
+        <path d="M60 0V548" stroke-width="6"/><path d="M130 0V548" stroke-width="4"/><path d="M205 0V548" stroke-width="7"/>
+        <path d="M0 210L264 240" stroke-width="3"/><path d="M0 410L264 390" stroke-width="3"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+/* More screens, menus and large-screen layouts */
+:root { --danger: #B3261E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --danger: #F2877F; } }
+:root[data-theme="dark"] { --danger: #F2877F; }
+.phone.dark { --danger: #F2877F; }
+.phone.light { --danger: #B3261E; }
+.hdr-a { font-size: 20px; font-weight: 800; }
+.hdr-i { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.seg { display: flex; border: 1.5px solid var(--border); background: var(--surface); overflow: hidden; }
+.android .seg { border-radius: 14px; }
+.ios .seg { border-radius: 99px; }
+.seg span { flex: 1; text-align: center; font-size: 10px; font-weight: 700; padding: 6px 2px; color: var(--muted); white-space: nowrap; }
+.seg .on { background: var(--accent); color: var(--accent-on); }
+.stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.stat3 div { font-size: 8.5px; color: var(--muted); }
+.stat3 b { display: block; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.acard { border: 1.5px solid var(--border); background: var(--surface); border-radius: 14px; padding: 8px 9px; display: flex; flex-direction: column; gap: 6px; font-size: 10px; color: var(--muted); }
+.acard b { color: var(--ink); }
+.acard svg { width: 100%; height: 50px; border-radius: 8px; display: block; }
+.foot { display: flex; gap: 16px; font-size: 10px; font-weight: 700; color: var(--muted); border-top: 1.5px solid var(--border); padding-top: 5px; }
+.rrow { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border); padding: 6px 2px; font-size: 10px; color: var(--muted); }
+.rrow svg { width: 56px; height: 36px; border-radius: 6px; flex: none; }
+.rrow b { display: block; font-size: 11.5px; color: var(--ink); }
+.grp { border: 1.5px solid var(--border); background: var(--surface); border-radius: 14px; overflow: hidden; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; padding: 8px 10px; border-top: 1px solid var(--border); }
+.grp .item:first-child { border-top: 0; }
+.item small { font-weight: 500; color: var(--muted); font-size: 10px; }
+.item .go::after { content: "  >"; color: var(--muted); }
+.tog { width: 26px; height: 15px; border-radius: 99px; background: var(--border); position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); }
+.tog.on { background: var(--accent); }
+.tog.on::after { left: 13px; }
+.glab { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 4px 0; }
+.pic { border: 1.5px solid var(--border); background: var(--surface); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 5px; align-self: center; width: 156px; font-size: 9px; color: var(--muted); }
+.pic svg { width: 100%; height: 62px; border-radius: 8px; display: block; }
+.hero { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 9px 12px; }
+.hero small { font-size: 9px; color: var(--muted); display: block; }
+.hero b { font-size: 34px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 5px; justify-content: center; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+.dots i.on { background: var(--ink); }
+.btnrow { display: flex; gap: 7px; }
+.btnrow > div { flex: 1; text-align: center; font-weight: 800; font-size: 12px; padding: 12px 6px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; }
+.fin { background: var(--accent); color: var(--accent-on); text-align: center; font-weight: 800; font-size: 15px; padding: 14px; border-radius: 14px; }
+.field { border: 1.5px solid var(--border); background: var(--surface); border-radius: 10px; padding: 7px 10px; font-size: 11px; font-weight: 700; }
+.field small { display: block; color: var(--muted); font-size: 8.5px; font-weight: 500; }
+.side { position: absolute; right: 10px; top: 112px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.menu { position: absolute; z-index: 6; background: var(--surface); border: 1.5px solid var(--border); padding: 4px 0; min-width: 150px; font-size: 11px; font-weight: 700; }
+.android .menu { border-radius: 14px; right: 10px; top: 62px; }
+.ios .menu { border-radius: 22px; border: 1.5px dashed var(--green); right: 10px; top: 76px; background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.menu div { padding: 8px 14px; }
+.menu .sep { border-top: 1px solid var(--border); padding: 0; margin: 3px 0; }
+.menu .dng { color: var(--danger); }
+.faux { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 4px 10px; opacity: .55; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px 20px; justify-items: center; }
+.screenhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 34px 0 4px; }
+.screenhead h3 { margin: 0; font-size: 18px; }
+.screenhead span { color: var(--muted); font-size: 14px; }
+
+/* large screens */
+.dev { position: relative; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); display: flex; overflow: hidden; isolation: isolate; font-size: 9px; }
+.dev.android { border-radius: 16px; }
+.dev.ios { border-radius: 22px; }
+.dev.col { flex-direction: column; }
+.rail { width: 46px; flex: none; border-right: 1.5px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 9px; align-items: center; padding: 12px 0; font-size: 7.5px; color: var(--muted); }
+.rail span { text-align: center; }
+.rail i { display: block; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 4px; margin: 0 auto 1px; }
+.rail .on { color: var(--accent); font-weight: 800; }
+.rail .on i { border-radius: 50%; }
+.ios .rail { margin: 6px; height: calc(100% - 12px); border: 1.5px dashed var(--green); border-radius: 18px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.pane { min-width: 0; padding: 8px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+.pane.list { border-right: 1.5px solid var(--border); }
+.pane.grow { flex: 1; }
+.mini { border: 1.5px solid var(--border); background: var(--surface); border-radius: 8px; padding: 5px 7px; font-size: 8.5px; }
+.mini b { color: var(--ink); font-size: 10px; display: block; }
+.dmap { border-radius: 8px; border: 1.5px solid var(--border); overflow: hidden; flex: 1; min-height: 40px; position: relative; }
+.dmap svg { width: 100%; height: 100%; display: block; }
+.crease { position: absolute; z-index: 5; pointer-events: none; }
+.crease.v { top: 0; bottom: 0; left: 50%; border-left: 1.5px dashed var(--muted); }
+.crease.h { left: 0; right: 0; top: 50%; border-top: 1.5px dashed var(--muted); }
+.crease span { position: absolute; font-size: 7.5px; font-weight: 800; letter-spacing: .08em; color: var(--muted); background: var(--bg); padding: 0 3px; }
+.crease.v span { top: 4px; left: 3px; }
+.crease.h span { left: 4px; top: -6px; }
+.bigbtn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; text-align: center; font-weight: 800; font-size: 13px; padding: 13px 6px; color: var(--ink); }
+.bigbtn.fin2 { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+.hint { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; max-width: 46ch; }
+</style>
+<main>
+  <h1>Waypoint wireframes: all screens and all screen sizes</h1>
+  <p class="lead">The rest of the phone screens, the menus, and how everything adapts on tablets, iPads and foldables. Same style as Option 2: ink blue buttons, the pink trail colour, layers, floating iPhone sheets.</p>
+  <div class="note">
+    <strong>How to read this.</strong> Every phone screen is drawn twice, Android then iPhone, with the same sections in the same order. A dashed green outline marks real Apple Liquid Glass or a real system sheet. Android has no glass. These are layouts to approve, not the app. Loading, empty and error states, Clubs, Challenges, Segments, the route builder and Messages are not drawn yet.
+  </div>
+
+  <h2>Phone screens</h2>
+  <p>Phones that are not foldable stay in portrait. They never rotate.</p>
+
+  <div class="screenhead"><h3>Feed</h3><span>Your own activity and this week, until accounts exist</span></div>
+  <div class="pair" id="feed"></div>
+  <div class="screenhead"><h3>Maps</h3><span>Map fills the screen. Routes sit in a sheet</span></div>
+  <div class="pair" id="maps"></div>
+  <div class="screenhead"><h3>Log</h3><span>Activities, Summary, Records</span></div>
+  <div class="pair" id="log"></div>
+  <div class="screenhead"><h3>You</h3><span>Profile, display and your data</span></div>
+  <div class="pair" id="you"></div>
+  <div class="screenhead"><h3>Privacy center</h3><span>Who can see what, in one place</span></div>
+  <div class="pair" id="privacy"></div>
+  <div class="screenhead"><h3>Share</h3><span>One button on the activity opens this</span></div>
+  <div class="pair" id="share"></div>
+  <div class="screenhead"><h3>Recording</h3><span>Full screen, solid, high contrast. No glass, no map behind the numbers</span></div>
+  <div class="pair" id="live"></div>
+  <div class="screenhead"><h3>Finish and save</h3><span>Shown after Finish. Nothing is saved until you choose</span></div>
+  <div class="pair" id="finish"></div>
+
+  <h2>Menus and sheets</h2>
+  <p>The same three menus on both platforms. On iPhone they are real system menus and sheets. On Android they are Material menus and sheets.</p>
+  <div class="screenhead"><h3>Activity, More</h3><span>Delete is last, apart from the rest</span></div>
+  <div class="pair" id="menu1"></div>
+  <div class="screenhead"><h3>Sport options</h3><span>Opens from Options on a sport card</span></div>
+  <div class="pair" id="menu2"></div>
+  <div class="screenhead"><h3>Map layers</h3><span>The map follows light and dark</span></div>
+  <div class="pair" id="menu3"></div>
+
+  <h2>Tablets, iPad and foldables</h2>
+  <p>The window width decides the layout, not the kind of device. That also covers split screen, floating windows and iPad windows that can be resized.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Size</th><th>Examples</th><th>Rotation</th><th>Layout</th></tr>
+    <tr><td>Compact, under 600 dp</td><td>Every bar phone, a foldable's cover screen, a narrow window</td><td>Portrait only</td><td>Bottom tab bar, one pane, sheets</td></tr>
+    <tr><td>Medium, 600 to 839 dp</td><td>Small tablet, tablet in portrait, a foldable half-open or unfolded in a narrow window</td><td>Portrait and landscape</td><td>Side rail or sidebar, one pane at a time</td></tr>
+    <tr><td>Expanded, 840 dp and up</td><td>Tablet or iPad in landscape, unfolded foldable</td><td>Portrait and landscape</td><td>Side rail or sidebar, two panes: list and detail, or panel and map</td></tr>
+  </table></div>
+  <ol class="legend">
+    <li><span class="k">1</span><span>Recording never restarts or pauses when you rotate, fold, unfold or resize a window.</span></li>
+    <li><span class="k">2</span><span>On foldables, content may span a flat crease but buttons never sit on it. If the device is half open, the screen splits along the fold.</span></li>
+    <li><span class="k">3</span><span>Wide content such as the Feed stays in a centred column of readable width.</span></li>
+    <li><span class="k">4</span><span>The layers are the same everywhere: content, floating controls, sheet.</span></li>
+  </ol>
+
+  <div class="screenhead"><h3>Log on a tablet, landscape</h3><span>Side rail, list on the left, selected activity on the right</span></div>
+  <div class="pair" id="t1"></div>
+  <div class="screenhead"><h3>Log on an iPad, portrait</h3><span>Under 840 dp wide, so one pane. Tapping a card opens the detail</span></div>
+  <div class="pair" id="t2"></div>
+  <div class="screenhead"><h3>Maps on an iPad, landscape</h3><span>Routes panel on the left, the map takes the rest</span></div>
+  <div class="pair" id="t3"></div>
+  <div class="screenhead"><h3>Recording on a tablet, landscape</h3><span>Numbers and controls on the left, the map on the right</span></div>
+  <div class="pair" id="t4"></div>
+
+  <div class="screenhead"><h3>Foldable</h3><span>Cover screen is a phone. The inner screen is a tablet</span></div>
+  <div class="pair" id="f1"></div>
+  <p class="hint">Dashed line: the fold. In book position (fold upright) the two panes sit either side of it. Held wide, the panes still sit side by side, and the line shows where buttons must not go.</p>
+  <div class="pair" id="f2"></div>
+  <p class="hint">Half-open like a laptop, called tabletop: numbers and the map above the fold, Pause, Lap and Finish below it, close to your thumbs.</p>
+
+  <h2>What to look at</h2>
+  <p>Check the order of sections on each screen, the menus, and whether the large-screen rules match how you want to use a tablet or a foldable. If this is right, I will turn it into the spec and, when you say, start the overhaul.</p>
+</main>
+
+<script>
+const NAV = ['Feed', 'Maps', 'Record', 'Log', 'You'];
+const $ = (id) => document.getElementById(id);
+const trailPath = 'M40 38C55 10 100 8 130 22S180 34 205 12';
+
+const navHTML = (p, active) => {
+  const items = NAV.map((n) => `<span class="${n === active ? 'on' : ''}"><i></i>${n}</span>`).join('');
+  return p === 'ios' ? `<div class="nav nav-i">${items}</div>` : `<div class="nav nav-a">${items}</div>`;
+};
+const frame = (p, o) => {
+  const mapHTML = o.map ? '<div class="map"><svg><use href="#basemap"/></svg></div>' : '';
+  const blurHTML = o.blur ? '<div class="blurmap"><svg><use href="#basemap"/></svg></div>' : '';
+  const nav = o.noNav ? '' : navHTML(p, o.active);
+  return `<div class="phone ${p} ${o.theme || 'light'}" style="${o.style || ''}">${mapHTML}${blurHTML}<div class="status"><span>9:41</span><span>5G 100%</span></div>${o.body}${nav}${o.overlay || ''}</div>`;
+};
+const fig = (html, cap, sub) => `<figure>${html}<figcaption>${cap}<span>${sub}</span></figcaption></figure>`;
+const put = (id, build, subA, subB) => {
+  $(id).innerHTML = fig(build('android'), 'Android', subA) + fig(build('ios'), 'iPhone', subB);
+};
+
+const hdr = (p, t, right = '') =>
+  `<div class="row" style="padding:2px 4px"><div class="${p === 'ios' ? 'hdr-i' : 'hdr-a'} grow">${t}</div>${right}</div>`;
+const back = (p, label) => (p === 'ios' ? `<span class="fab glass">&lt; ${label}</span>` : '<span class="fab glass">Back</span>');
+const seg = (a, on) => `<div class="seg">${a.map((t, i) => `<span class="${i === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const thumb = (h = 50) =>
+  `<svg viewBox="0 0 240 50" preserveAspectRatio="xMidYMid slice" style="height:${h}px"><rect width="240" height="50" style="fill:var(--mapland)"/><path d="M0 18H240M0 36H240M70 0V50M160 0V50" style="stroke:var(--maproad)" stroke-width="3" fill="none"/><path d="${trailPath}" fill="none" style="stroke:var(--bg)" stroke-width="6" stroke-linecap="round"/><path d="${trailPath}" fill="none" style="stroke:var(--trail)" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+const item = (label, val, kind = 'go') =>
+  kind === 'tog' || kind === 'togoff'
+    ? `<div class="item"><span>${label}</span><span class="tog ${kind === 'tog' ? 'on' : ''}"></span></div>`
+    : `<div class="item"><span>${label}</span><small class="${kind}">${val || ''}</small></div>`;
+const grp = (...items) => `<div class="grp">${items.join('')}</div>`;
+const stat3 = (a, b, c) => `<div class="stat3"><div>${a[0]}<b>${a[1]}</b>${a[2] || ''}</div><div>${b[0]}<b>${b[1]}</b>${b[2] || ''}</div><div>${c[0]}<b>${c[1]}</b>${c[2] || ''}</div></div>`;
+const acard = (foot = true) =>
+  `<div class="acard"><div class="row"><span class="ico"></span><div class="grow"><b>You</b><div>Today 15:27, Run</div></div><span class="lock">Only you</span></div><div class="title" style="font-size:14px">Afternoon run</div>${stat3(['Distance', '0.66', 'km'], ['Time', '03:27', 'moving'], ['Pace', '5:13', '/km'])}${thumb()}${foot ? '<div class="foot"><span>Cheer</span><span>Comment</span><span>Share</span></div>' : ''}</div>`;
+const rrow = (name, meta) =>
+  `<div class="rrow"><svg viewBox="0 0 56 36" preserveAspectRatio="xMidYMid slice"><rect width="56" height="36" style="fill:var(--mapland)"/><path d="M8 28C14 8 30 6 40 16S50 12 52 8" fill="none" style="stroke:var(--trail)" stroke-width="2.6" stroke-linecap="round"/></svg><div class="grow"><b>${name}</b>${meta}</div></div>`;
+
+const feed = (p) => frame(p, { active: 'Feed', body: `<div class="stack">${hdr(p, 'Feed')}${seg(['Following', 'Clubs', 'Challenges'], 0)}<div class="b"><strong>This week</strong><div style="margin-top:4px">${stat3(['Activities', '3'], ['Distance', '20.4', 'km'], ['Time', '1:48:20'])}</div></div>${acard()}${acard()}</div>` });
+
+const maps = (p) => frame(p, {
+  active: 'Maps', map: true, blur: p === 'ios',
+  body: `<div class="stack"><div class="fab glass" style="width:100%;justify-content:flex-start;font-weight:600;padding:8px 12px">Search places and routes</div><div class="chips"><span class="chip">Run</span><span class="chip">Any distance</span><span class="chip">Any climb</span><span class="chip">Surface</span></div></div><div class="side"><span class="fab glass">Layers</span><span class="fab glass">Locate</span></div><div class="msheet"><div class="handle"></div><div class="glab">Routes near here</div>${rrow('Lunch loop', '5.2 km, 42 m climb')}${rrow('River path', '8.1 km, 18 m climb')}</div>`,
+});
+
+const log = (p) => frame(p, { active: 'Log', body: `<div class="stack">${hdr(p, 'Log', '<span class="fab">Filter</span>')}${seg(['Activities', 'Summary', 'Records'], 0)}<div class="chips"><span class="chip">All sports</span><span class="chip">This month</span></div>${acard(false)}${acard(false)}</div>` });
+
+const you = (p) => frame(p, {
+  active: 'You',
+  body: `<div class="stack">${hdr(p, 'You')}<div class="b"><div class="row"><span class="ico" style="width:30px;height:30px"></span><div><strong>You</strong><div>Stored on this phone</div></div></div><div style="margin-top:5px">${stat3(['Activities', '14'], ['Distance', '96.2', 'km'], ['Time', '9:12:40'])}</div></div><div class="glab">Display</div>${grp(item('Units', 'Metric'), item('Appearance', 'System'), item('Glove mode', '', 'togoff'))}<div class="glab">Your data</div>${grp(item('Privacy center', ''), item('Backup health', ''), item('Devices', ''), item('Offline maps', '1'))}</div>`,
+});
+
+const privacy = (p) => frame(p, {
+  active: 'You',
+  body: `<div class="stack"><div class="row">${back(p, 'You')}</div><div class="${p === 'ios' ? 'hdr-i' : 'hdr-a'}" style="padding:0 4px">Privacy center</div>${grp(item('Default audience', 'Only me'), item('Privacy zones', '2 set'), item('Who can follow me', 'Approve each'), item('Findable by contacts', 'Off'), item('Hide from search', 'On'))}${grp(item('Delayed sharing', 'Off'), item('Live Share contacts', 'None'), item('Blocked people', '0'), item('App lock', 'Off'))}${grp(item('What can the server see?', ''))}</div>`,
+});
+
+const share = (p) => frame(p, {
+  active: 'Log', noNav: true,
+  body: `<div class="stack"><div class="row">${back(p, 'Activity')}</div><div class="${p === 'ios' ? 'hdr-i' : 'hdr-a'}" style="padding:0 4px">Share</div><div class="pic"><b style="color:var(--ink)">Afternoon run</b>${thumb(62)}${stat3(['', '0.66', 'km'], ['', '03:27'], ['', '5:13', '/km'])}</div>${seg(['Picture', 'Link', 'File'], 0)}${grp(item('Show route', '', 'tog'), item('Hide first and last 200 m', '', 'tog'), item('Show pace', '', 'tog'), item('Story size', '', 'togoff'))}<div class="grow"></div><div class="fin">Share</div></div>`,
+});
+
+const live = (p) => frame(p, {
+  noNav: true,
+  body: `<div class="stack"><div class="row"><span class="chip ok" style="font-size:10px">Recording</span><span class="grow"></span><span class="chip">Strap on</span></div><div class="hero"><small>Time</small><b>12:48</b></div><div class="hero"><small>Distance, km</small><b>2.31</b></div>${stat3(['Moving', '12:30'], ['Pace', '5:24', '/km'], ['Heart rate', '148', 'bpm'])}<div class="dots"><i class="on"></i><i></i><i></i><i></i></div><div style="text-align:center;font-size:9px;color:var(--muted)">Data, Map, Laps, Charts</div><div class="grow"></div><div class="btnrow"><div>Pause</div><div>Lap</div></div><div class="fin">Finish</div></div>`,
+});
+
+const finish = (p) => frame(p, {
+  noNav: true,
+  body: `<div class="stack"><div class="${p === 'ios' ? 'hdr-i' : 'hdr-a'}" style="padding:2px 4px">Save activity</div><div class="acard">${thumb(70)}${stat3(['Distance', '2.31', 'km'], ['Time', '12:48'], ['Pace', '5:24', '/km'])}</div><div class="field"><small>Name</small>Afternoon run</div><div class="field"><small>Sport</small>Run</div><div class="field"><small>Who can see it</small>Only you</div><div class="grow"></div><div class="fin">Save</div><div class="text-btn">Discard</div></div>`,
+});
+
+const menuDetail = (p) => frame(p, {
+  active: 'Log', noNav: true,
+  body: `<div class="faux">${hdr(p, 'Activity', '<span class="fab">More</span>')}${acard(false)}</div>`,
+  overlay: `<div class="menu"><div>Edit</div><div>Share</div><div>Save as route</div><div>Export GPX file</div><div>Export TCX file</div><div>Export FIT file</div><div class="sep"></div><div class="dng">Delete</div></div>`,
+});
+const menuOptions = (p) => frame(p, {
+  noNav: true,
+  body: `<div class="faux">${hdr(p, 'Record')}<div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Run</span><span class="chev">Options</span></div><div class="start-sm">Start</div></div><div class="scard"><div class="srow"><span class="ico"></span><span class="nm">Ride</span></div><div class="start-sm">Start</div></div></div>`,
+  overlay: `<div class="scrim"></div><div class="sheet"><div class="handle"></div><h4>Run options</h4>${grp(item('Auto-pause', '', 'tog'), item('Sound cues', '', 'tog'), item('Countdown', '3 s'), item('Data fields', '4 fields'), item('Route to follow', 'None'), item('Interval workout', 'None'))}</div>`,
+});
+const menuLayers = (p) => frame(p, {
+  active: 'Maps', map: true, noNav: true,
+  body: '<div class="stack"></div>',
+  overlay: `<div class="sheet"><div class="handle"></div><h4>Map</h4>${seg(['Standard', 'Terrain', 'Satellite'], 0)}<div style="height:6px"></div>${grp(item('My activities', '', 'tog'), item('Routes', '', 'tog'), item('Segments', 'Soon'), item('Heatmap', 'Soon'))}</div>`,
+});
+
+put('feed', feed, 'Cards in a plain list', 'Large title, floating glass tab bar');
+put('maps', maps, 'Solid sheet, map clear above', 'Real system blur behind the sheet');
+put('log', log, 'Same cards as the Feed, without Cheer', 'Large title');
+put('you', you, 'Grouped rows', 'Grouped lists');
+put('privacy', privacy, 'Plain list of settings', 'Native settings list');
+put('share', share, 'Picture first, then options', 'Picture first, then options');
+put('live', live, 'Solid surfaces only', 'Solid surfaces only');
+put('finish', finish, 'Save is the only filled button', 'Save is the only filled button');
+put('menu1', menuDetail, 'Material menu', 'System pull-down menu');
+put('menu2', menuOptions, 'Modal bottom sheet', 'Native floating sheet');
+put('menu3', menuLayers, 'Modal bottom sheet', 'Native floating sheet');
+
+/* ---- large screens ---- */
+const railHTML = (active) => `<div class="rail">${NAV.map((n) => `<span class="${n === active ? 'on' : ''}"><i></i>${n}</span>`).join('')}</div>`;
+const mini = () => `<div class="mini"><b>Afternoon run</b>0.66 km, 03:27, 5:13 /km</div>`;
+const bigmap = (extra = '') => `<div class="dmap"><svg viewBox="0 0 264 300" preserveAspectRatio="xMidYMid slice"><use href="#basemap"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" style="stroke:var(--bg)" stroke-width="8" stroke-linecap="round"/><path d="M70 230C60 150 110 100 150 112C205 126 215 190 165 232" fill="none" style="stroke:var(--trail)" stroke-width="5" stroke-linecap="round"/></svg>${extra}</div>`;
+const detailPane = () => `<div class="mini"><b>Afternoon run</b>Run, Nov 2, 15:27</div><div class="mini">${stat3(['Distance', '0.66', 'km'], ['Time', '03:27'], ['Pace', '5:13', '/km'])}</div>${bigmap()}`;
+const dev = (p, w, h, inner, cls = '') => `<div class="dev ${p} ${cls}" style="width:${w}px;height:${h}px">${inner}</div>`;
+const crease = (dir) => `<div class="crease ${dir}"><span>FOLD</span></div>`;
+const putOne = (id, items) => { $(id).innerHTML = items.map((x) => fig(x[0], x[1], x[2])).join(''); };
+
+putOne('t1', [
+  [dev('android', 550, 344, `${railHTML('Log')}<div class="pane list" style="width:163px">${mini()}${mini()}${mini()}</div><div class="pane grow">${detailPane()}</div>`), 'Android tablet', 'Material rail, two panes'],
+  [dev('ios', 592, 444, `${railHTML('Log')}<div class="pane list" style="width:190px">${mini()}${mini()}${mini()}</div><div class="pane grow">${detailPane()}</div>`), 'iPad', 'Sidebar in real Liquid Glass, two panes'],
+]);
+putOne('t2', [
+  [dev('ios', 359, 513, `${railHTML('Log')}<div class="pane grow" style="padding:10px">${hdr('ios', 'Log')}${seg(['Activities', 'Summary', 'Records'], 0)}${mini()}${mini()}${mini()}</div>`), 'iPad, portrait', 'One pane under 840 dp'],
+  [dev('android', 344, 550, `${railHTML('Log')}<div class="pane grow" style="padding:10px">${hdr('android', 'Log')}${seg(['Activities', 'Summary', 'Records'], 0)}${mini()}${mini()}${mini()}</div>`), 'Android tablet, portrait', 'One pane under 840 dp'],
+]);
+putOne('t3', [
+  [dev('ios', 592, 444, `${railHTML('Maps')}<div class="pane list" style="width:180px"><div class="field">Search places and routes</div><div class="glab">Routes near here</div>${mini()}${mini()}${mini()}</div><div class="pane grow" style="padding:6px">${bigmap('<div class="fab glass" style="position:absolute;right:8px;top:8px">Layers</div>')}</div>`), 'iPad', 'Panel and map'],
+  [dev('android', 550, 344, `${railHTML('Maps')}<div class="pane list" style="width:163px"><div class="field">Search places and routes</div><div class="glab">Routes near here</div>${mini()}${mini()}</div><div class="pane grow" style="padding:6px">${bigmap('<div class="fab glass" style="position:absolute;right:8px;top:8px">Layers</div>')}</div>`), 'Android tablet', 'Panel and map'],
+]);
+const liveWide = (p) => dev(p, 550, 344, `<div class="pane" style="width:230px;padding:12px;gap:8px"><div class="row"><span class="chip ok" style="font-size:9px">Recording</span></div><div class="hero"><small>Time</small><b>12:48</b></div><div class="hero"><small>Distance, km</small><b>2.31</b></div><div class="btnrow"><div>Pause</div><div>Lap</div></div><div class="fin" style="padding:10px">Finish</div></div><div class="pane grow" style="padding:8px">${bigmap()}</div>`);
+putOne('t4', [[liveWide('android'), 'Android tablet', 'Solid numbers, map beside them'], [liveWide('ios'), 'iPad', 'Solid numbers, map beside them']]);
+
+const foldList = (w, h, vertical) => dev('android', w, h, `${railHTML('Log')}<div class="pane list" style="width:${Math.round(w * 0.36)}px">${mini()}${mini()}${mini()}</div><div class="pane grow">${detailPane()}</div>${crease(vertical ? 'v' : 'h')}`);
+const cover = frame('android', { active: 'Record', style: 'width:150px;height:380px', body: `<div class="stack" style="padding:0 6px">${hdr('android', 'Record')}<div class="scard"><div class="srow"><span class="nm" style="font-size:11px">Run</span></div><div class="start-sm">Start</div></div><div class="scard"><div class="srow"><span class="nm" style="font-size:11px">Ride</span></div><div class="start-sm">Start</div></div></div>` });
+putOne('f1', [
+  [cover, 'Cover screen', 'A phone: portrait only'],
+  [foldList(380, 475, true), 'Unfolded, upright', 'Two panes either side of the fold'],
+  [foldList(475, 380, false), 'Unfolded, held wide', 'Same panes, keep buttons off the fold line'],
+]);
+putOne('f2', [[dev('android', 475, 380, `<div class="pane grow" style="padding:8px;gap:6px"><div class="row"><span class="chip ok" style="font-size:9px">Recording</span><span class="hero" style="padding:4px 10px"><b style="font-size:22px">12:48</b></span><span class="hero" style="padding:4px 10px"><b style="font-size:22px">2.31 km</b></span></div>${bigmap()}<div class="btnrow" style="padding-top:12px"><div class="bigbtn">Pause</div><div class="bigbtn">Lap</div><div class="bigbtn fin2">Finish</div></div></div>${crease('h')}`, 'col'), 'Tabletop position', 'Numbers and map above the fold, controls below']]);
+</script>

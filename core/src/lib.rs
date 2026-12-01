@@ -1,0 +1,55 @@
+//! Waypoint core: activity model, file formats and on-device statistics.
+//! No UI or platform code lives here (PLAN.md section 12, rule 4).
+
+pub mod account;
+pub mod account_log;
+pub mod activity_merge;
+pub mod auto_lap;
+pub mod ble;
+pub mod counted;
+pub mod crypto;
+pub mod details;
+pub mod details_merge;
+pub mod device_login;
+pub mod edit;
+pub mod envelope;
+pub mod exercises;
+pub mod fit;
+pub mod follow_list;
+pub mod gpx;
+pub mod identity;
+pub mod indoor;
+pub mod keys;
+pub mod ledger;
+pub mod live;
+pub mod logbook;
+pub mod medals;
+pub mod media;
+pub mod model;
+pub mod names;
+pub mod nodes;
+pub mod notes;
+pub mod own;
+pub mod pairing;
+pub mod passkey;
+pub mod places;
+pub mod pow;
+pub mod recorder;
+pub mod recovery;
+pub mod route;
+pub mod same;
+pub mod sensors;
+pub mod shared_track;
+pub mod signed;
+pub mod sports;
+pub mod stats;
+pub mod store;
+pub mod strava;
+pub mod summary;
+pub mod sync;
+pub mod tcx;
+pub mod text;
+pub mod track_filter;
+pub mod workout;
+
+pub use model::{Activity, ActivityMeta, Sport, TrackPoint};

@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: Waypoint server API (skeleton, Phase 0)
+  version: 0.0.1
+  description: |
+    Skeleton only. All object IDs are derived from public keys or random 128-bit values, never auto-increment.
+    The server stores and relays ciphertext; no endpoint accepts plaintext activity data.
+servers:
+  - url: https://example.invalid/v1
+paths:
+  /health:
+    get:
+      summary: Liveness check
+      responses:
+        "200": { description: OK }
+  /manifest:
+    get:
+      summary: Signed transparency manifest (version, retention policy, registration policy, jurisdiction)
+      responses:
+        "200": { description: Signed manifest }
+  /auth/opaque/register/start:
+    post: { summary: OPAQUE registration step 1, responses: { "200": { description: OK } } }
+  /auth/opaque/register/finish:
+    post: { summary: OPAQUE registration step 2, responses: { "200": { description: OK } } }
+  /auth/opaque/login/start:
+    post: { summary: OPAQUE login step 1, responses: { "200": { description: OK } } }
+  /auth/opaque/login/finish:
+    post: { summary: OPAQUE login step 2, responses: { "200": { description: Session token } } }
+  /keys/{accountId}:
+    get: { summary: Public key set and signed key-log entries, parameters: [{ name: accountId, in: path, required: true, schema: { type: string } }], responses: { "200": { description: OK } } }
+  /blobs/{blobId}:
+    put: { summary: Upload an encrypted blob (ciphertext plus signed header), parameters: [{ name: blobId, in: path, required: true, schema: { type: string } }], responses: { "201": { description: Stored } } }
+    get: { summary: Download an encrypted blob, parameters: [{ name: blobId, in: path, required: true, schema: { type: string } }], responses: { "200": { description: Ciphertext } } }
+    delete: { summary: Delete with signed tombstone, parameters: [{ name: blobId, in: path, required: true, schema: { type: string } }], responses: { "204": { description: Deleted } } }

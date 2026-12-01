@@ -1,0 +1,470 @@
+<title>Stage 5 Screens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&display=swap">
+<style>
+/* Page chrome tokens (follow the viewer's theme). Phone frames carry the app's own Moss palette
+   (wp_palette.dart, hue 154) and are forced light or dark per frame. */
+:root {
+  --page: #EEF0EE; --card: #FFFFFF; --text: #151A17; --sub: #4D5650; --line: #D3D9D5; --pin: #2B6A4E;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #0E110F; --card: #171B18; --text: #EBEFEC; --sub: #A9B2AC; --line: #2C332E; --pin: #8FD1B0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #0E110F; --card: #171B18; --text: #EBEFEC; --sub: #A9B2AC; --line: #2C332E; --pin: #8FD1B0; color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--text);
+  font-family: "Roboto Flex", Roboto, system-ui, sans-serif; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+main { max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0 0 10px; max-width: 68ch; }
+.lead { color: var(--sub); font-size: 16px; }
+section { margin-top: 56px; }
+.note { color: var(--sub); font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 32px 28px; justify-content: center; margin: 22px 0 12px; }
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; max-width: 320px; }
+figcaption span { display: block; font-weight: 400; color: var(--sub); font-size: 12.5px; }
+.behave { list-style: none; margin: 8px auto 0; padding: 14px 18px; max-width: 900px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 28px; font-size: 14px; }
+.behave li { min-width: 0; }
+.behave b { display: block; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pin); }
+.qs { counter-reset: q; list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; max-width: 900px; }
+.qs li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 12px 52px; position: relative; font-size: 15px; }
+.qs li::before { counter-increment: q; content: counter(q); position: absolute; left: 16px; top: 12px; width: 24px; height: 24px; border-radius: 12px; background: var(--pin); color: var(--card); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+
+/* ---------- phone frame ---------- */
+.phone {
+  --bg: hsl(154 10% 94%); --s1: #FFFFFF; --s2: hsl(154 12% 92%); --s3: hsl(154 12% 88%);
+  --ink: hsl(154 10% 7%); --mut: hsl(154 6% 32%); --ol: hsl(154 7% 46%); --ols: hsl(154 8% 86%);
+  --pri: hsl(154 40% 29%); --onpri: #FFFFFF; --pc: hsl(154 40% 87%); --onpc: hsl(154 40% 14%);
+  --sel: hsl(176 34% 87%); --onsel: hsl(176 44% 14%); --pos: #2F6B4F; --flame: hsl(18 88% 42%); --flamec: hsl(30 92% 90%); --onflamec: hsl(18 70% 15%);
+  width: 320px; max-width: 100%; height: 680px; border-radius: 38px; padding: 9px; background: #1A1D1B;
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 18px 40px -18px rgba(0,0,0,.45);
+}
+.phone.dark {
+  --bg: hsl(154 8% 4%); --s1: hsl(154 8% 11%); --s2: hsl(154 8% 14%); --s3: hsl(154 7% 19%);
+  --ink: hsl(154 6% 95%); --mut: hsl(154 5% 72%); --ol: hsl(154 6% 52%); --ols: hsl(154 7% 21%);
+  --pri: hsl(154 34% 66%); --onpri: hsl(154 40% 10%); --pc: hsl(154 30% 26%); --onpc: hsl(154 40% 92%);
+  --sel: hsl(176 22% 27%); --onsel: hsl(176 34% 90%); --pos: #6CC59A; --flame: hsl(24 92% 62%); --flamec: hsl(22 38% 22%); --onflamec: hsl(30 80% 91%);
+  background: #000;
+}
+.scr { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--ink); font-size: 13px; line-height: 1.35; display: flex; flex-direction: column; }
+.sb { height: 26px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 11px; font-weight: 600; color: var(--ink); }
+.sb i { width: 54px; height: 9px; border-radius: 5px; background: currentColor; opacity: .18; }
+.top { display: flex; align-items: center; gap: 10px; padding: 6px 12px 8px; flex: none; }
+.ib { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; background: var(--s1); border: 1px solid var(--ols); flex: none; color: var(--ink); }
+.ib svg, .ic { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ttl { font-size: 20px; font-weight: 750; letter-spacing: -.01em; flex: 1; min-width: 0; }
+.ttl small { display: block; font-size: 12px; font-weight: 500; color: var(--mut); letter-spacing: 0; }
+.body { flex: 1; overflow: hidden; padding: 0 12px; display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--s1); border: 1px solid var(--ols); border-radius: 20px; padding: 12px; }
+.lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.mut { color: var(--mut); }
+.btn { height: 44px; border-radius: 22px; display: grid; place-items: center; font-weight: 700; font-size: 14px; padding: 0 18px; }
+.btn.pri { background: var(--pri); color: var(--onpri); }
+.btn.ton { background: var(--pc); color: var(--onpc); }
+.btn.out { border: 1px solid var(--ol); color: var(--ink); }
+.chip { height: 32px; border-radius: 10px; border: 1px solid var(--ols); background: var(--s1); display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.chip.on { background: var(--sel); color: var(--onsel); border-color: transparent; border-radius: 16px; }
+.chips { display: flex; gap: 6px; overflow: hidden; flex: none; }
+.search { height: 48px; border-radius: 24px; background: var(--s2); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--mut); flex: none; font-size: 14px; }
+
+/* bottom sheet */
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.38); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 64px; background: var(--s1); border-radius: 28px 28px 0 0; padding: 8px 14px 0; display: flex; flex-direction: column; gap: 10px; }
+.grab { width: 36px; height: 4px; border-radius: 2px; background: var(--ol); opacity: .5; margin: 4px auto 2px; flex: none; }
+.sheet h3 { margin: 0; font-size: 18px; font-weight: 750; }
+
+/* sport grid */
+.grp { display: flex; flex-direction: column; gap: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tile { border-radius: 16px; background: var(--s2); padding: 9px 8px 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; position: relative; min-width: 0; }
+.tile .ic { width: 22px; height: 22px; }
+.tile.fav { background: var(--pc); color: var(--onpc); }
+.star { position: absolute; top: 7px; right: 8px; width: 14px; height: 14px; fill: currentColor; stroke: none; }
+
+/* exercise cards */
+.ex h4 { margin: 0; font-size: 15px; font-weight: 750; display: flex; align-items: center; gap: 8px; }
+.ex h4 .mut { font-weight: 500; font-size: 12px; margin-left: auto; }
+.sets { display: grid; grid-template-columns: 26px 1fr 64px 52px 34px; gap: 4px 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sets .h { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--mut); }
+.cell { height: 32px; border-radius: 10px; background: var(--s2); display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cell.ghost { color: var(--mut); font-weight: 500; }
+.tick { width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--ol); display: grid; place-items: center; }
+.tick.on { background: var(--pri); border-color: var(--pri); color: var(--onpri); border-radius: 16px; }
+.tick svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.done { color: var(--mut); }
+.addset { margin-top: 8px; height: 34px; border-radius: 12px; border: 1px dashed var(--ol); display: grid; place-items: center; font-size: 12.5px; font-weight: 700; color: var(--mut); }
+.pr { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--flamec); color: var(--onflamec); font-size: 10.5px; font-weight: 800; letter-spacing: .04em; }
+
+/* rest bar */
+.rest { flex: none; margin: 0 10px 10px; border-radius: 24px; background: var(--ink); color: var(--bg); padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 10px; }
+.rest .t { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.rest .bar { flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--bg) 25%, transparent); overflow: hidden; }
+.rest .bar i { display: block; height: 100%; width: 58%; background: var(--bg); border-radius: 3px; }
+.rest .pill { height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent); display: grid; place-items: center; font-weight: 700; font-size: 12.5px; }
+.bottom { flex: none; display: flex; gap: 8px; padding: 0 12px 12px; }
+.bottom .btn { flex: 1; }
+
+/* lists */
+.li { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--ols); min-width: 0; }
+.li:last-child { border-bottom: 0; }
+.li .tx { flex: 1; min-width: 0; }
+.li .tx b { display: block; font-size: 14px; }
+.li .tx span { display: block; font-size: 12px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm { width: 38px; height: 38px; flex: none; border-radius: 12px; background: var(--s2); display: grid; place-items: center; }
+.mm svg { width: 30px; height: 30px; }
+.mm .bd { fill: var(--s3); }
+.mm .hit { fill: var(--pri); }
+.add { width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid var(--ol); display: grid; place-items: center; flex: none; }
+.add.on { background: var(--pri); border-color: var(--pri); color: var(--onpri); }
+.add svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.st { background: var(--s2); border-radius: 14px; padding: 8px 10px; min-width: 0; }
+.st b { display: block; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.st span { font-size: 11px; color: var(--mut); }
+.big { font-size: 34px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.est { font-size: 10.5px; font-weight: 700; color: var(--mut); border: 1px solid var(--ols); border-radius: 8px; padding: 1px 6px; vertical-align: middle; }
+.chart { width: 100%; height: 110px; }
+.chart .g { stroke: var(--ols); stroke-width: 1; }
+.chart .ln { stroke: var(--pri); stroke-width: 2.4; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dt { fill: var(--pri); }
+.chart text { fill: var(--mut); font-size: 9px; font-family: inherit; }
+
+/* segmented */
+.seg { display: flex; gap: 3px; flex: none; }
+.seg div { flex: 1; height: 38px; display: grid; place-items: center; background: var(--s2); font-weight: 700; font-size: 12.5px; border-radius: 6px; }
+.seg div:first-child { border-radius: 19px 6px 6px 19px; }
+.seg div:last-child { border-radius: 6px 19px 19px 6px; }
+.seg div.on { background: var(--pri); color: var(--onpri); border-radius: 19px; }
+.field { background: var(--s2); border-radius: 14px; padding: 8px 12px; }
+.field .lbl { font-size: 10px; }
+.field b { display: block; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.routine { display: flex; align-items: center; gap: 10px; }
+.routine .tx { flex: 1; min-width: 0; }
+.routine b { display: block; font-size: 15px; }
+.routine span { font-size: 12px; color: var(--mut); }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="run" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="1.8"/><path d="M8 21l3-6 3 2.5V22M6 11l3.5-3.5h4l2.5 4 3 1M10.5 14l-3 1.5"/></symbol>
+    <symbol id="bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.8"/><circle cx="18" cy="16" r="3.8"/><path d="M6 16l4-8h5l3 8M9 8H7.5M14.5 8l-3 8H6"/></symbol>
+    <symbol id="walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 2.5 2v4M9 12l1.5-4.5h3l1.5 4 2 1M12 8l-1 4"/></symbol>
+    <symbol id="row" viewBox="0 0 24 24"><path d="M3 18h18M5 18l3-4h8l3 4M4 9l16 6"/><circle cx="11" cy="9.5" r="1.6"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0M9 11l3-6 3 6"/></symbol>
+    <symbol id="ski" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="1.8"/><path d="M4 20l16-5M9 17l2-5 4 1.5M11 12l1-4 4 2.5 2 3"/></symbol>
+    <symbol id="snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2"/></symbol>
+    <symbol id="dumb" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z"/><path d="M4 12h4l2-3 3 6 2-3h5"/></symbol>
+    <symbol id="lotus" viewBox="0 0 24 24"><path d="M12 19c-4 0-8-2-9-5 3 0 6 1 9 5zM12 19c4 0 8-2 9-5-3 0-6 1-9 5zM12 19c-2-3-2-8 0-12 2 4 2 9 0 12z"/></symbol>
+    <symbol id="climb" viewBox="0 0 24 24"><path d="M4 21L11 4l4 7 2-3 4 13z"/><path d="M9 14l2 1.5 2-1"/></symbol>
+    <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></symbol>
+    <symbol id="racket" viewBox="0 0 24 24"><ellipse cx="14" cy="9" rx="6" ry="6.5" transform="rotate(35 14 9)"/><path d="M9.5 14.5L4 20"/></symbol>
+    <symbol id="wheel" viewBox="0 0 24 24"><circle cx="10" cy="15" r="5.5"/><circle cx="10" cy="4.5" r="1.6"/><path d="M10 7v4.5h5l3 6h2.5M10 9.5h4"/></symbol>
+    <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M9.5 3h5"/></symbol>
+    <symbol id="starf" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+    <symbol id="body" viewBox="0 0 40 40"><circle class="bd" cx="20" cy="6" r="3.6"/><path class="bd" d="M14 11h12l2 13h-3l-1 13h-3l-1-10-1 10h-3l-1-13h-3z"/></symbol>
+  </defs>
+</svg>
+
+<main>
+<h1>Stage 5 screens</h1>
+<p class="lead">Mock-ups for the plan in <code>docs/plan-stage5.md</code>: the bigger sport picker, strength logging with a rest timer, the exercise library and pool swims. Android, Moss accent, light and dark. The iPhone versions follow with native controls in the same structure once you approve this one. Nothing here is built yet.</p>
+
+<section>
+<h2>1. Picking from many sports</h2>
+<p class="note">Record still shows your three recent sports. "Other sports" becomes this sheet: a search field, your starred sports first, then groups. Manual entry, Edit activity, the Log filter and the profile sports picker use the same sheet.</p>
+<div class="row">
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ttl">Record</div></div>
+      <div class="body" style="opacity:.5">
+        <div class="card" style="height:330px"></div>
+      </div>
+      <div class="scrim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <h3>Other sports</h3>
+        <div class="search"><svg class="ic"><use href="#search"/></svg>Search 39 sports</div>
+        <div class="grp">
+          <div class="lbl">Starred</div>
+          <div class="tiles">
+            <div class="tile fav"><svg class="ic"><use href="#row"/></svg>Rowing<svg class="star"><use href="#starf"/></svg></div>
+            <div class="tile fav"><svg class="ic"><use href="#dumb"/></svg>Strength<svg class="star"><use href="#starf"/></svg></div>
+            <div class="tile fav"><svg class="ic"><use href="#lotus"/></svg>Yoga<svg class="star"><use href="#starf"/></svg></div>
+          </div>
+        </div>
+        <div class="grp">
+          <div class="lbl">Water</div>
+          <div class="tiles">
+            <div class="tile"><svg class="ic"><use href="#wave"/></svg>Swim</div>
+            <div class="tile"><svg class="ic"><use href="#row"/></svg>Kayak</div>
+            <div class="tile"><svg class="ic"><use href="#row"/></svg>Canoe</div>
+            <div class="tile"><svg class="ic"><use href="#wave"/></svg>Stand-up paddle</div>
+            <div class="tile"><svg class="ic"><use href="#wave"/></svg>Surf</div>
+          </div>
+        </div>
+        <div class="grp">
+          <div class="lbl">Snow and ice</div>
+          <div class="tiles">
+            <div class="tile"><svg class="ic"><use href="#ski"/></svg>Downhill ski</div>
+            <div class="tile"><svg class="ic"><use href="#ski"/></svg>Cross-country ski</div>
+            <div class="tile"><svg class="ic"><use href="#snow"/></svg>Snowboard</div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption>Other sports sheet<span>Long-press a tile to star it. Groups continue below: Wheels, Gym and machines, Mind and body, Climbing, Team and racket.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ttl">Record</div></div>
+      <div class="body" style="opacity:.5"><div class="card" style="height:330px"></div></div>
+      <div class="scrim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <h3>Other sports</h3>
+        <div class="search" style="color:var(--ink)"><svg class="ic"><use href="#search"/></svg>ski<span style="margin-left:auto" class="mut"><svg class="ic"><use href="#close"/></svg></span></div>
+        <div>
+          <div class="li"><div class="mm"><svg class="ic"><use href="#ski"/></svg></div><div class="tx"><b>Downhill ski</b><span>Snow and ice · GPS</span></div></div>
+          <div class="li"><div class="mm"><svg class="ic"><use href="#ski"/></svg></div><div class="tx"><b>Cross-country ski</b><span>Snow and ice · GPS</span></div></div>
+          <div class="li"><div class="mm"><svg class="ic"><use href="#wave"/></svg></div><div class="tx"><b>Water ski</b><span>Not on the list yet: log it as Other with its own name</span></div></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption>Searching<span>Matches names and common other words (for example "SUP", "XC", "rower"). Each line says how it records.</span></figcaption>
+  </figure>
+</div>
+<ul class="behave">
+  <li><b>Picking</b>Tap a sport: the sheet closes and Record shows it as the selected sport, moved to the recent three.</li>
+  <li><b>Indoor or outdoor</b>Sports that can be either keep the Indoors switch in Options, as Run and Ride have now.</li>
+  <li><b>Accessibility</b>Every tile is a 48 dp target with its name read out; stars are announced ("Rowing, starred").</li>
+  <li><b>Tablet</b>The same sheet opens as a side sheet on the rail layout, four tiles to a row.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Strength workouts</h2>
+<p class="note">Pick Strength on Record and the Start button opens a workout instead of the map. Routines (saved workouts) are listed first so you can start one with last time's weights.</p>
+<div class="row">
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl">Strength</div></div>
+      <div class="body">
+        <div class="btn pri" style="height:52px;border-radius:26px">Start an empty workout</div>
+        <div class="lbl" style="margin-top:6px">Your routines</div>
+        <div class="card routine"><div class="tx"><b>Push day</b><span>5 exercises · last Monday</span></div><div class="btn ton" style="height:38px">Start</div></div>
+        <div class="card routine"><div class="tx"><b>Pull day</b><span>5 exercises · last Wednesday</span></div><div class="btn ton" style="height:38px">Start</div></div>
+        <div class="card routine"><div class="tx"><b>Legs</b><span>4 exercises · 9 days ago</span></div><div class="btn ton" style="height:38px">Start</div></div>
+        <div class="card routine"><div class="tx"><b>Mobility, 15 min</b><span>6 exercises · new</span></div><div class="btn ton" style="height:38px">Start</div></div>
+        <p class="mut" style="font-size:12px;margin:2px 4px">Save any finished workout as a routine from its page.</p>
+      </div>
+    </div></div>
+    <figcaption>Before you start<span>Opens from Record, Strength, Start. Back returns to Record without starting anything.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ttl">Push day<small>24:18 · 7 of 15 sets</small></div><div class="ib"><svg><use href="#more"/></svg></div></div>
+      <div class="body">
+        <div class="card ex">
+          <h4>Bench press <span class="pr">PR</span><span class="mut">rest 2:00</span></h4>
+          <div class="sets">
+            <span class="h">Set</span><span class="h">Last time</span><span class="h">kg</span><span class="h">Reps</span><span></span>
+            <span class="done">1</span><span class="mut">60 × 8</span><span class="cell">60</span><span class="cell">8</span><span class="tick on"><svg><use href="#check"/></svg></span>
+            <span class="done">2</span><span class="mut">62.5 × 6</span><span class="cell">65</span><span class="cell">6</span><span class="tick on"><svg><use href="#check"/></svg></span>
+            <span>3</span><span class="mut">62.5 × 6</span><span class="cell ghost">65</span><span class="cell ghost">6</span><span class="tick"></span>
+          </div>
+          <div class="addset">Add set</div>
+        </div>
+        <div class="card ex">
+          <h4>Overhead press<span class="mut">rest 1:30</span></h4>
+          <div class="sets">
+            <span>1</span><span class="mut">35 × 8</span><span class="cell ghost">35</span><span class="cell ghost">8</span><span class="tick"></span>
+            <span>2</span><span class="mut">35 × 8</span><span class="cell ghost">35</span><span class="cell ghost">8</span><span class="tick"></span>
+          </div>
+        </div>
+      </div>
+      <div class="rest">
+        <div><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;opacity:.7">REST</div><div class="t">1:10</div></div>
+        <div class="bar"><i></i></div>
+        <div class="pill">+15 s</div><div class="pill">Skip</div>
+      </div>
+    </div></div>
+    <figcaption>Logging sets, resting<span>Tick a set and the rest timer starts. Faint numbers are last time's; tap to change, tick to accept them.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="phone dark"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ttl">Push day<small>31:02 · 9 of 15 sets</small></div><div class="ib"><svg><use href="#more"/></svg></div></div>
+      <div class="body">
+        <div class="card ex">
+          <h4>Overhead press<span class="mut">rest 1:30</span></h4>
+          <div class="sets">
+            <span class="done">1</span><span class="mut">35 × 8</span><span class="cell">35</span><span class="cell">8</span><span class="tick on"><svg><use href="#check"/></svg></span>
+            <span>2</span><span class="mut">35 × 8</span><span class="cell">37.5</span><span class="cell ghost">8</span><span class="tick"></span>
+          </div>
+        </div>
+        <div class="card ex">
+          <h4>Plank<span class="mut">time</span></h4>
+          <div class="sets" style="grid-template-columns:26px 1fr 116px 34px">
+            <span>1</span><span class="mut">1:00</span><span class="cell ghost">1:00</span><span class="tick"></span>
+          </div>
+        </div>
+      </div>
+      <div class="bottom"><div class="btn out">Add exercise</div><div class="btn pri">Finish</div></div>
+    </div></div>
+    <figcaption>Dark, between sets<span>Timed exercises (plank) show a time instead of weight and reps. Finish asks before leaving unticked sets out.</span></figcaption>
+  </figure>
+</div>
+<ul class="behave">
+  <li><b>Rest timer</b>Also in the recording notification and on the lock screen, with a tap and an optional voice cue at the end. Its length is set per exercise.</li>
+  <li><b>Keeps going</b>The workout is a recording like any other: it survives the app closing, and the phone can sleep.</li>
+  <li><b>Typing numbers</b>Weight and reps open a number pad with steps (+/- 2.5 kg or 5 lb); kg or lb follows your units.</li>
+  <li><b>Heart rate</b>From a paired strap or watch, as now; shown in the header when paired.</li>
+  <li><b>Reorder and remove</b>Drag an exercise card by its name; swipe a set row to delete it, with Undo.</li>
+  <li><b>Calm</b>Numbers never bounce; the ticks morph to round when done (the one expressive touch here).</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Finding an exercise</h2>
+<p class="note">"Add exercise" opens the library: search, filter by muscle and equipment, recent first. Each exercise has a small drawing of the muscles it works (our own drawings, no photos).</p>
+<div class="row">
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ttl">Push day</div></div>
+      <div class="body" style="opacity:.5"><div class="card" style="height:330px"></div></div>
+      <div class="scrim"></div>
+      <div class="sheet" style="top:40px">
+        <div class="grab"></div>
+        <h3>Add exercise</h3>
+        <div class="search"><svg class="ic"><use href="#search"/></svg>Search 200 exercises</div>
+        <div class="chips"><span class="chip on">Chest</span><span class="chip">Back</span><span class="chip">Legs</span><span class="chip">Shoulders</span></div>
+        <div class="chips"><span class="chip">Barbell</span><span class="chip on">Dumbbell</span><span class="chip">Machine</span><span class="chip">Body</span></div>
+        <div>
+          <div class="li"><div class="mm"><svg><use href="#body"/><rect class="hit" x="15" y="12" width="10" height="5" rx="2"/></svg></div><div class="tx"><b>Dumbbell bench press</b><span>Chest · triceps, front shoulders</span></div><div class="add on"><svg><use href="#check"/></svg></div></div>
+          <div class="li"><div class="mm"><svg><use href="#body"/><rect class="hit" x="15" y="12" width="10" height="5" rx="2"/></svg></div><div class="tx"><b>Incline dumbbell press</b><span>Upper chest · front shoulders</span></div><div class="add"><svg><use href="#plus"/></svg></div></div>
+          <div class="li"><div class="mm"><svg><use href="#body"/><rect class="hit" x="15" y="12" width="10" height="5" rx="2"/></svg></div><div class="tx"><b>Dumbbell fly</b><span>Chest</span></div><div class="add"><svg><use href="#plus"/></svg></div></div>
+          <div class="li"><div class="mm"><svg><use href="#body"/><rect class="hit" x="15" y="12" width="10" height="5" rx="2"/></svg></div><div class="tx"><b>Dumbbell pullover</b><span>Chest · lats</span></div><div class="add"><svg><use href="#plus"/></svg></div></div>
+        </div>
+        <div class="btn pri" style="margin:auto 0 12px">Add 1 exercise</div>
+      </div>
+    </div></div>
+    <figcaption>Add exercise<span>Pick several, then Add. Chips combine (Chest and Dumbbell). Missing one? "Make your own" at the bottom of the list.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl">Bench press</div><div class="ib"><svg><use href="#more"/></svg></div></div>
+      <div class="body">
+        <div class="card">
+          <div class="lbl">Best estimated 1RM <span class="est">Estimate</span></div>
+          <div class="big">78.0 kg</div>
+          <div class="mut" style="font-size:12px">From 65 kg × 6 on 12 Nov (Epley formula)</div>
+          <svg class="chart" viewBox="0 0 280 110" preserveAspectRatio="none">
+            <line class="g" x1="0" y1="20" x2="280" y2="20"/><line class="g" x1="0" y1="55" x2="280" y2="55"/><line class="g" x1="0" y1="90" x2="280" y2="90"/>
+            <polyline class="ln" points="6,84 46,80 86,72 126,70 166,58 206,52 246,40 274,30"/>
+            <circle class="dt" cx="274" cy="30" r="4"/>
+            <text x="2" y="106">Sep</text><text x="128" y="106">Oct</text><text x="250" y="106">Nov</text>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="st"><b>65 kg</b><span>heaviest</span></div>
+          <div class="st"><b>12</b><span>most reps at 50 kg</span></div>
+          <div class="st"><b>1,260</b><span>best volume, kg</span></div>
+        </div>
+        <div class="card">
+          <div class="lbl">History</div>
+          <div class="li"><div class="tx"><b>12 Nov · Push day</b><span>60 × 8 · 65 × 6 · 65 × 6</span></div><span class="pr">PR</span></div>
+          <div class="li"><div class="tx"><b>5 Nov · Push day</b><span>60 × 8 · 62.5 × 6 · 62.5 × 6</span></div></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption>Exercise page<span>History and records are worked out on the phone from your own workouts. How-to notes sit below the history.</span></figcaption>
+  </figure>
+</div>
+</section>
+
+<section>
+<h2>4. Finishing a workout, and a pool swim</h2>
+<div class="row">
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ttl">Workout done<small>Push day · today 18:02</small></div></div>
+      <div class="body">
+        <div class="stats">
+          <div class="st"><b>48:10</b><span>time</span></div>
+          <div class="st"><b>15</b><span>sets</span></div>
+          <div class="st"><b>4,860</b><span>volume, kg</span></div>
+          <div class="st"><b>132</b><span>avg bpm</span></div>
+          <div class="st"><b>310</b><span>kcal, est.</span></div>
+          <div class="st"><b>5</b><span>exercises</span></div>
+        </div>
+        <div class="card">
+          <div class="lbl">Personal records</div>
+          <div class="li"><div class="tx"><b>Bench press</b><span>Best estimated 1RM: 78.0 kg (was 75.0)</span></div><span class="pr">PR</span></div>
+          <div class="li"><div class="tx"><b>Dips</b><span>Most reps: 14</span></div><span class="pr">PR</span></div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>Save as routine</b><div class="mut" style="font-size:12px">Update "Push day" with today's weights</div></div><div class="tick on" style="border-radius:16px"><svg><use href="#check"/></svg></div></div>
+      </div>
+      <div class="bottom"><div class="btn out">Discard</div><div class="btn pri">Save</div></div>
+    </div></div>
+    <figcaption>Save screen for strength<span>Same Save step as other recordings (name, notes, photos, who sees it), with the workout's own numbers on top.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="phone dark"><div class="scr">
+      <div class="sb">9:41 <i></i></div>
+      <div class="top"><div class="ib"><svg><use href="#close"/></svg></div><div class="ttl">Pool swim</div></div>
+      <div class="body">
+        <div class="lbl">Pool length</div>
+        <div class="seg"><div>25 m</div><div class="on">50 m</div><div>25 yd</div><div>Other</div></div>
+        <div class="two">
+          <div class="field"><div class="lbl">Laps</div><b>36</b></div>
+          <div class="field"><div class="lbl">Distance</div><b>1,800 m</b></div>
+          <div class="field"><div class="lbl">Time</div><b>38:20</b></div>
+          <div class="field"><div class="lbl">Pace</div><b>2:08 /100 m</b></div>
+        </div>
+        <div class="lbl">Main stroke</div>
+        <div class="chips" style="flex-wrap:wrap"><span class="chip on">Freestyle</span><span class="chip">Breaststroke</span><span class="chip">Backstroke</span><span class="chip">Butterfly</span><span class="chip">Mixed</span></div>
+        <p class="mut" style="font-size:12px;margin:0">Phones cannot count laps in a pool. A watch swim comes in through Health Connect with its own laps.</p>
+      </div>
+      <div class="bottom"><div class="btn pri">Save swim</div></div>
+    </div></div>
+    <figcaption>Pool swim, dark<span>From Record, Swim, Pool (or Log, Add). Laps and distance fill each other in from the pool length.</span></figcaption>
+  </figure>
+</div>
+</section>
+
+<section>
+<h2>Decided (12 Nov 2026)</h2>
+<p class="note">The owner put the project lead in charge of Stage 5. Full reasons in <code>docs/plan-stage5.md</code> and ADR 0026.</p>
+<ol class="qs">
+  <li><b>Exercise library: our own.</b> About 200 exercises, public domain (CC0), our own muscle drawings, no photos. Nothing passed on to hosting clients, nothing of unclear origin, works offline.</li>
+  <li><b>Sports: 39 in nine groups</b> (8 you have now), plus Other with a name of your own ("Other: Fencing").</li>
+  <li><b>Wheelchair: yes</b>, in the first batch, with its own speeds and calories.</li>
+  <li><b>Strength starts from Record</b>, with your routines listed before you start. The five tabs stay as they are.</li>
+</ol>
+</section>
+</main>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_week_name">This week</string>
+    <string name="widget_week_about">Your week so far, your goal and each day.</string>
+    <string name="widget_last_name">Last activity</string>
+    <string name="widget_last_about">Your most recent activity.</string>
+    <string name="widget_start_name">Quick start</string>
+    <string name="widget_start_about">Start recording in one tap.</string>
+    <string name="widget_streak_name">Streak</string>
+    <string name="widget_streak_about">Weeks in a row you have been active.</string>
+    <string name="widget_load_name">Training load</string>
+    <string name="widget_load_about">Your fitness, and your recent days against your usual.</string>
+</resources>

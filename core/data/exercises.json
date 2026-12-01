@@ -1,0 +1,4677 @@
+[
+  {
+    "id": "band_curl",
+    "name": "Band curl",
+    "aliases": [
+      "Resistance band curl"
+    ],
+    "category": "arms",
+    "kind": "reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Stand on the middle of a band and hold the ends with your palms up.",
+      "Curl your hands up toward your shoulders.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "id": "band_triceps_pushdown",
+    "name": "Band triceps pushdown",
+    "aliases": [],
+    "category": "arms",
+    "kind": "reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Anchor a band overhead and hold it with your elbows at your sides.",
+      "Push your hands down until your arms are straight.",
+      "Let them rise slowly."
+    ]
+  },
+  {
+    "id": "barbell_curl",
+    "name": "Barbell curl",
+    "aliases": [
+      "Standing barbell curl"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand holding the bar with an underhand grip and your elbows by your sides.",
+      "Curl the bar up toward your shoulders.",
+      "Lower it slowly until your arms are straight."
+    ]
+  },
+  {
+    "id": "bench_dip",
+    "name": "Bench dip",
+    "aliases": [
+      "Chair dip"
+    ],
+    "category": "arms",
+    "kind": "reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "chest",
+      "front_shoulders"
+    ],
+    "equipment": "bench",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Sit on a bench edge with your hands beside you and your legs out in front.",
+      "Slide your hips off and bend your elbows to lower yourself.",
+      "Press back up until your arms are straight."
+    ]
+  },
+  {
+    "id": "cable_curl",
+    "name": "Cable curl",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand facing a low cable with a straight or EZ bar.",
+      "Curl the bar up while keeping your elbows by your sides.",
+      "Lower it slowly."
+    ]
+  },
+  {
+    "id": "cable_overhead_triceps_extension",
+    "name": "Cable overhead triceps extension",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Face away from a cable and hold the rope behind your head.",
+      "Straighten your arms forward and up.",
+      "Return slowly, keeping your elbows close to your head."
+    ]
+  },
+  {
+    "id": "concentration_curl",
+    "name": "Concentration curl",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Sit and rest your elbow against your inner thigh with a dumbbell in that hand.",
+      "Curl the weight up toward your shoulder.",
+      "Lower it slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "dumbbell_curl",
+    "name": "Dumbbell curl",
+    "aliases": [
+      "Bicep curl"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand holding a dumbbell in each hand with your palms facing forward.",
+      "Curl the weights up toward your shoulders without swinging.",
+      "Lower them slowly."
+    ]
+  },
+  {
+    "id": "dumbbell_overhead_triceps_extension",
+    "name": "Dumbbell overhead triceps extension",
+    "aliases": [
+      "Dumbbell triceps extension"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hold one dumbbell with both hands overhead with your arms straight.",
+      "Bend your elbows to lower it behind your head.",
+      "Straighten your arms to press it back up."
+    ]
+  },
+  {
+    "id": "ez_bar_curl",
+    "name": "EZ-bar curl",
+    "aliases": [
+      "EZ curl"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "ez_bar",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hold the bar on the angled grips and keep your elbows at your sides.",
+      "Curl it up toward your chest.",
+      "Lower it under control."
+    ]
+  },
+  {
+    "id": "hammer_curl",
+    "name": "Hammer curl",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps",
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hold the dumbbells at your sides with your palms facing each other.",
+      "Curl them up while keeping your palms facing inward.",
+      "Lower them slowly."
+    ]
+  },
+  {
+    "id": "incline_dumbbell_curl",
+    "name": "Incline dumbbell curl",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit back on an incline bench and let your arms hang straight down.",
+      "Curl the dumbbells up without moving your upper arms forward.",
+      "Lower them slowly to a full stretch."
+    ]
+  },
+  {
+    "id": "preacher_curl",
+    "name": "Preacher curl",
+    "aliases": [
+      "EZ-bar preacher curl"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "ez_bar",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Rest your upper arms on the angled pad and hold the bar.",
+      "Curl it up toward your shoulders.",
+      "Lower it slowly until your arms are almost straight."
+    ]
+  },
+  {
+    "id": "reverse_curl",
+    "name": "Reverse curl",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "forearms",
+      "biceps"
+    ],
+    "secondary": [],
+    "equipment": "ez_bar",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hold a bar with an overhand grip and your elbows at your sides.",
+      "Curl the bar up toward your shoulders.",
+      "Lower it slowly while keeping your wrists straight."
+    ]
+  },
+  {
+    "id": "reverse_wrist_curl",
+    "name": "Reverse wrist curl",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Rest your forearms on a bench with your palms down and the weights at the edge.",
+      "Lift the weights by bending your wrists up.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "id": "rope_pushdown",
+    "name": "Rope pushdown",
+    "aliases": [
+      "Rope triceps pushdown"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hold a rope attachment on a high cable with your elbows at your sides.",
+      "Push down and spread the rope ends apart at the bottom.",
+      "Return slowly."
+    ]
+  },
+  {
+    "id": "skull_crusher",
+    "name": "Skull crusher",
+    "aliases": [
+      "Lying triceps extension"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": "ez_bar",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Lie on a bench holding the bar over your chest with straight arms.",
+      "Bend your elbows to lower the bar toward your forehead.",
+      "Straighten your arms again, keeping your upper arms still."
+    ]
+  },
+  {
+    "id": "triceps_kickback",
+    "name": "Triceps kickback",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Hinge forward with a flat back and your upper arm tucked at your side.",
+      "Straighten your elbow to push the dumbbell back.",
+      "Return slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "triceps_pushdown",
+    "name": "Triceps pushdown",
+    "aliases": [
+      "Cable pushdown"
+    ],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand at a high cable and hold a bar with your elbows at your sides.",
+      "Push the bar down until your arms are straight.",
+      "Let it rise slowly without moving your elbows."
+    ]
+  },
+  {
+    "id": "wrist_curl",
+    "name": "Wrist curl",
+    "aliases": [],
+    "category": "arms",
+    "kind": "weight_reps",
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Rest your forearms on a bench with your palms up and the weights at the edge.",
+      "Curl your wrists up.",
+      "Lower the weights slowly."
+    ]
+  },
+  {
+    "id": "assisted_pull_up_machine",
+    "name": "Assisted pull-up machine",
+    "aliases": [
+      "Assisted pull-up"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Set the assistance weight (more weight makes it easier), kneel or stand on the pad and grip the bar.",
+      "Pull your chin over the bar.",
+      "Lower yourself slowly until your arms are straight."
+    ]
+  },
+  {
+    "id": "back_extension",
+    "name": "Back extension",
+    "aliases": [
+      "Hyperextension"
+    ],
+    "category": "back",
+    "kind": "reps",
+    "primary": [
+      "lower_back"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Set the pad at hip level and cross your arms over your chest.",
+      "Lower your upper body with a flat back.",
+      "Raise it until your body forms a straight line."
+    ]
+  },
+  {
+    "id": "band_lat_pulldown",
+    "name": "Band lat pulldown",
+    "aliases": [],
+    "category": "back",
+    "kind": "reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Anchor a band overhead and kneel or stand facing it.",
+      "Pull your hands down toward your chest, leading with your elbows.",
+      "Return slowly to straight arms."
+    ]
+  },
+  {
+    "id": "band_row",
+    "name": "Band row",
+    "aliases": [
+      "Resistance band row"
+    ],
+    "category": "back",
+    "kind": "reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Sit with your legs out and loop a band around your feet.",
+      "Pull the ends to your stomach, squeezing your shoulder blades together.",
+      "Let your arms stretch forward slowly."
+    ]
+  },
+  {
+    "id": "barbell_deadlift",
+    "name": "Barbell deadlift",
+    "aliases": [
+      "Deadlift",
+      "Conventional deadlift"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "lower_back"
+    ],
+    "secondary": [
+      "quads",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Stand with the bar over your mid-foot and grip it just outside your legs.",
+      "Brace your core, keep your back flat, and push the floor away to stand up.",
+      "Lower the bar along your legs by pushing your hips back."
+    ]
+  },
+  {
+    "id": "barbell_row",
+    "name": "Barbell row",
+    "aliases": [
+      "Bent-over row",
+      "Bent-over barbell row"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Hold the bar and hinge forward at the hips with a flat back and soft knees.",
+      "Pull the bar to your lower ribs, drawing your elbows back.",
+      "Lower it under control without rounding your back."
+    ]
+  },
+  {
+    "id": "barbell_shrug",
+    "name": "Barbell shrug",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hold the bar in front of your thighs with your arms straight.",
+      "Lift your shoulders straight up toward your ears.",
+      "Lower them slowly without bending your elbows."
+    ]
+  },
+  {
+    "id": "chest_supported_dumbbell_row",
+    "name": "Chest-supported dumbbell row",
+    "aliases": [
+      "Incline bench dumbbell row"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Lie face down on an incline bench with a dumbbell in each hand.",
+      "Pull both weights up toward your hips, squeezing your shoulder blades together.",
+      "Lower them slowly until your arms are straight."
+    ]
+  },
+  {
+    "id": "close_grip_lat_pulldown",
+    "name": "Close-grip lat pulldown",
+    "aliases": [
+      "Neutral-grip pulldown"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Attach a narrow handle and sit with your thighs secured.",
+      "Pull the handle to your upper chest, keeping your elbows close to your sides.",
+      "Return slowly to full arm extension."
+    ]
+  },
+  {
+    "id": "dumbbell_row",
+    "name": "Dumbbell row",
+    "aliases": [
+      "One-arm dumbbell row",
+      "Single-arm dumbbell row"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats",
+      "upper_back"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Place one hand and knee on a bench and hold a dumbbell in your other hand.",
+      "Pull the dumbbell toward your hip, keeping your back flat.",
+      "Lower it until your arm is straight, then switch sides."
+    ]
+  },
+  {
+    "id": "dumbbell_shrug",
+    "name": "Dumbbell shrug",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand holding a dumbbell at each side with your arms straight.",
+      "Lift your shoulders straight up toward your ears.",
+      "Lower them slowly without rolling them."
+    ]
+  },
+  {
+    "id": "landmine_row",
+    "name": "Landmine row",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Straddle a barbell anchored at one end, hinge forward with a flat back.",
+      "Pull the bar end toward your chest.",
+      "Lower it until your arms are straight."
+    ]
+  },
+  {
+    "id": "lat_pulldown",
+    "name": "Lat pulldown",
+    "aliases": [
+      "Wide-grip pulldown"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back",
+      "rear_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit under the bar with your thighs secured and grip wider than your shoulders.",
+      "Pull the bar down to your upper chest, leading with your elbows.",
+      "Let it rise back up until your arms are straight."
+    ]
+  },
+  {
+    "id": "machine_high_row",
+    "name": "Machine high row",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats",
+      "upper_back"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit with your chest against the pad and grip the high handles.",
+      "Pull them toward your chest, squeezing your shoulder blades together.",
+      "Let your arms extend again under control."
+    ]
+  },
+  {
+    "id": "machine_row",
+    "name": "Machine row",
+    "aliases": [
+      "Seated row machine"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit with your chest against the pad and hold the handles.",
+      "Pull the handles back until your elbows pass your torso.",
+      "Return slowly and keep your shoulders down."
+    ]
+  },
+  {
+    "id": "pendlay_row",
+    "name": "Pendlay row",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Set the bar on the floor and hinge over it with your back flat and parallel to the ground.",
+      "Pull the bar sharply to your lower chest.",
+      "Lower it to the floor and reset before each rep."
+    ]
+  },
+  {
+    "id": "rack_pull",
+    "name": "Rack pull",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lower_back",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Set the bar on pins at about knee height and grip it just outside your legs.",
+      "Keep your back flat and stand tall by driving your hips forward.",
+      "Lower the bar back to the pins under control."
+    ]
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "Seated cable row",
+    "aliases": [
+      "Cable row"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit with your feet on the plates and your knees slightly bent, holding the handle.",
+      "Pull the handle to your stomach while keeping your chest tall.",
+      "Let your arms stretch forward under control."
+    ]
+  },
+  {
+    "id": "single_arm_cable_row",
+    "name": "Single-arm cable row",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats",
+      "upper_back"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Stand or kneel facing a low cable with one hand on the handle.",
+      "Pull your elbow back past your side, keeping your torso still.",
+      "Return slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "single_arm_lat_pulldown",
+    "name": "Single-arm lat pulldown",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "cable",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Sit facing a high cable and hold the handle with one hand.",
+      "Pull your elbow down toward your side.",
+      "Let your arm rise slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "straight_arm_pulldown",
+    "name": "Straight-arm pulldown",
+    "aliases": [
+      "Straight-arm lat pulldown"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "upper_back"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand facing a high cable and hold the bar with straight arms.",
+      "Push the bar down in an arc to your thighs, keeping your arms nearly straight.",
+      "Raise it back slowly to shoulder height."
+    ]
+  },
+  {
+    "id": "sumo_deadlift",
+    "name": "Sumo deadlift",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "inner_thighs",
+      "quads"
+    ],
+    "secondary": [
+      "hamstrings",
+      "lower_back",
+      "upper_back"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Stand with a wide stance, toes turned out, and grip the bar between your legs.",
+      "Keep your chest up and push your knees out as you stand.",
+      "Lower the bar under control."
+    ]
+  },
+  {
+    "id": "t_bar_row",
+    "name": "T-bar row",
+    "aliases": [],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Straddle the bar with a handle attached, hinge forward and keep your back flat.",
+      "Pull the handle toward your chest.",
+      "Lower it slowly without standing upright."
+    ]
+  },
+  {
+    "id": "trap_bar_deadlift",
+    "name": "Trap bar deadlift",
+    "aliases": [
+      "Hex bar deadlift"
+    ],
+    "category": "back",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "lower_back",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": "trap_bar",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Stand inside the bar and grip the handles with your back flat.",
+      "Push the floor away and stand tall.",
+      "Lower the weight back down by hinging at your hips and bending your knees."
+    ]
+  },
+  {
+    "id": "chin_up",
+    "name": "Chin-up",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "weight_reps",
+    "primary": [
+      "lats",
+      "biceps"
+    ],
+    "secondary": [
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": "pull_up_bar",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hang from the bar with an underhand grip about shoulder width apart.",
+      "Pull yourself up until your chin clears the bar.",
+      "Lower yourself slowly to straight arms."
+    ]
+  },
+  {
+    "id": "dead_hang",
+    "name": "Dead hang",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "time",
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [
+      "lats",
+      "upper_back"
+    ],
+    "equipment": "pull_up_bar",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Grip a bar with your hands slightly wider than your shoulders.",
+      "Hang with your arms straight and shoulders relaxed.",
+      "Hold for as long as you can keep a firm grip."
+    ]
+  },
+  {
+    "id": "decline_push_up",
+    "name": "Decline push-up",
+    "aliases": [
+      "Feet-elevated push-up"
+    ],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "chest",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Place your feet on a bench and your hands on the floor.",
+      "Lower your chest toward the floor with your body straight.",
+      "Push back up."
+    ]
+  },
+  {
+    "id": "diamond_push_up",
+    "name": "Diamond push-up",
+    "aliases": [
+      "Close-grip push-up"
+    ],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "triceps",
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Place your hands together under your chest so your thumbs and fingers form a diamond.",
+      "Lower your chest toward your hands.",
+      "Push back up while keeping your elbows close to your body."
+    ]
+  },
+  {
+    "id": "handstand_hold",
+    "name": "Handstand hold",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "time",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "triceps",
+      "upper_back",
+      "abs"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Kick up into a handstand against a wall with your arms straight.",
+      "Keep your body in a straight line and push tall through your shoulders.",
+      "Come down carefully."
+    ]
+  },
+  {
+    "id": "incline_push_up",
+    "name": "Incline push-up",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Place your hands on a bench or sturdy surface and walk your feet back.",
+      "Lower your chest to the edge.",
+      "Push back up while keeping your body straight."
+    ]
+  },
+  {
+    "id": "inverted_row",
+    "name": "Inverted row",
+    "aliases": [
+      "Bodyweight row",
+      "Australian pull-up"
+    ],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_shoulders"
+    ],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie under a fixed bar and grip it with your arms straight.",
+      "Keep your body straight and pull your chest to the bar.",
+      "Lower yourself slowly."
+    ]
+  },
+  {
+    "id": "l_sit",
+    "name": "L-sit",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "time",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "front_shoulders",
+      "triceps",
+      "quads"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Support yourself on parallel bars or the floor with straight arms.",
+      "Lift your legs straight out in front of you.",
+      "Keep your arms locked and hold."
+    ]
+  },
+  {
+    "id": "neutral_grip_pull_up",
+    "name": "Neutral-grip pull-up",
+    "aliases": [
+      "Hammer grip pull-up"
+    ],
+    "category": "bodyweight",
+    "kind": "weight_reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": "pull_up_bar",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hang from parallel handles with your palms facing each other.",
+      "Pull yourself up until your chin passes the handles.",
+      "Lower yourself under control."
+    ]
+  },
+  {
+    "id": "parallel_bar_dip",
+    "name": "Parallel bar dip",
+    "aliases": [
+      "Dip"
+    ],
+    "category": "bodyweight",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps",
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Support yourself on parallel bars with your arms straight.",
+      "Lower yourself until your upper arms are about parallel to the floor.",
+      "Press back up."
+    ]
+  },
+  {
+    "id": "pike_push_up",
+    "name": "Pike push-up",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Start in a downward-dog position with your hips high.",
+      "Bend your elbows to lower the top of your head toward the floor.",
+      "Press back up to straight arms."
+    ]
+  },
+  {
+    "id": "pistol_squat",
+    "name": "Pistol squat",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 60,
+    "how": [
+      "Stand on one leg with the other leg held out in front.",
+      "Sit down on the standing leg as low as you can.",
+      "Stand back up, then switch legs."
+    ]
+  },
+  {
+    "id": "pull_up",
+    "name": "Pull-up",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "weight_reps",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": "pull_up_bar",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hang from the bar with an overhand grip slightly wider than your shoulders.",
+      "Pull your chest toward the bar until your chin clears it.",
+      "Lower yourself until your arms are straight."
+    ]
+  },
+  {
+    "id": "push_up",
+    "name": "Push-up",
+    "aliases": [
+      "Press-up"
+    ],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders",
+      "abs"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Start in a high plank with your hands under your shoulders.",
+      "Lower your chest to the floor while keeping your body straight.",
+      "Push back up until your arms are straight."
+    ]
+  },
+  {
+    "id": "wide_push_up",
+    "name": "Wide push-up",
+    "aliases": [],
+    "category": "bodyweight",
+    "kind": "reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders",
+      "triceps"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Place your hands wider than your shoulders in a high plank.",
+      "Lower your chest between your hands.",
+      "Push back up while keeping your body in a straight line."
+    ]
+  },
+  {
+    "id": "band_chest_press",
+    "name": "Band chest press",
+    "aliases": [
+      "Resistance band chest press"
+    ],
+    "category": "chest",
+    "kind": "reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Wrap a band behind your back and hold an end in each hand at chest height.",
+      "Press your hands forward until your arms are straight.",
+      "Let your hands come back slowly."
+    ]
+  },
+  {
+    "id": "barbell_bench_press",
+    "name": "Barbell bench press",
+    "aliases": [
+      "Bench press",
+      "Flat bench press"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Lie on a flat bench with your eyes under the bar and feet flat on the floor.",
+      "Lower the bar to the middle of your chest with elbows about 45 degrees from your body.",
+      "Press the bar back up until your arms are straight.",
+      "Use a spotter or safety arms when lifting heavy."
+    ]
+  },
+  {
+    "id": "cable_fly",
+    "name": "Cable fly",
+    "aliases": [
+      "Cable crossover",
+      "Standing cable fly"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand between two high pulleys with a handle in each hand and lean slightly forward.",
+      "With a soft bend in your elbows, sweep your hands together in front of your chest.",
+      "Return slowly until you feel a stretch across your chest."
+    ]
+  },
+  {
+    "id": "close_grip_bench_press",
+    "name": "Close-grip bench press",
+    "aliases": [
+      "Close grip bench"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "triceps",
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Lie on a flat bench and grip the bar with your hands about shoulder-width apart.",
+      "Lower the bar to your lower chest, keeping your elbows close to your sides.",
+      "Press back up until your arms are straight."
+    ]
+  },
+  {
+    "id": "decline_barbell_bench_press",
+    "name": "Decline barbell bench press",
+    "aliases": [
+      "Decline bench press"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Lie on a decline bench with your legs secured and unrack the bar over your chest.",
+      "Lower the bar to your lower chest under control.",
+      "Press it back up in a straight line."
+    ]
+  },
+  {
+    "id": "decline_dumbbell_bench_press",
+    "name": "Decline dumbbell bench press",
+    "aliases": [],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Lie on a decline bench with a dumbbell in each hand over your chest.",
+      "Lower them to the sides of your lower chest.",
+      "Press back up until your arms are straight."
+    ]
+  },
+  {
+    "id": "dumbbell_bench_press",
+    "name": "Dumbbell bench press",
+    "aliases": [
+      "Flat dumbbell press"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Lie on a flat bench holding a dumbbell over each shoulder.",
+      "Lower them until your upper arms are level with the bench.",
+      "Press back up and bring the weights close together at the top."
+    ]
+  },
+  {
+    "id": "dumbbell_floor_press",
+    "name": "Dumbbell floor press",
+    "aliases": [],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Lie on the floor with your knees bent, holding a dumbbell in each hand.",
+      "Lower your arms until your upper arms rest on the floor.",
+      "Pause, then press the weights up."
+    ]
+  },
+  {
+    "id": "dumbbell_fly",
+    "name": "Dumbbell fly",
+    "aliases": [
+      "Flat dumbbell fly"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Lie on a flat bench with the dumbbells over your chest and a soft bend in your elbows.",
+      "Open your arms out wide in an arc until you feel a stretch across your chest.",
+      "Squeeze the weights back together over your chest."
+    ]
+  },
+  {
+    "id": "dumbbell_pullover",
+    "name": "Dumbbell pullover",
+    "aliases": [],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest",
+      "lats"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Lie across or along a bench holding one dumbbell with both hands above your chest.",
+      "With your arms nearly straight, lower the weight back behind your head.",
+      "Pull it back over your chest."
+    ]
+  },
+  {
+    "id": "dumbbell_squeeze_press",
+    "name": "Dumbbell squeeze press",
+    "aliases": [],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Lie on a bench holding two dumbbells pressed together over your chest.",
+      "Keep squeezing them together as you lower them to your chest.",
+      "Press back up while still pushing the weights into each other."
+    ]
+  },
+  {
+    "id": "high_to_low_cable_fly",
+    "name": "High to low cable fly",
+    "aliases": [],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Set the pulleys high and hold a handle in each hand, leaning slightly forward.",
+      "Sweep your hands down and together in front of your hips.",
+      "Let your arms open back up slowly."
+    ]
+  },
+  {
+    "id": "incline_barbell_bench_press",
+    "name": "Incline barbell bench press",
+    "aliases": [
+      "Incline bench press"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Set the bench to a slight incline and lie back with your eyes under the bar.",
+      "Lower the bar to your upper chest, keeping your wrists stacked over your elbows.",
+      "Press up until your arms are straight."
+    ]
+  },
+  {
+    "id": "incline_dumbbell_bench_press",
+    "name": "Incline dumbbell bench press",
+    "aliases": [
+      "Incline dumbbell press"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Set a bench to a moderate incline and hold the dumbbells at shoulder height.",
+      "Press them up over your upper chest until your arms are straight.",
+      "Lower slowly without letting your elbows flare wide."
+    ]
+  },
+  {
+    "id": "incline_dumbbell_fly",
+    "name": "Incline dumbbell fly",
+    "aliases": [],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Lie on an incline bench with the dumbbells held above your chest.",
+      "Lower them out to the sides in a wide arc, keeping your elbows slightly bent.",
+      "Bring them back together over your upper chest."
+    ]
+  },
+  {
+    "id": "low_to_high_cable_fly",
+    "name": "Low to high cable fly",
+    "aliases": [
+      "Low cable fly"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Set the pulleys low and hold a handle in each hand.",
+      "Sweep your hands up and together to about eye height with your elbows slightly bent.",
+      "Lower under control back to the start."
+    ]
+  },
+  {
+    "id": "machine_chest_press",
+    "name": "Machine chest press",
+    "aliases": [
+      "Chest press machine"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Adjust the seat so the handles line up with the middle of your chest.",
+      "Press the handles forward until your arms are straight.",
+      "Return slowly without letting the weight stack touch down."
+    ]
+  },
+  {
+    "id": "pec_deck",
+    "name": "Pec deck",
+    "aliases": [
+      "Machine fly",
+      "Pec fly"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit with your back against the pad and your forearms or hands on the arms of the machine.",
+      "Bring the arms together in front of your chest.",
+      "Open them back out slowly until you feel a stretch."
+    ]
+  },
+  {
+    "id": "smith_machine_bench_press",
+    "name": "Smith machine bench press",
+    "aliases": [],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders"
+    ],
+    "equipment": "smith_machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Place a bench under the bar and lie back with the bar over your mid chest.",
+      "Unhook the bar and lower it to your chest.",
+      "Press back up until your arms are straight."
+    ]
+  },
+  {
+    "id": "smith_machine_incline_press",
+    "name": "Smith machine incline press",
+    "aliases": [
+      "Incline Smith machine press"
+    ],
+    "category": "chest",
+    "kind": "weight_reps",
+    "primary": [
+      "chest",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "smith_machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Set an incline bench under the bar so it lowers to your upper chest.",
+      "Unhook the bar and lower it under control.",
+      "Press it up until your arms are straight."
+    ]
+  },
+  {
+    "id": "air_bike",
+    "name": "Air bike",
+    "aliases": [
+      "Assault bike",
+      "Fan bike"
+    ],
+    "category": "conditioning",
+    "kind": "distance_time",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "chest",
+      "lats"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Sit on the bike and grip the moving handles.",
+      "Push and pull the handles while you pedal at the same time.",
+      "Keep your pace steady and your back upright."
+    ]
+  },
+  {
+    "id": "battle_ropes",
+    "name": "Battle ropes",
+    "aliases": [
+      "Battle rope waves"
+    ],
+    "category": "conditioning",
+    "kind": "time",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "abs",
+      "lats",
+      "forearms"
+    ],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hold one rope end in each hand with your knees slightly bent.",
+      "Move your arms up and down quickly to make waves in the ropes.",
+      "Keep your core tight and your chest up."
+    ]
+  },
+  {
+    "id": "box_jump",
+    "name": "Box jump",
+    "aliases": [],
+    "category": "conditioning",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves",
+      "hamstrings"
+    ],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Stand in front of a sturdy box and swing your arms back.",
+      "Jump up and land softly on top with both feet.",
+      "Stand tall, then step down carefully."
+    ]
+  },
+  {
+    "id": "burpee",
+    "name": "Burpee",
+    "aliases": [],
+    "category": "conditioning",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "chest",
+      "abs"
+    ],
+    "secondary": [
+      "triceps",
+      "front_shoulders",
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Squat down and place your hands on the floor, then jump your feet back into a plank.",
+      "Lower your chest to the floor and push back up.",
+      "Jump your feet in and jump up with your arms overhead."
+    ]
+  },
+  {
+    "id": "farmers_carry",
+    "name": "Farmer's carry",
+    "aliases": [
+      "Farmer's walk"
+    ],
+    "category": "conditioning",
+    "kind": "weight_time",
+    "primary": [
+      "forearms",
+      "upper_back"
+    ],
+    "secondary": [
+      "abs",
+      "obliques",
+      "glutes"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Pick up a heavy weight in each hand and stand tall.",
+      "Walk with short steady steps and your shoulders back.",
+      "Keep your core tight and do not lean."
+    ]
+  },
+  {
+    "id": "jump_rope",
+    "name": "Jump rope",
+    "aliases": [
+      "Skipping rope"
+    ],
+    "category": "conditioning",
+    "kind": "time",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [
+      "quads",
+      "forearms",
+      "front_shoulders"
+    ],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hold the handles at hip height with your elbows close to your sides.",
+      "Turn the rope with your wrists and jump just high enough to clear it.",
+      "Land softly on the balls of your feet."
+    ]
+  },
+  {
+    "id": "jumping_jacks",
+    "name": "Jumping jacks",
+    "aliases": [],
+    "category": "conditioning",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "calves",
+      "outer_hips",
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Stand with your feet together and your arms at your sides.",
+      "Jump your feet out wide while swinging your arms overhead.",
+      "Jump back to the start."
+    ]
+  },
+  {
+    "id": "mountain_climber",
+    "name": "Mountain climber",
+    "aliases": [],
+    "category": "conditioning",
+    "kind": "reps",
+    "primary": [
+      "abs",
+      "quads"
+    ],
+    "secondary": [
+      "front_shoulders",
+      "obliques",
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Start in a high plank with your hands under your shoulders.",
+      "Drive one knee toward your chest, then switch legs quickly.",
+      "Keep your hips low and your back flat."
+    ]
+  },
+  {
+    "id": "rowing_machine",
+    "name": "Rowing machine",
+    "aliases": [
+      "Indoor rower",
+      "Erg"
+    ],
+    "category": "conditioning",
+    "kind": "distance_time",
+    "primary": [
+      "quads",
+      "lats"
+    ],
+    "secondary": [
+      "hamstrings",
+      "glutes",
+      "biceps"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Sit with your feet strapped in and your arms straight on the handle.",
+      "Push with your legs first, then lean back slightly and pull the handle to your lower ribs.",
+      "Return by extending your arms, then hinging forward, then bending your knees."
+    ]
+  },
+  {
+    "id": "ski_erg",
+    "name": "Ski erg",
+    "aliases": [],
+    "category": "conditioning",
+    "kind": "distance_time",
+    "primary": [
+      "lats",
+      "abs"
+    ],
+    "secondary": [
+      "triceps",
+      "glutes",
+      "quads"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Stand facing the machine and hold both handles above your head.",
+      "Pull the handles down toward your hips while bending your knees and hinging.",
+      "Let your arms rise back overhead as you stand tall."
+    ]
+  },
+  {
+    "id": "sled_pull",
+    "name": "Sled pull",
+    "aliases": [
+      "Sled drag"
+    ],
+    "category": "conditioning",
+    "kind": "distance_time",
+    "primary": [
+      "hamstrings",
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "calves",
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Attach a rope or harness to the sled and face away from it.",
+      "Lean forward slightly and walk with long steady steps.",
+      "Keep tension on the rope as you move."
+    ]
+  },
+  {
+    "id": "sled_push",
+    "name": "Sled push",
+    "aliases": [],
+    "category": "conditioning",
+    "kind": "distance_time",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves",
+      "hamstrings",
+      "front_shoulders"
+    ],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Grip the sled handles with your arms straight and lean forward.",
+      "Drive forward with short powerful steps.",
+      "Keep your back flat as you push."
+    ]
+  },
+  {
+    "id": "sprints",
+    "name": "Sprints",
+    "aliases": [
+      "Sprint intervals"
+    ],
+    "category": "conditioning",
+    "kind": "distance_time",
+    "primary": [
+      "quads",
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "calves",
+      "abs"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Warm up first, then start from a standing or crouched position.",
+      "Run as fast as you can, pumping your arms and driving your knees.",
+      "Walk back slowly to recover before the next run."
+    ]
+  },
+  {
+    "id": "ab_wheel_rollout",
+    "name": "Ab wheel rollout",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "lats",
+      "front_shoulders"
+    ],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Kneel holding an ab wheel under your shoulders.",
+      "Roll forward as far as you can while keeping your back flat.",
+      "Pull the wheel back in by squeezing your abs."
+    ]
+  },
+  {
+    "id": "bicycle_crunch",
+    "name": "Bicycle crunch",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs",
+      "obliques"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your hands by your head and your legs raised.",
+      "Bring one elbow toward the opposite knee while the other leg extends.",
+      "Switch sides in a smooth pedaling motion."
+    ]
+  },
+  {
+    "id": "bird_dog",
+    "name": "Bird dog",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "lower_back",
+      "abs"
+    ],
+    "secondary": [
+      "glutes",
+      "rear_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Start on your hands and knees with a flat back.",
+      "Reach one arm forward and the opposite leg back.",
+      "Return and switch sides without twisting your hips."
+    ]
+  },
+  {
+    "id": "cable_crunch",
+    "name": "Cable crunch",
+    "aliases": [],
+    "category": "core",
+    "kind": "weight_reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Kneel under a high cable and hold the rope by your head.",
+      "Curl your chest toward your knees by flexing your abs.",
+      "Return slowly without sitting back on your heels."
+    ]
+  },
+  {
+    "id": "cable_woodchop",
+    "name": "Cable woodchop",
+    "aliases": [
+      "Woodchopper"
+    ],
+    "category": "core",
+    "kind": "weight_reps",
+    "primary": [
+      "obliques",
+      "abs"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Stand side-on to a high cable and grip the handle with both hands.",
+      "Pull it diagonally down across your body, turning your torso.",
+      "Return slowly and switch sides."
+    ]
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your knees bent and your hands by your head.",
+      "Curl your shoulders up off the floor.",
+      "Lower back down slowly."
+    ]
+  },
+  {
+    "id": "dead_bug",
+    "name": "Dead bug",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your arms up and your knees bent over your hips.",
+      "Lower the opposite arm and leg toward the floor.",
+      "Return and switch sides, keeping your lower back on the floor."
+    ]
+  },
+  {
+    "id": "dumbbell_side_bend",
+    "name": "Dumbbell side bend",
+    "aliases": [],
+    "category": "core",
+    "kind": "weight_reps",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Stand holding one dumbbell at your side.",
+      "Bend sideways toward the weight.",
+      "Return upright, then switch sides."
+    ]
+  },
+  {
+    "id": "flutter_kick",
+    "name": "Flutter kick",
+    "aliases": [],
+    "category": "core",
+    "kind": "time",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your hands under your hips and legs straight.",
+      "Lift your feet slightly off the floor.",
+      "Kick your legs up and down in small alternating movements."
+    ]
+  },
+  {
+    "id": "hanging_knee_raise",
+    "name": "Hanging knee raise",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": "pull_up_bar",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hang from a bar with your arms straight.",
+      "Bring your knees up toward your chest.",
+      "Lower them slowly without swinging."
+    ]
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging leg raise",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "forearms",
+      "front_shoulders"
+    ],
+    "equipment": "pull_up_bar",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hang from a bar with your arms straight and your body still.",
+      "Raise your legs up in front of you as high as you can.",
+      "Lower them slowly without swinging."
+    ]
+  },
+  {
+    "id": "heel_touch",
+    "name": "Heel touch",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "obliques",
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your knees bent and your feet flat.",
+      "Reach your hand toward your heel on that side.",
+      "Alternate sides."
+    ]
+  },
+  {
+    "id": "hollow_body_hold",
+    "name": "Hollow body hold",
+    "aliases": [],
+    "category": "core",
+    "kind": "time",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back and press your lower back into the floor.",
+      "Lift your shoulders and legs a little off the floor with your arms overhead.",
+      "Hold this position without letting your lower back lift off the floor."
+    ]
+  },
+  {
+    "id": "lying_leg_raise",
+    "name": "Lying leg raise",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your legs straight and your hands under your hips.",
+      "Raise your legs until they point at the ceiling.",
+      "Lower them slowly without letting your back arch."
+    ]
+  },
+  {
+    "id": "pallof_press",
+    "name": "Pallof press",
+    "aliases": [],
+    "category": "core",
+    "kind": "weight_reps",
+    "primary": [
+      "obliques",
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "cable",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Stand side-on to a cable and hold the handle at your chest.",
+      "Press your hands straight out without letting your torso twist.",
+      "Bring them back and switch sides."
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "aliases": [],
+    "category": "core",
+    "kind": "time",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Rest on your forearms and toes with your body in a straight line.",
+      "Squeeze your abs and glutes and keep your hips level.",
+      "Breathe steadily while you hold."
+    ]
+  },
+  {
+    "id": "plank_shoulder_tap",
+    "name": "Plank shoulder tap",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs",
+      "obliques"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Start in a high plank with your feet wide.",
+      "Tap one shoulder with the opposite hand while keeping your hips still.",
+      "Alternate sides."
+    ]
+  },
+  {
+    "id": "reverse_crunch",
+    "name": "Reverse crunch",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your knees bent above your hips.",
+      "Curl your hips off the floor by bringing your knees toward your chest.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "id": "russian_twist",
+    "name": "Russian twist",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "obliques",
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Sit with your knees bent and lean back slightly with your feet raised or on the floor.",
+      "Rotate your torso to bring your hands to one side.",
+      "Rotate to the other side."
+    ]
+  },
+  {
+    "id": "side_plank",
+    "name": "Side plank",
+    "aliases": [],
+    "category": "core",
+    "kind": "time",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [
+      "abs",
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 60,
+    "how": [
+      "Lie on your side and prop yourself on your forearm with your feet stacked.",
+      "Lift your hips so your body forms a straight line.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "sit_up",
+    "name": "Sit-up",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your knees bent and your feet flat.",
+      "Curl your whole torso up until you are sitting.",
+      "Lower back down slowly."
+    ]
+  },
+  {
+    "id": "superman",
+    "name": "Superman",
+    "aliases": [
+      "Back extension on the floor"
+    ],
+    "category": "core",
+    "kind": "time",
+    "primary": [
+      "lower_back"
+    ],
+    "secondary": [
+      "glutes",
+      "upper_back"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie face down with your arms stretched out in front of you.",
+      "Lift your arms, chest and legs a little off the floor.",
+      "Hold, breathing steadily, then lower back down."
+    ]
+  },
+  {
+    "id": "v_up",
+    "name": "V-up",
+    "aliases": [],
+    "category": "core",
+    "kind": "reps",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie flat with your arms overhead and legs straight.",
+      "Lift your legs and torso at the same time to reach your toes.",
+      "Lower slowly with control."
+    ]
+  },
+  {
+    "id": "barbell_clean_and_press",
+    "name": "Barbell clean and press",
+    "aliases": [],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "quads",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "upper_back",
+      "triceps",
+      "hamstrings"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Clean the bar from the floor to your front shoulders.",
+      "Press it overhead until your arms are straight.",
+      "Lower it back to your shoulders and then to the floor."
+    ]
+  },
+  {
+    "id": "barbell_thruster",
+    "name": "Barbell thruster",
+    "aliases": [
+      "Thruster"
+    ],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "glutes",
+      "triceps",
+      "side_shoulders"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Hold the bar on your front shoulders and squat down.",
+      "Drive up out of the squat and use that momentum to press the bar overhead.",
+      "Lower the bar back to your shoulders as you go into the next squat."
+    ]
+  },
+  {
+    "id": "dumbbell_clean_and_press",
+    "name": "Dumbbell clean and press",
+    "aliases": [],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "quads",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "side_shoulders",
+      "triceps",
+      "upper_back"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Hold a dumbbell in each hand and hinge down slightly.",
+      "Drive up and flip the weights to your shoulders, then press them overhead.",
+      "Lower them back to your shoulders and then to your thighs."
+    ]
+  },
+  {
+    "id": "dumbbell_snatch",
+    "name": "Dumbbell snatch",
+    "aliases": [],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "front_shoulders"
+    ],
+    "secondary": [
+      "side_shoulders",
+      "upper_back",
+      "quads"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Start with a dumbbell between your feet and hinge down with a flat back.",
+      "Drive your hips forward and pull the weight overhead in one motion.",
+      "Lower it to the floor under control and switch sides."
+    ]
+  },
+  {
+    "id": "hang_power_snatch",
+    "name": "Hang power snatch",
+    "aliases": [
+      "Power snatch"
+    ],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "upper_back",
+      "quads"
+    ],
+    "secondary": [
+      "hamstrings",
+      "side_shoulders",
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Hold the bar with a wide grip at your thighs and hinge slightly forward.",
+      "Extend your hips explosively and pull the bar up, then punch it overhead as you drop under it.",
+      "Catch it with straight arms and stand tall."
+    ]
+  },
+  {
+    "id": "kettlebell_clean",
+    "name": "Kettlebell clean",
+    "aliases": [],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "front_shoulders",
+      "forearms",
+      "upper_back"
+    ],
+    "equipment": "kettlebell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Hinge with the kettlebell between your feet, then snap your hips forward.",
+      "Guide the bell up so it lands on your forearm at your shoulder.",
+      "Lower it back between your legs and switch sides."
+    ]
+  },
+  {
+    "id": "kettlebell_swing",
+    "name": "Kettlebell swing",
+    "aliases": [],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "lower_back",
+      "quads",
+      "front_shoulders"
+    ],
+    "equipment": "kettlebell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Stand with your feet wide and hinge to swing the kettlebell back between your legs.",
+      "Snap your hips forward to send the bell up to chest height.",
+      "Let it swing back and hinge again, keeping your back flat."
+    ]
+  },
+  {
+    "id": "power_clean",
+    "name": "Power clean",
+    "aliases": [
+      "Barbell power clean"
+    ],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "quads",
+      "upper_back"
+    ],
+    "secondary": [
+      "hamstrings",
+      "forearms",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Start with the bar over your mid-foot and your back flat.",
+      "Pull the bar up fast, extending your hips and knees, then shrug and pull yourself under it.",
+      "Catch it on your front shoulders in a quarter squat and stand tall."
+    ]
+  },
+  {
+    "id": "push_press",
+    "name": "Push press",
+    "aliases": [],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders",
+      "quads"
+    ],
+    "secondary": [
+      "side_shoulders",
+      "triceps",
+      "glutes"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Hold the bar on your front shoulders with your feet hip width apart.",
+      "Dip your knees a little, then drive up and press the bar overhead.",
+      "Lock your arms out overhead, then lower the bar back to your shoulders."
+    ]
+  },
+  {
+    "id": "turkish_get_up",
+    "name": "Turkish get-up",
+    "aliases": [
+      "Get-up"
+    ],
+    "category": "full_body",
+    "kind": "weight_reps",
+    "primary": [
+      "abs",
+      "front_shoulders",
+      "glutes"
+    ],
+    "secondary": [
+      "side_shoulders",
+      "obliques",
+      "quads"
+    ],
+    "equipment": "kettlebell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Lie on your back holding a weight straight up over your shoulder.",
+      "Roll up to a sitting position, then to a kneeling position, then stand, keeping your eyes on the weight.",
+      "Reverse each step to return to the floor, then switch sides."
+    ]
+  },
+  {
+    "id": "band_clamshell",
+    "name": "Band clamshell",
+    "aliases": [
+      "Clamshell"
+    ],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "outer_hips",
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": "band",
+    "unilateral": true,
+    "rest_s": 60,
+    "how": [
+      "Lie on your side with your knees bent and a band around your thighs.",
+      "Keep your feet together and lift your top knee.",
+      "Lower slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "banded_lateral_walk",
+    "name": "Banded lateral walk",
+    "aliases": [
+      "Monster walk",
+      "Band side step"
+    ],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "outer_hips",
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Place a band around your thighs or ankles and bend your knees slightly.",
+      "Step sideways, keeping tension on the band.",
+      "Walk back the other way without letting your knees cave in."
+    ]
+  },
+  {
+    "id": "barbell_back_squat",
+    "name": "Barbell back squat",
+    "aliases": [
+      "Back squat",
+      "Squat"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "lower_back",
+      "obliques"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Rest the bar across your upper back and stand with your feet about shoulder width apart.",
+      "Sit down and back until your thighs are at least parallel to the floor.",
+      "Drive up through your whole foot, keeping your chest up.",
+      "Set safety bars or use a spotter when lifting heavy."
+    ]
+  },
+  {
+    "id": "barbell_front_squat",
+    "name": "Barbell front squat",
+    "aliases": [
+      "Front squat"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes",
+      "abs",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Rest the bar on your front shoulders with your elbows high and your upper arms parallel to the floor.",
+      "Squat down, keeping your torso upright.",
+      "Stand back up without letting your elbows drop."
+    ]
+  },
+  {
+    "id": "barbell_hip_thrust",
+    "name": "Barbell hip thrust",
+    "aliases": [
+      "Hip thrust"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "quads"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit with your upper back against a bench and the bar over your hips.",
+      "Drive your hips up until your body is level from shoulders to knees.",
+      "Lower slowly without arching your lower back."
+    ]
+  },
+  {
+    "id": "bodyweight_squat",
+    "name": "Bodyweight squat",
+    "aliases": [
+      "Air squat"
+    ],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Stand with your feet shoulder width apart and arms out in front.",
+      "Sit your hips down and back until your thighs are parallel to the floor.",
+      "Stand back up."
+    ]
+  },
+  {
+    "id": "bulgarian_split_squat",
+    "name": "Bulgarian split squat",
+    "aliases": [
+      "Rear-foot elevated split squat"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "inner_thighs"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Stand a long step in front of a bench and rest the top of one foot on it.",
+      "Lower your back knee toward the floor while your front foot stays flat.",
+      "Press up through your front heel, then switch sides."
+    ]
+  },
+  {
+    "id": "cable_glute_kickback",
+    "name": "Cable glute kickback",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "cable",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Attach an ankle strap to a low cable and hold the machine for support.",
+      "Kick your leg straight back without arching your back.",
+      "Return slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "cable_pull_through",
+    "name": "Cable pull-through",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "lower_back"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Face away from a low cable and hold the rope between your legs.",
+      "Push your hips back with a flat back.",
+      "Drive your hips forward to stand tall."
+    ]
+  },
+  {
+    "id": "cossack_squat",
+    "name": "Cossack squat",
+    "aliases": [],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "inner_thighs",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 60,
+    "how": [
+      "Stand with a very wide stance and shift your weight to one side.",
+      "Bend that knee and sit down while the other leg stays straight.",
+      "Push back to the middle and switch sides."
+    ]
+  },
+  {
+    "id": "curtsy_lunge",
+    "name": "Curtsy lunge",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "outer_hips"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Hold a dumbbell at your chest and step one foot behind and across the other.",
+      "Lower until your front thigh is about parallel to the floor.",
+      "Return to standing and switch sides."
+    ]
+  },
+  {
+    "id": "dumbbell_romanian_deadlift",
+    "name": "Dumbbell Romanian deadlift",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Hold dumbbells in front of your thighs with your knees slightly bent.",
+      "Push your hips back as you lower the weights along your legs.",
+      "Drive your hips forward to stand tall."
+    ]
+  },
+  {
+    "id": "dumbbell_sumo_squat",
+    "name": "Dumbbell sumo squat",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "inner_thighs",
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Stand with a wide stance, toes turned out, holding one dumbbell hanging in front of you.",
+      "Bend your knees and lower straight down.",
+      "Stand back up, squeezing your glutes."
+    ]
+  },
+  {
+    "id": "glute_bridge",
+    "name": "Glute bridge",
+    "aliases": [],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with your knees bent and feet flat.",
+      "Push through your heels to lift your hips.",
+      "Lower slowly."
+    ]
+  },
+  {
+    "id": "goblet_squat",
+    "name": "Goblet squat",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "abs"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Hold one dumbbell or kettlebell against your chest with both hands.",
+      "Squat down between your knees, keeping your chest tall.",
+      "Stand back up by pushing the floor away."
+    ]
+  },
+  {
+    "id": "good_morning",
+    "name": "Good morning",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "hamstrings",
+      "lower_back"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Rest the bar on your upper back with your knees slightly bent.",
+      "Push your hips back and lean forward with a flat back.",
+      "Return upright by driving your hips forward."
+    ]
+  },
+  {
+    "id": "hack_squat",
+    "name": "Hack squat",
+    "aliases": [
+      "Hack squat machine"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Stand on the platform with your back and shoulders against the pads.",
+      "Lower until your thighs are parallel to the platform.",
+      "Press back up without locking your knees hard."
+    ]
+  },
+  {
+    "id": "hip_abduction_machine",
+    "name": "Hip abduction machine",
+    "aliases": [
+      "Outer thigh machine"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "outer_hips",
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit with the pads against the outside of your knees.",
+      "Push your legs apart.",
+      "Bring them back slowly."
+    ]
+  },
+  {
+    "id": "hip_adduction_machine",
+    "name": "Hip adduction machine",
+    "aliases": [
+      "Inner thigh machine"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "inner_thighs"
+    ],
+    "secondary": [],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit with the pads against the inside of your knees.",
+      "Squeeze your legs together.",
+      "Open them slowly."
+    ]
+  },
+  {
+    "id": "jump_squat",
+    "name": "Jump squat",
+    "aliases": [],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Squat down with your chest up.",
+      "Jump up as high as you can.",
+      "Land softly and go straight into the next squat."
+    ]
+  },
+  {
+    "id": "lateral_lunge",
+    "name": "Lateral lunge",
+    "aliases": [
+      "Side lunge"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "inner_thighs"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Stand with your feet together and step wide to one side.",
+      "Push your hips back and bend that knee while keeping the other leg straight.",
+      "Push back to the middle, then switch sides."
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "name": "Leg extension",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit with the pad resting on your lower shins.",
+      "Straighten your legs fully.",
+      "Lower them slowly."
+    ]
+  },
+  {
+    "id": "leg_press",
+    "name": "Leg press",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "inner_thighs"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit with your back flat against the pad and your feet shoulder width apart on the platform.",
+      "Lower the platform until your knees are bent to about 90 degrees.",
+      "Press back up without locking your knees."
+    ]
+  },
+  {
+    "id": "leg_press_calf_raise",
+    "name": "Leg press calf raise",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit in the leg press with the balls of your feet on the bottom of the platform.",
+      "Push the platform away with your toes.",
+      "Let your heels come back slowly."
+    ]
+  },
+  {
+    "id": "lying_leg_curl",
+    "name": "Lying leg curl",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Lie face down with the pad above your heels.",
+      "Curl your heels toward your glutes.",
+      "Lower slowly without letting your hips rise."
+    ]
+  },
+  {
+    "id": "nordic_hamstring_curl",
+    "name": "Nordic hamstring curl",
+    "aliases": [],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Kneel with your ankles anchored under something stable.",
+      "Lean forward slowly, keeping your hips straight.",
+      "Catch yourself with your hands and push back up."
+    ]
+  },
+  {
+    "id": "reverse_lunge",
+    "name": "Reverse lunge",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Stand holding dumbbells at your sides and step one foot back.",
+      "Lower until your front thigh is parallel to the floor.",
+      "Push through your front foot to stand and switch legs."
+    ]
+  },
+  {
+    "id": "romanian_deadlift",
+    "name": "Romanian deadlift",
+    "aliases": [
+      "Barbell Romanian deadlift",
+      "RDL"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Hold the bar at your thighs with your knees slightly bent.",
+      "Push your hips back and slide the bar down your legs, keeping your back flat.",
+      "Squeeze your glutes to stand back up."
+    ]
+  },
+  {
+    "id": "seated_calf_raise",
+    "name": "Seated calf raise",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit with the pads on your lower thighs and the balls of your feet on the platform.",
+      "Press up onto your toes.",
+      "Lower your heels slowly below the platform."
+    ]
+  },
+  {
+    "id": "seated_leg_curl",
+    "name": "Seated leg curl",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit with the pad above your heels and your thighs secured.",
+      "Curl your heels down and back toward you.",
+      "Return slowly."
+    ]
+  },
+  {
+    "id": "single_leg_calf_raise",
+    "name": "Single-leg calf raise",
+    "aliases": [
+      "Dumbbell calf raise"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Stand on one foot on a step and hold a dumbbell at your side.",
+      "Rise onto your toes.",
+      "Lower your heel below the step, then switch sides."
+    ]
+  },
+  {
+    "id": "single_leg_glute_bridge",
+    "name": "Single-leg glute bridge",
+    "aliases": [],
+    "category": "legs",
+    "kind": "reps",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 60,
+    "how": [
+      "Lie on your back with one foot flat and the other leg lifted.",
+      "Push through your heel to raise your hips.",
+      "Lower slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "single_leg_romanian_deadlift",
+    "name": "Single-leg Romanian deadlift",
+    "aliases": [
+      "Single-leg deadlift"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lower_back",
+      "outer_hips"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Stand on one leg holding a dumbbell in the opposite hand.",
+      "Hinge forward at the hips while your free leg extends behind you.",
+      "Return to standing by squeezing your glute, then switch sides."
+    ]
+  },
+  {
+    "id": "smith_machine_squat",
+    "name": "Smith machine squat",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "smith_machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Set the bar on your upper back and place your feet slightly in front of your hips.",
+      "Squat down until your thighs are parallel to the floor.",
+      "Stand back up and rotate the bar to rack it."
+    ]
+  },
+  {
+    "id": "split_squat",
+    "name": "Split squat",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Stand in a long stride with your feet flat.",
+      "Lower your back knee toward the floor, keeping your torso upright.",
+      "Push back up and repeat before switching sides."
+    ]
+  },
+  {
+    "id": "standing_calf_raise",
+    "name": "Standing calf raise",
+    "aliases": [
+      "Machine calf raise"
+    ],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand with the balls of your feet on the platform and your shoulders under the pads.",
+      "Rise up on your toes as high as you can.",
+      "Lower your heels slowly for a full stretch."
+    ]
+  },
+  {
+    "id": "step_up",
+    "name": "Step-up",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Stand facing a sturdy box or bench with a dumbbell in each hand.",
+      "Step up with one foot and drive through it until you stand tall.",
+      "Step back down under control and switch legs."
+    ]
+  },
+  {
+    "id": "walking_lunge",
+    "name": "Walking lunge",
+    "aliases": [],
+    "category": "legs",
+    "kind": "weight_reps",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Hold a dumbbell in each hand and step forward into a lunge.",
+      "Lower until both knees are bent about 90 degrees.",
+      "Push off the back foot and step forward into the next lunge."
+    ]
+  },
+  {
+    "id": "wall_sit",
+    "name": "Wall sit",
+    "aliases": [],
+    "category": "legs",
+    "kind": "time",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Lean your back against a wall and slide down until your thighs are parallel to the floor.",
+      "Keep your knees over your ankles and hold.",
+      "Slide back up."
+    ]
+  },
+  {
+    "id": "90_90_hip_switch",
+    "name": "90/90 hip switch",
+    "aliases": [
+      "90/90 hip stretch"
+    ],
+    "category": "mobility",
+    "kind": "reps",
+    "primary": [
+      "outer_hips",
+      "glutes"
+    ],
+    "secondary": [
+      "inner_thighs"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Sit with both knees bent at 90 degrees and falling to the same side.",
+      "Rotate your legs across to the other side without using your hands.",
+      "Keep your chest tall."
+    ]
+  },
+  {
+    "id": "ankle_mobility",
+    "name": "Ankle mobility",
+    "aliases": [
+      "Knee-to-wall drill"
+    ],
+    "category": "mobility",
+    "kind": "reps",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Stand facing a wall with one foot a short way from it.",
+      "Drive your knee forward over your toes without lifting your heel.",
+      "Return and repeat, then switch sides."
+    ]
+  },
+  {
+    "id": "butterfly_stretch",
+    "name": "Butterfly stretch",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "inner_thighs"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Sit with the soles of your feet together and your knees out.",
+      "Hold your feet and sit tall.",
+      "Let your knees drop toward the floor."
+    ]
+  },
+  {
+    "id": "cat_cow",
+    "name": "Cat-cow",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "reps",
+    "primary": [
+      "lower_back",
+      "upper_back"
+    ],
+    "secondary": [
+      "abs"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Start on your hands and knees.",
+      "Round your back up toward the ceiling, then lower your belly and lift your chest.",
+      "Move smoothly with your breathing."
+    ]
+  },
+  {
+    "id": "childs_pose",
+    "name": "Child's pose",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "lower_back",
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Kneel and sit back toward your heels.",
+      "Reach your arms forward along the floor.",
+      "Rest your forehead down and breathe."
+    ]
+  },
+  {
+    "id": "cross_body_shoulder_stretch",
+    "name": "Cross-body shoulder stretch",
+    "aliases": [
+      "Shoulder stretch"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "rear_shoulders"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Bring one arm across your chest.",
+      "Use your other hand to hold it close.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "deep_squat_hold",
+    "name": "Deep squat hold",
+    "aliases": [
+      "Deep squat"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "glutes",
+      "inner_thighs"
+    ],
+    "secondary": [
+      "quads",
+      "calves"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Stand with your feet slightly wider than your hips and toes turned out.",
+      "Sit down as low as you can with your heels flat.",
+      "Hold with your chest tall."
+    ]
+  },
+  {
+    "id": "doorway_chest_stretch",
+    "name": "Doorway chest stretch",
+    "aliases": [
+      "Pec stretch"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_shoulders"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Stand in a doorway and rest your forearms on the frame at shoulder height.",
+      "Step forward gently until you feel a stretch across your chest.",
+      "Hold."
+    ]
+  },
+  {
+    "id": "foam_roll_calves",
+    "name": "Foam roll calves",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Sit with the roller under your calves and your hands behind you.",
+      "Lift your hips and roll slowly from your ankle to just below your knee.",
+      "Cross one leg over for more pressure."
+    ]
+  },
+  {
+    "id": "foam_roll_glutes",
+    "name": "Foam roll glutes",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "outer_hips"
+    ],
+    "equipment": "other",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Sit on the roller with your hands behind you and one ankle crossed over your knee.",
+      "Roll slowly over your glute.",
+      "Switch sides."
+    ]
+  },
+  {
+    "id": "foam_roll_lats",
+    "name": "Foam roll lats",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [],
+    "equipment": "other",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Lie on your side with the roller under your armpit and your arm extended.",
+      "Roll slowly along the side of your upper back.",
+      "Switch sides."
+    ]
+  },
+  {
+    "id": "foam_roll_outer_thigh",
+    "name": "Foam roll outer thigh",
+    "aliases": [
+      "Foam roll IT band"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "outer_hips"
+    ],
+    "secondary": [],
+    "equipment": "other",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Lie on your side with the roller under the outside of your thigh.",
+      "Roll slowly from your hip to just above your knee.",
+      "Switch sides."
+    ]
+  },
+  {
+    "id": "foam_roll_quads",
+    "name": "Foam roll quads",
+    "aliases": [
+      "Quad foam roll"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Lie face down with the foam roller under your thighs.",
+      "Roll slowly from just above your knees to your hips.",
+      "Pause on any tender spots."
+    ]
+  },
+  {
+    "id": "foam_roll_upper_back",
+    "name": "Foam roll upper back",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [],
+    "equipment": "other",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Lie on your back with the roller under your upper back and your hands behind your head.",
+      "Lift your hips and roll slowly between your shoulders and mid back.",
+      "Keep your core engaged."
+    ]
+  },
+  {
+    "id": "hamstring_stretch",
+    "name": "Hamstring stretch",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Sit on the floor with one leg straight and the other bent.",
+      "Hinge forward from your hips with a flat back until you feel a stretch.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "hip_flexor_stretch",
+    "name": "Hip flexor stretch",
+    "aliases": [
+      "Kneeling hip flexor stretch"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Kneel on one knee with your other foot flat in front of you.",
+      "Tuck your pelvis under and shift your weight forward gently.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "pigeon_pose",
+    "name": "Pigeon pose",
+    "aliases": [
+      "Pigeon stretch"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "glutes",
+      "outer_hips"
+    ],
+    "secondary": [
+      "inner_thighs"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "From a plank, bring one knee forward behind your wrist and extend the other leg back.",
+      "Lower your hips toward the floor and lean forward over your front leg.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "seated_spinal_twist",
+    "name": "Seated spinal twist",
+    "aliases": [
+      "Seated twist"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [
+      "glutes",
+      "lower_back"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Sit with your legs straight and cross one foot over the opposite knee.",
+      "Turn your torso toward the bent knee.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "shoulder_dislocates",
+    "name": "Shoulder dislocates",
+    "aliases": [
+      "Band shoulder pass-through"
+    ],
+    "category": "mobility",
+    "kind": "reps",
+    "primary": [
+      "front_shoulders",
+      "chest"
+    ],
+    "secondary": [
+      "rear_shoulders"
+    ],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 30,
+    "how": [
+      "Hold a long band wide in front of your thighs with straight arms, wide enough that it feels easy.",
+      "Lift it overhead and behind you in a smooth arc.",
+      "Bring it back to the front."
+    ]
+  },
+  {
+    "id": "standing_calf_stretch",
+    "name": "Standing calf stretch",
+    "aliases": [
+      "Calf stretch"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Stand facing a wall and step one foot back with your heel down.",
+      "Lean your hips forward until you feel a stretch in your calf.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "standing_quad_stretch",
+    "name": "Standing quad stretch",
+    "aliases": [
+      "Quad stretch"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Stand tall and bend one knee, holding that foot behind you.",
+      "Keep your knees close together and your hips forward.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "thoracic_rotation",
+    "name": "Thoracic rotation",
+    "aliases": [
+      "Open book stretch"
+    ],
+    "category": "mobility",
+    "kind": "reps",
+    "primary": [
+      "upper_back",
+      "obliques"
+    ],
+    "secondary": [
+      "chest"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Lie on your side with your knees bent and your arms straight in front.",
+      "Open your top arm across your body and rotate your chest toward the floor behind you.",
+      "Return and repeat, then switch sides."
+    ]
+  },
+  {
+    "id": "triceps_stretch",
+    "name": "Triceps stretch",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "lats"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Raise one arm and bend the elbow so your hand reaches down your back.",
+      "Use your other hand to gently press the elbow back.",
+      "Hold, then switch sides."
+    ]
+  },
+  {
+    "id": "worlds_greatest_stretch",
+    "name": "World's greatest stretch",
+    "aliases": [],
+    "category": "mobility",
+    "kind": "reps",
+    "primary": [
+      "quads",
+      "glutes",
+      "upper_back"
+    ],
+    "secondary": [
+      "hamstrings",
+      "obliques"
+    ],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Step into a deep lunge and place both hands inside your front foot.",
+      "Rotate your chest toward your front knee and reach one arm up.",
+      "Return and switch sides."
+    ]
+  },
+  {
+    "id": "wrist_stretch",
+    "name": "Wrist stretch",
+    "aliases": [
+      "Forearm stretch"
+    ],
+    "category": "mobility",
+    "kind": "time",
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": "bodyweight",
+    "unilateral": true,
+    "rest_s": 30,
+    "how": [
+      "Hold one arm straight out in front with your palm up.",
+      "Use your other hand to gently pull your fingers down.",
+      "Hold, then switch sides and flip your palm."
+    ]
+  },
+  {
+    "id": "arnold_press",
+    "name": "Arnold press",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Hold the dumbbells in front of your chest with your palms facing you.",
+      "Turn your palms forward as you press up overhead.",
+      "Reverse the motion as you lower them."
+    ]
+  },
+  {
+    "id": "band_lateral_raise",
+    "name": "Band lateral raise",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "reps",
+    "primary": [
+      "side_shoulders"
+    ],
+    "secondary": [],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Stand on a band and hold an end in each hand.",
+      "Raise your arms out to the sides up to shoulder height.",
+      "Lower them slowly."
+    ]
+  },
+  {
+    "id": "band_pull_apart",
+    "name": "Band pull-apart",
+    "aliases": [
+      "Band pull apart"
+    ],
+    "category": "shoulders",
+    "kind": "reps",
+    "primary": [
+      "rear_shoulders",
+      "upper_back"
+    ],
+    "secondary": [],
+    "equipment": "band",
+    "unilateral": false,
+    "rest_s": 60,
+    "how": [
+      "Hold a band in front of you at chest height with straight arms.",
+      "Pull your hands apart until the band touches your chest.",
+      "Return slowly with control."
+    ]
+  },
+  {
+    "id": "barbell_overhead_press",
+    "name": "Barbell overhead press",
+    "aliases": [
+      "Overhead press",
+      "Military press"
+    ],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders"
+    ],
+    "secondary": [
+      "side_shoulders",
+      "triceps"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 180,
+    "how": [
+      "Hold the bar at your collarbone with your elbows slightly forward and squeeze your glutes.",
+      "Press the bar straight overhead, moving your head back slightly to let it pass.",
+      "Lower it back to your collarbone."
+    ]
+  },
+  {
+    "id": "cable_front_raise",
+    "name": "Cable front raise",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders"
+    ],
+    "secondary": [
+      "side_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Face away from a low cable and hold the handle between your legs.",
+      "Raise your arm forward to shoulder height.",
+      "Lower it slowly to the start."
+    ]
+  },
+  {
+    "id": "cable_lateral_raise",
+    "name": "Cable lateral raise",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "side_shoulders"
+    ],
+    "secondary": [],
+    "equipment": "cable",
+    "unilateral": true,
+    "rest_s": 90,
+    "how": [
+      "Stand side-on to a low cable and hold the handle with your far hand.",
+      "Raise your arm out to the side up to shoulder height.",
+      "Lower it slowly, then switch sides."
+    ]
+  },
+  {
+    "id": "dumbbell_front_raise",
+    "name": "Dumbbell front raise",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders"
+    ],
+    "secondary": [
+      "side_shoulders"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand holding the dumbbells in front of your thighs.",
+      "Raise your arms straight forward to shoulder height.",
+      "Lower them slowly without leaning back."
+    ]
+  },
+  {
+    "id": "dumbbell_lateral_raise",
+    "name": "Dumbbell lateral raise",
+    "aliases": [
+      "Side raise",
+      "Lateral raise"
+    ],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "side_shoulders"
+    ],
+    "secondary": [],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Stand holding a dumbbell at each side with a slight bend in your elbows.",
+      "Raise your arms out to the sides up to shoulder height.",
+      "Lower them slowly without swinging."
+    ]
+  },
+  {
+    "id": "face_pull",
+    "name": "Face pull",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "rear_shoulders",
+      "upper_back"
+    ],
+    "secondary": [
+      "side_shoulders"
+    ],
+    "equipment": "cable",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Set a rope at about head height and pull it toward your face.",
+      "Spread your hands apart as you pull, with your elbows high.",
+      "Return slowly until your arms are straight."
+    ]
+  },
+  {
+    "id": "landmine_press",
+    "name": "Landmine press",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders"
+    ],
+    "secondary": [
+      "chest",
+      "triceps"
+    ],
+    "equipment": "barbell",
+    "unilateral": true,
+    "rest_s": 120,
+    "how": [
+      "Hold the free end of an anchored barbell at your shoulder.",
+      "Press it up and forward until your arm is straight.",
+      "Lower it back and switch sides."
+    ]
+  },
+  {
+    "id": "machine_lateral_raise",
+    "name": "Machine lateral raise",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "side_shoulders"
+    ],
+    "secondary": [],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit with your arms against the pads of the machine.",
+      "Raise your arms out to the sides until they reach shoulder height.",
+      "Lower them under control."
+    ]
+  },
+  {
+    "id": "machine_shoulder_press",
+    "name": "Machine shoulder press",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Adjust the seat so the handles are at shoulder height.",
+      "Press the handles overhead until your arms are straight.",
+      "Lower them back slowly."
+    ]
+  },
+  {
+    "id": "reverse_dumbbell_fly",
+    "name": "Reverse dumbbell fly",
+    "aliases": [
+      "Rear delt fly",
+      "Bent-over reverse fly"
+    ],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "rear_shoulders"
+    ],
+    "secondary": [
+      "upper_back"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hinge forward with a flat back and let the dumbbells hang below your chest.",
+      "Raise your arms out to the sides with a slight bend in your elbows.",
+      "Lower them slowly."
+    ]
+  },
+  {
+    "id": "reverse_pec_deck",
+    "name": "Reverse pec deck",
+    "aliases": [
+      "Rear delt machine"
+    ],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "rear_shoulders"
+    ],
+    "secondary": [
+      "upper_back"
+    ],
+    "equipment": "machine",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Sit facing the pad and hold the handles with your arms forward.",
+      "Pull your arms out and back in a wide arc.",
+      "Return slowly without letting the weight stack rest."
+    ]
+  },
+  {
+    "id": "seated_dumbbell_shoulder_press",
+    "name": "Seated dumbbell shoulder press",
+    "aliases": [
+      "Seated dumbbell press"
+    ],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit on a bench with back support and hold the dumbbells at shoulder height.",
+      "Press them overhead until your arms are straight.",
+      "Lower them slowly to your shoulders."
+    ]
+  },
+  {
+    "id": "smith_machine_shoulder_press",
+    "name": "Smith machine shoulder press",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "smith_machine",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Sit on a bench under the bar and unhook it at shoulder height.",
+      "Press the bar overhead until your arms are straight.",
+      "Lower it back to your collarbone."
+    ]
+  },
+  {
+    "id": "standing_dumbbell_shoulder_press",
+    "name": "Standing dumbbell shoulder press",
+    "aliases": [
+      "Standing dumbbell press"
+    ],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "front_shoulders",
+      "side_shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "unilateral": false,
+    "rest_s": 120,
+    "how": [
+      "Stand with a dumbbell at each shoulder and your core tight.",
+      "Press both overhead until your arms are straight.",
+      "Lower them back without leaning back."
+    ]
+  },
+  {
+    "id": "upright_row",
+    "name": "Upright row",
+    "aliases": [],
+    "category": "shoulders",
+    "kind": "weight_reps",
+    "primary": [
+      "side_shoulders",
+      "upper_back"
+    ],
+    "secondary": [
+      "biceps",
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "unilateral": false,
+    "rest_s": 90,
+    "how": [
+      "Hold a bar in front of your thighs with a grip just inside shoulder width.",
+      "Pull it up along your body to about lower-chest height, leading with your elbows.",
+      "Lower it under control."
+    ]
+  }
+]

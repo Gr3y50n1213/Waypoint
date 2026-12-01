@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The default app icon is black on white (ADR 0020). -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- "App icon in your colour" (Settings, Appearance): the accents as the light theme draws them (wp_palette.dart). -->
+    <color name="ic_launcher_moss">#327659</color>
+    <color name="ic_launcher_blue">#2466B2</color>
+    <color name="ic_launcher_trail_orange">#B9410E</color>
+    <color name="ic_launcher_teal">#1C7875</color>
+    <color name="ic_launcher_clay">#A73F2F</color>
+    <color name="ic_launcher_gold">#856314</color>
+    <color name="ic_launcher_plum">#864790</color>
+    <color name="ic_launcher_slate">#5C6B7A</color>
+</resources>

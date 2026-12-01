@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["core", "server", "ffi", "tools/mapextract", "tools/rootkey"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+# Release builds stop on an integer overflow, as debug builds do, instead of wrapping to a wrong
+# number: the core reads files and messages other people made. The bridge turns the stop into an
+# error (ffi api.rs `dispatch`).
+# Other people's libraries are built as their authors ship them, without the checks: some are
+# written to wrap, and the model runtime is slow with them.
+[profile.release]
+overflow-checks = true
+
+[profile.release.package."*"]
+overflow-checks = false
+
+# Password hashing and the curve maths are very slow unoptimised; keep them fast in debug and
+# test builds so the account tests run in seconds. Release builds are unaffected.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+[profile.dev.package.curve25519-dalek]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3

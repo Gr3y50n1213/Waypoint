@@ -1,0 +1,1 @@
+Fitness tracker that encrypts your workouts on the phone. No ads, no tracking.

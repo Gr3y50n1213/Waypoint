@@ -1,0 +1,17 @@
+target/
+*.db
+*.sqlite
+.env
+build/
+.dart_tool/
+deploy/data/
+deploy/backups/
+# Firebase service-account key and other server secrets (deploy/docker-compose.yml, relay)
+deploy/secrets/
+# The owner's Firebase settings for Google push (read by app/android/app/build.gradle.kts)
+app/android/app/google-services.json
+# The release (upload) key and its passwords: never in git (docs/adr/0011-release-signing.md)
+app/android/key.properties
+*.jks
+*.keystore
+!**/debug.keystore

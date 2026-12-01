@@ -1,0 +1,45 @@
+[package]
+name = "waypoint-ffi"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+waypoint-core = { path = "../core" }
+base64 = "0.22"
+# float_roundtrip: as in core, so the bridge reads positions exactly.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+zeroize = "1.9.1"
+# The system random source for the places list (ADR 0032); the version the core uses.
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+# The ledger's wire format (ledger_api.rs); the same version and features as the core.
+postcard = { version = "1.1.3", default-features = false, features = ["use-std"] }
+# Reading the Strava archive (archive.rs): ZIP with only deflate, and gzip for its activity files,
+# both pure Rust. Pinned; MIT, and MIT or Apache-2.0. docs/dependencies.md.
+zip = { version = "=9.0.5", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "=1.1.10", default-features = false, features = ["rust_backend"] }
+# The automatic check for explicit photos (content_api.rs): runs the NudeNet model on the phone,
+# pure Rust. Pinned; MIT or Apache-2.0. docs/dependencies.md, docs/design-content-check.md.
+tract-onnx = "=0.23.10"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"
+
+[dev-dependencies]
+# Dates in the Strava-shaped test files; the same version the core uses.
+time = { version = "0.3.55", features = ["parsing", "formatting"] }
+waypoint-server = { path = "../server" }
+axum = "0.8"
+http-body-util = "0.1.5"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"] }
+tower = { version = "0.5", features = ["util"] }
+reqwest = { version = "0.12.28", default-features = false, features = ["rustls-tls", "json"] }
+# The operator test reads the server's database file directly; the same version the server uses.
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+
+[lints]
+workspace = true

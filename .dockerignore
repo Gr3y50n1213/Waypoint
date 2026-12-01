@@ -1,0 +1,7 @@
+target
+app
+docs
+deploy/data
+deploy/.env
+.git
+**/*.db

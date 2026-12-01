@@ -1,0 +1,19 @@
+# The node's own HTTPS front (docker-compose.vps.yml). No access log: Caddy writes none unless
+# told to, and none is configured here, so requests and addresses are never written down.
+{
+	admin off
+}
+
+{$WAYPOINT_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy waypoint:8787 {
+		# The client's address for the node's rate limits, set here so a client cannot fake it,
+		# and any Cloudflare header a client sends is dropped.
+		header_up X-Real-IP {remote_host}
+		header_up -CF-Connecting-IP
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

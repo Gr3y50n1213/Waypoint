@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp" android:minHeight="48dp"
+    android:targetCellWidth="3" android:targetCellHeight="1"
+    android:minResizeWidth="120dp" android:minResizeHeight="48dp"
+    android:maxResizeWidth="300dp" android:maxResizeHeight="300dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="3600000"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:previewLayout="@layout/widget_last_preview"
+    android:description="@string/widget_last_about"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colours for the widget pickers' previews: Waypoint's moss accent (light). values-night holds
+     the dark ones. Placed widgets use the person's own accent (widget_snapshot.dart). -->
+<resources>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_ink">#151915</color>
+    <color name="widget_muted">#5B635A</color>
+    <color name="widget_accent">#327659</color>
+    <color name="widget_on_accent">#FFFFFF</color>
+</resources>

@@ -1,0 +1,552 @@
+<title>Waypoint Profile Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: four account screens, each on Android and iPhone in light, then a second state in dark, with a short behaviour list; a button-states strip closes the page. Tokens match option-2-all-screens.html. */
+:root {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0;
+  --ink: #1E2420; --muted: #5A625B; --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F; --warn: #9A3B12;
+  --page: #F6F3EC;
+  --mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+    --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A; --warn: #F0A57E;
+    --page: #151815; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C;
+  --ink: #ECE8DF; --muted: #A7AEA6; --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A; --warn: #F0A57E;
+  --page: #151815; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--page); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.25; margin: 56px 0 4px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 65ch; }
+.lead { color: var(--muted); font-size: 16px; }
+.sec-sub { color: var(--muted); font-size: 14px; margin: 0; }
+.pair { display: flex; flex-wrap: wrap; gap: 28px 26px; justify-content: center; margin: 22px 0 14px; }
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; }
+figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 12px; max-width: 250px; margin: 0 auto; }
+.behave { list-style: none; margin: 6px auto 0; padding: 14px 16px; max-width: 820px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 10px 26px; font-size: 13.5px; }
+.behave li { min-width: 0; }
+.behave b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* frame tokens: a frame can be forced dark or light whatever the page theme */
+.phone.dark {
+  --bg: #0B0D0B; --surface: #141714; --alt: #1C201C; --border: #2C322C; --ink: #ECE8DF; --muted: #A7AEA6;
+  --accent: #7DB2EE; --accent-on: #07182B; --green: #6CC59A; --warn: #F0A57E; color-scheme: dark;
+}
+.phone.light {
+  --bg: #F6F3EC; --surface: #FFFFFF; --alt: #EEEADF; --border: #D5CFC0; --ink: #1E2420; --muted: #5A625B;
+  --accent: #1D4E89; --accent-on: #FFFFFF; --green: #2F6B4F; --warn: #9A3B12;
+}
+/* Screen corner radius R and edge inset E. iOS bottom controls sit E from the sides and the bottom with radius R - E, so the gap to the screen edge is even all the way round the corner. */
+.phone { --R: 24px; --E: 12px; position: relative; width: 252px; height: 532px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--R); display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+.phone.ios { --R: 44px; --E: 14px; }
+.phone.dark { border-color: #5A625B; }
+.status { display: flex; justify-content: space-between; font-size: 10px; padding: 8px 18px 0; min-height: 22px; font-weight: 600; }
+.ios .status { padding-inline: 26px; }
+.stack { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 2px var(--E) var(--E); gap: 8px; overflow: hidden; }
+.grow { flex: 1; }
+
+/* chrome, same as the main wireframes */
+.fab { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 99px; font-size: 10.5px; font-weight: 700; padding: 5px 11px; display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; align-self: flex-start; }
+.ios .glass { border: 1.5px dashed var(--green); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.android .glass { background: var(--alt); }
+.hdr-a { font-size: 20px; font-weight: 800; padding: 0 2px; }
+.hdr-i { font-size: 26px; font-weight: 800; letter-spacing: -.01em; padding: 0 2px; line-height: 1.15; }
+.seg { display: flex; border: 1.5px solid var(--border); background: var(--surface); overflow: hidden; flex: none; border-radius: 99px; padding: 2px; gap: 2px; }
+.seg span { flex: 1; text-align: center; font-size: 10.5px; font-weight: 700; padding: 5px 2px; color: var(--muted); white-space: nowrap; border-radius: 99px; }
+.seg .on { background: var(--accent); color: var(--accent-on); }
+.ios .seg { background: var(--alt); border-color: var(--alt); }
+.ios .seg .on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.glab { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 4px 0; }
+.grp { border: 1.5px solid var(--border); background: var(--surface); border-radius: 14px; overflow: hidden; flex: none; }
+.ios .grp { border-radius: 12px; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; padding: 9px 10px; border-top: 1px solid var(--border); }
+.grp .item:first-child { border-top: 0; }
+.item small { font-weight: 500; color: var(--muted); font-size: 10px; }
+.item .go::after { content: "  >"; color: var(--muted); }
+.item.off { color: var(--muted); font-weight: 600; }
+.item.warn { color: var(--warn); }
+
+/* fields: Android filled fields, iOS one inset group with dividers */
+.form { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.field { border: 1.5px solid var(--border); background: var(--surface); border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; display: flex; align-items: flex-end; gap: 6px; min-height: 38px; }
+.field > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.field small { display: block; color: var(--muted); font-size: 8.5px; font-weight: 500; }
+.field em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--accent); padding-bottom: 1px; }
+/* Android: outlined fields, label set into the top border */
+.phone { --fieldbg: var(--bg); }
+.sheet { --fieldbg: var(--surface); }
+.android .form { gap: 12px; padding-top: 4px; }
+.android .field { position: relative; border: 1.5px solid var(--border); border-radius: 10px; background: var(--fieldbg); padding: 10px 12px 9px; align-items: center; min-height: 40px; }
+.android .field small { position: absolute; top: -7px; left: 9px; padding: 0 4px; background: var(--fieldbg); font-size: 8.5px; line-height: 12px; }
+.android .field.focus { border: 2px solid var(--accent); padding: 9.5px 11.5px 8.5px; }
+.android .field.focus small { color: var(--accent); font-weight: 700; }
+.android .field.err { border: 2px solid var(--warn); padding: 9.5px 11.5px 8.5px; }
+.android .field.err small { color: var(--warn); font-weight: 700; }
+.android .trio { padding-top: 4px; }
+.ios .form { gap: 0; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; overflow: hidden; }
+.ios .form .field { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+.ios .form .field:first-child { border-top: 0; }
+.ios .field.focus small { color: var(--accent); font-weight: 700; }
+.ios .field.err small { color: var(--warn); font-weight: 700; }
+.ios .field.solo { border: 1.5px solid var(--border); border-radius: 12px; }
+.ios .field.solo.focus { border-color: var(--accent); }
+.ios .field.solo.err { border-color: var(--warn); }
+.caret { display: inline-block; width: 1.5px; height: 11px; background: var(--accent); vertical-align: -1px; margin-left: 1px; }
+.dots { letter-spacing: .12em; }
+.mono { font-family: var(--mono); letter-spacing: .03em; }
+.hint { font-size: 9px; color: var(--muted); padding: 0 4px; line-height: 1.4; }
+.hint.err { color: var(--warn); font-weight: 700; }
+.meter { display: flex; gap: 3px; padding: 0 4px; }
+.meter i { flex: 1; height: 4px; border-radius: 2px; background: var(--border); }
+.meter i.on { background: var(--green); }
+
+/* buttons */
+.fin { background: var(--accent); color: var(--accent-on); text-align: center; font-weight: 800; font-size: 13.5px; padding: 12px; border-radius: 18px; flex: none; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; }
+.ios .fin, .ios .ghost, .ios .idp { border-radius: 99px; }
+.fin.dim { opacity: .38; }
+.ghost { text-align: center; font-weight: 800; font-size: 12.5px; padding: 10px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 18px; flex: none; min-height: 40px; }
+.ghost.dim { opacity: .38; }
+.text-btn { text-align: center; font-size: 11px; font-weight: 700; color: var(--accent); flex: none; padding: 2px; }
+.text-btn.end { text-align: right; padding-right: 4px; }
+.small { font-size: 9.5px; color: var(--muted); text-align: center; line-height: 1.4; padding: 0 6px; }
+.body { font-size: 11px; line-height: 1.45; padding: 0 2px; }
+.mark { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 12px; padding: 0 2px; }
+.mark svg { width: 18px; height: 18px; flex: none; }
+
+/* third-party sign-in: secondary weight, below the main form */
+.idp { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 11.5px; font-weight: 700; padding: 9px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 18px; flex: none; min-height: 38px; }
+.idp i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--muted); display: inline-block; font-style: normal; font-size: 8px; font-weight: 800; color: var(--muted); text-align: center; line-height: 11px; }
+.idps { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.or { display: flex; align-items: center; gap: 8px; font-size: 9.5px; color: var(--muted); flex: none; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* recovery key */
+.key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 6px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 9px 10px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .03em; flex: none; }
+.key span { display: flex; gap: 4px; align-items: baseline; }
+.key span.hl { color: var(--accent); }
+.key em { font-style: normal; font-size: 7.5px; color: var(--muted); width: 11px; text-align: right; font-family: system-ui, sans-serif; }
+.btnrow { display: flex; gap: 6px; flex: none; }
+.btnrow > div { flex: 1; text-align: center; font-weight: 800; font-size: 11px; padding: 8px 4px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; }
+.ios .btnrow > div { border-radius: 99px; }
+.trio { display: flex; gap: 6px; flex: none; }
+.trio .field { flex: 1; min-height: 36px; padding: 5px 7px; font-size: 11px; }
+
+/* overlays and system parts */
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 3; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--surface); padding: 8px var(--E) var(--E); display: flex; flex-direction: column; gap: 9px; border-radius: 26px 26px 0 0; }
+.ios .sheet { left: 8px; right: 8px; bottom: 8px; border-radius: calc(var(--R) - 8px); border: 1.5px dashed var(--green); background: color-mix(in srgb, var(--surface) 92%, transparent); padding: 8px 10px 10px; }
+.handle { width: 34px; height: 4px; border-radius: 3px; background: var(--border); margin: 0 auto; }
+.sheet h4 { margin: 0; font-size: 14px; padding: 0 2px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 10.5px; line-height: 1.4; font-weight: 600; padding: 0 2px; }
+.check i { flex: none; width: 15px; height: 15px; border: 1.5px solid var(--ink); border-radius: 4px; margin-top: 1px; }
+.ios .check i { border-radius: 50%; }
+.banner { border: 1.5px solid var(--warn); color: var(--warn); border-radius: 10px; padding: 7px 10px; font-size: 10.5px; font-weight: 700; flex: none; }
+.kbd { flex: none; background: var(--alt); border-top: 1px solid var(--border); padding: 6px 4px 10px; display: flex; flex-direction: column; gap: 5px; }
+.kbd div { display: flex; gap: 3px; justify-content: center; }
+.kbd i { height: 22px; flex: 0 0 20px; border-radius: 4px; background: var(--surface); }
+.kbd i.w { flex: 1 1 auto; }
+.kbd i.go { flex: 0 0 46px; background: var(--accent); }
+.spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; }
+
+/* button states strip */
+.states { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 18px; }
+.states > div { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 14px; min-width: 0; }
+.states h3 { margin: 0 0 10px; font-size: 15px; }
+.srow { display: grid; grid-template-columns: 76px 1fr; gap: 8px 12px; align-items: center; font-size: 12.5px; }
+.srow > span { color: var(--muted); }
+.srow .fin { font-size: 12.5px; min-height: 38px; padding: 8px; }
+.pa .fin.press { border-radius: 10px; filter: brightness(.88); }
+.pi .fin { border-radius: 99px; }
+.pi .fin.press { opacity: .7; transform: scale(.97); }
+
+/* questions */
+.q { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.q li { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 12px 14px; font-size: 14px; min-width: 0; }
+.q b { display: block; margin-bottom: 4px; }
+.q .rec { color: var(--green); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+
+.tabs3 { display: flex; border-bottom: 1.5px solid var(--border); font-size: 10.5px; font-weight: 700; color: var(--muted); flex: none; }
+.tabs3 span { flex: 1; text-align: center; padding: 5px 4px 7px; }
+.tabs3 .on { color: var(--accent); border-bottom: 2.5px solid var(--accent); margin-bottom: -1.5px; }
+.chartbox { border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 7px 9px; flex: none; }
+.bars { width: 100%; height: 56px; display: block; }
+.cap { font-size: 9px; color: var(--muted); margin-top: 2px; }
+.cap b { color: var(--ink); font-size: 11px; }
+.num { font-variant-numeric: tabular-nums; font-size: 12px; }
+.split { display: flex; height: 8px; border-radius: 99px; overflow: hidden; gap: 2px; flex: none; }
+.split i { display: block; }
+.legend2 { display: flex; gap: 10px; font-size: 9px; color: var(--muted); flex: none; }
+.legend2 i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; }
+.tilegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; flex: none; }
+.tile { display: block; aspect-ratio: 1; border-radius: 4px; }
+.t0 { background: #9DB8C4; } .t1 { background: #5E7F6B; } .t2 { background: #C9B88A; } .t3 { background: #41614F; }
+.mutual { display: flex; align-items: center; gap: 0; font-size: 9.5px; color: var(--muted); padding: 0 2px; flex: none; }
+.mutual .avatar { width: 18px; height: 18px; font-size: 7px; margin-right: -5px; }
+.mutual span:last-child { margin-left: 9px; }
+
+.cover { position: relative; margin: 0 -12px; height: 92px; overflow: hidden; flex: none; }
+.cover svg { width: 100%; height: 100%; display: block; }
+.cover .chg { position: absolute; right: 8px; bottom: 8px; font-size: 9px; font-weight: 800; background: rgba(0,0,0,.55); color: #fff; border-radius: 99px; padding: 3px 9px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; margin-top: -26px; padding: 0 2px; flex: none; position: relative; }
+.head .avatar.big { width: 58px; height: 58px; font-size: 18px; background: var(--bg); border: 3px solid var(--bg); outline: 1.5px solid var(--border); }
+.head .hr { display: flex; gap: 5px; padding-bottom: 2px; }
+.head.sc { justify-content: center; margin-top: -26px; }
+.head.edit .hr { align-self: flex-end; }
+.who2 { padding: 0 2px; flex: none; }
+.who2.c { text-align: center; }
+.pillrow { display: flex; gap: 8px; align-items: center; flex: none; padding: 0 2px; }
+.pillrow .pill { margin-top: 0; }
+.statline { display: flex; gap: 14px; font-size: 9.5px; color: var(--muted); padding: 0 2px; flex: none; }
+.statline b { color: var(--ink); font-size: 13px; margin-right: 3px; font-variant-numeric: tabular-nums; }
+.chiprow { display: flex; gap: 5px; flex: none; }
+.chip2 { font-size: 9px; font-weight: 700; border: 1.5px solid var(--border); background: var(--surface); border-radius: 99px; padding: 2px 9px; color: var(--muted); }
+.month { display: flex; gap: 6px; flex: none; }
+.month div { flex: 1; border: 1.5px solid var(--border); background: var(--surface); border-radius: 10px; padding: 5px 7px; font-size: 8.5px; color: var(--muted); }
+.month b { display: block; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.acard { border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 7px 8px; flex: none; }
+.arow { display: flex; gap: 8px; align-items: center; }
+.trail { width: 48px; height: 24px; flex: none; }
+.at { flex: 1; min-width: 0; }
+.at b { display: block; font-size: 11px; }
+.at small { font-size: 9px; color: var(--muted); }
+.astats { display: flex; gap: 14px; margin-top: 5px; font-size: 8.5px; color: var(--muted); }
+.astats b { display: block; font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sharecard { border: 1.5px solid var(--border); background: var(--surface); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; flex: none; }
+.sharecard .cover { margin: 0; height: 56px; }
+.sharecard .qrbox { margin-top: 2px; }
+.nav { display: flex; justify-content: space-around; font-size: 9px; color: var(--muted); flex: none; }
+.nav span { text-align: center; padding: 3px 0; }
+.nav .on { color: var(--accent); font-weight: 800; }
+.nav i { display: block; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; margin: 0 auto 2px; }
+.nav .on i { border-radius: 50%; }
+.nav-a { border-top: 1.5px solid var(--border); background: var(--surface); padding: 6px 4px 8px; }
+.nav-a .on i { width: 30px; height: 16px; border-radius: 9px; background: var(--alt); }
+.nav-i { margin: 0 10px 10px; border: 1.5px dashed var(--green); border-radius: 99px; padding: 5px 6px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.dev b, .person b { display: block; font-size: 12px; }
+.sub { display: block; font-weight: 500; font-size: 10px; color: var(--muted); margin-top: 1px; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--alt); border: 1.5px solid var(--border); display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; flex: none; }
+.avatar.big { width: 52px; height: 52px; font-size: 16px; }
+.prof { display: flex; gap: 10px; align-items: center; padding: 0 2px; }
+.pn { font-size: 15px; }
+.pill { display: inline-block; font-size: 9px; font-weight: 800; border: 1.5px solid var(--border); border-radius: 99px; padding: 1px 7px; margin-top: 3px; color: var(--muted); }
+.pill.lock { color: var(--green); border-color: var(--green); }
+.counts { display: flex; gap: 8px; }
+.counts div { flex: 1; font-size: 9px; color: var(--muted); border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 6px 8px; }
+.counts b { display: block; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.two { display: flex; gap: 6px; flex: none; }
+.two .ghost { flex: 1; padding: 8px 4px; font-size: 11.5px; min-height: 36px; }
+.item.person { gap: 8px; }
+.person .who { flex: 1; min-width: 0; }
+.mini { font-size: 9px; font-weight: 800; border: 1.5px solid var(--border); border-radius: 99px; padding: 3px 8px; white-space: nowrap; }
+.mini.solid { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+.two2 { display: inline-flex; gap: 4px; }
+.search { background: var(--alt); border-radius: 99px; padding: 8px 12px; font-size: 11px; color: var(--muted); flex: none; }
+.empty { font-size: 10.5px; color: var(--muted); padding: 6px 4px; line-height: 1.4; }
+.qrbox { align-self: center; background: #FFFFFF; color: #111; padding: 10px; border-radius: 12px; border: 1.5px solid var(--border); flex: none; }
+.qrbox.big { padding: 12px; }
+.qr { display: block; }
+.center { text-align: center; }
+.hint.c { text-align: center; }
+.lockbox { border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 10px 12px; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+.lockbox b { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+.fin.danger { background: var(--warn); color: #fff; }
+.phone.dark .fin.danger { color: #1a0d05; }
+.item.off { color: var(--muted); font-weight: 600; border: 1.5px solid var(--border); border-radius: 10px; }
+.tog { width: 26px; height: 15px; border-radius: 99px; background: var(--border); position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); }
+.tog.on { background: var(--accent); }
+.tog.on::after { left: 13px; }
+</style>
+
+<main>
+  <h1>Profiles, sharing and following</h1>
+  <p class="lead">Seven screens: Your profile (cover photo, picture, activity feed), Profile tabs (stats, records, photos), Share profile, Find people, Their profile, Requests and followers, and the extended Delete account. Android and iPhone in light, then a second state in dark. The reasoning is in docs/social-plan.md.</p>
+
+  <section id="s1"></section>
+  <section id="s1b"></section>
+  <section id="s2"></section>
+  <section id="s3"></section>
+  <section id="s4"></section>
+  <section id="s5"></section>
+  <section id="s6"></section>
+
+  <h2>Decisions needed</h2>
+  <ol class="q">
+    <li><b>1. Default visibility</b><span class="rec">Recommended:</span> Private. A new profile is private and not findable until you change it.</li>
+    <li><b>2. Findable by name</b><span class="rec">Recommended:</span> a separate switch, Off by default. Codes and links work either way.</li>
+    <li><b>3. Private profiles for now</b><span class="rec">Recommended:</span> others see the username and display name only, with a clear locked state. Bio, counts and shared activities for approved followers arrive with follower keys, the next step.</li>
+    <li><b>4. Link</b><span class="rec">Recommended:</span> the code works now; the shareable link waits for your subdomain.</li>
+    <li><b>5. Export before delete</b><span class="rec">Recommended:</span> offered as an optional first step in the delete sheet.</li>
+    <li><b>6. Photos on a private profile</b><span class="rec">Recommended:</span> only approved followers see the cover and picture; strangers see the pattern and initials.</li>
+    <li><b>7. Public photos</b><span class="rec">Recommended:</span> stored by the server in the clear (the person chose public), with a way to report them. Location data in a photo is always removed first.</li>
+    <li><b>8. Where Find people lives</b><span class="rec">Recommended:</span> on the Feed tab (it is empty until you follow someone, which is when you need it), and Scan a code from the same place.</li>
+  </ol>
+</main>
+
+<script>
+const KEY = ['7Q4MZ', 'K2D9R', 'HX3TB', '0WFNA', '5JC8V', 'Y6E1P', 'RM2KQ', 'G9TZX', '4BHN7', 'D0SVW', '3F8E2'];
+const $ = (id) => document.getElementById(id);
+const hdr = (p, t) => `<div class="${p === 'ios' ? 'hdr-i' : 'hdr-a'}">${t}</div>`;
+const back = (p, label) => `<span class="fab glass">${p === 'ios' ? '&lt; ' + label : 'Back'}</span>`;
+const seg = (a, on) => `<div class="seg">${a.map((t, i) => `<span class="${i === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const item = (label, val = '', cls = '', kind = 'go') => `<div class="item ${cls}"><span>${label}</span><small class="${kind}">${val}</small></div>`;
+const grp = (...items) => `<div class="grp">${items.join('')}</div>`;
+const field = (label, value, o = {}) =>
+  `<div class="field ${o.state || ''} ${o.solo ? 'solo' : ''}"><div><small>${label}</small><span class="${o.mono ? 'mono' : ''} ${o.dots ? 'dots' : ''}">${value}</span>${o.state === 'focus' ? '<i class="caret"></i>' : ''}</div>${o.show ? '<em>Show</em>' : ''}</div>`;
+const form = (...f) => `<div class="form">${f.join('')}</div>`;
+const pw = (n) => '&#8226;'.repeat(n);
+const meter = (n, word) => `<div class="meter">${[0, 1, 2, 3].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div><div class="hint">${word}</div>`;
+const mark = `<div class="mark"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5c-3 0-5.5 2.4-5.5 5.4 0 4 5.5 9.6 5.5 9.6s5.5-5.6 5.5-9.6C14.5 3.9 12 1.5 9 1.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg>Waypoint</div>`;
+const idps = `<div class="or">or continue with</div><div class="idps"><div class="idp"><i>G</i>Continue with Google</div><div class="idp"><i>A</i>Continue with Apple</div></div>`;
+const keyGrid = (hl = []) => `<div class="key" aria-label="Example recovery key">${KEY.map((g, i) => `<span class="${hl.includes(i + 1) ? 'hl' : ''}"><em>${i + 1}</em>${g}</span>`).join('')}</div>`;
+const kbd = () => {
+  const r = (n) => `<div>${'<i></i>'.repeat(n)}</div>`;
+  return `<div class="kbd">${r(10)}${r(9)}${r(7)}<div><i></i><i class="w"></i><i class="go"></i></div></div>`;
+};
+
+const frame = (p, theme, s) =>
+  `<div class="phone ${p} ${theme}"><div class="status"><span>9:41</span><span>5G 100%</span></div><div class="stack">${s.body}</div>${s.after || ''}${s.overlay || ''}</div>`;
+const fig = (html, cap, sub) => `<figure>${html}<figcaption>${cap}<span>${sub}</span></figcaption></figure>`;
+const section = (id, title, sub, main, alt, capMain, capAlt, behave) => {
+  $(id).innerHTML = `<h2>${title}</h2><p class="sec-sub">${sub}</p><div class="pair">
+    ${fig(frame('android', 'light', main('android')), 'Android', capMain)}
+    ${fig(frame('ios', 'light', main('ios')), 'iPhone', capMain)}
+    ${fig(frame('android', 'dark', alt('android')), 'Android, dark', capAlt)}
+    ${fig(frame('ios', 'dark', alt('ios')), 'iPhone, dark', capAlt)}
+  </div><ul class="behave">${behave.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join('')}</ul>`;
+};
+
+/* Extra pieces for the profile screens */
+const qrArt = (size = 118) => {
+  const n = 21;
+  let cells = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const finder = (x < 7 && y < 7) || (x > n - 8 && y < 7) || (x < 7 && y > n - 8);
+    const ring = finder && (x % 6 === 0 || y % 6 === 0 || (x % 6 >= 2 && x % 6 <= 4 && y % 6 >= 2 && y % 6 <= 4) || x === n - 7 || x === n - 1 || y === n - 1);
+    const noise = !finder && ((x * 7 + y * 13 + x * y) % 5 < 2);
+    if (ring || noise) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  return `<svg class="qr" viewBox="0 0 ${n} ${n}" width="${size}" height="${size}" fill="currentColor" shape-rendering="crispEdges">${cells}</svg>`;
+};
+const lead = (t) => `<div class="body">${t}</div>`;
+const pageBtn = (label) => `<div class="fin">${label}</div>`;
+const ghostBtn = (label, cls = '') => `<div class="ghost ${cls}">${label}</div>`;
+const avatar = (initials, big = false) => `<span class="avatar ${big ? 'big' : ''}">${initials}</span>`;
+const pill = (t, tone = '') => `<span class="pill ${tone}">${t}</span>`;
+const sw = (on) => `<span class="tog ${on ? 'on' : ''}"></span>`;
+const row2 = (label, sub, right = '') => `<div class="item dev"><span><b>${label}</b><small class="sub">${sub}</small></span>${right}</div>`;
+const person = (name, sub, right = '') => `<div class="item person">${avatar(name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase())}<span class="who"><b>${name}</b><small class="sub">${sub}</small></span>${right}</div>`;
+const mini = (t, solid = false) => `<span class="mini ${solid ? 'solid' : ''}">${t}</span>`;
+const nav = (os) => {
+  const tabs = ['Feed', 'Maps', 'Record', 'Log', 'You'];
+  return `<div class="nav ${os === 'android' ? 'nav-a' : 'nav-i'}">${tabs.map((t) => `<span class="${t === 'You' ? 'on' : ''}"><i></i>${t}</span>`).join('')}</div>`;
+};
+
+/* ---- social-style profile pieces ---- */
+// Default cover: contour lines in the page's own colours, so a profile with no photo still looks finished.
+const coverArt = () => `<div class="cover art"><svg viewBox="0 0 264 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="264" height="96" style="fill:var(--alt)"/>
+  <g fill="none" style="stroke:var(--border)" stroke-width="1.4">
+    <path d="M-10 70C30 52 62 80 104 62S176 34 214 54S262 64 280 52"/>
+    <path d="M-10 58C32 40 66 68 106 50S178 22 216 42S262 52 280 40"/>
+    <path d="M-10 46C34 28 70 56 108 38S180 10 218 30S262 40 280 28"/>
+    <path d="M-10 82C28 64 60 92 102 74S174 46 212 66S262 76 280 64"/>
+    <path d="M-10 34C36 16 72 44 110 26S182 -2 220 18S262 28 280 16"/>
+  </g></svg></div>`;
+// A stand-in for a photo the person chose: flat shapes, not tied to the theme.
+const coverPhoto = () => `<div class="cover photo"><svg viewBox="0 0 264 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="264" height="96" fill="#9DB8C4"/><circle cx="206" cy="26" r="11" fill="#EFD9A0"/>
+  <path d="M0 70L44 38L84 62L132 28L186 64L230 44L264 60V96H0Z" fill="#5E7F6B"/>
+  <path d="M0 82L58 58L108 78L160 54L214 80L264 66V96H0Z" fill="#41614F"/></svg><span class="chg">Change cover</span></div>`;
+const trail = '<svg class="trail" viewBox="0 0 70 34" aria-hidden="true"><rect width="70" height="34" rx="6" style="fill:var(--alt)"/><path d="M8 26C14 6 30 4 40 14S58 10 62 6" fill="none" style="stroke:var(--trail,#D4247C)" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const feedCard = (title, sub, a, b, c, aud = 'Anyone') =>
+  `<div class="acard"><div class="arow">${trail}<div class="at"><b>${title}</b><small>${sub}</small></div><span class="mini">${aud}</span></div>
+   <div class="astats"><span><b>${a[0]}</b>${a[1]}</span><span><b>${b[0]}</b>${b[1]}</span><span><b>${c[0]}</b>${c[1]}</span></div></div>`;
+const head = (cover, initials, name, handle, tags) =>
+  `${cover}<div class="head">${avatar(initials, true)}<div class="hr">${tags}</div></div>
+   <div class="who2"><b class="pn">${name}</b><div class="sub">${handle}</div></div>`;
+const statLine = (items) => `<div class="statline">${items.map(([n, l]) => `<span><b>${n}</b>${l}</span>`).join('')}</div>`;
+const chips = (a) => `<div class="chiprow">${a.map((t) => `<span class="chip2">${t}</span>`).join('')}</div>`;
+
+/* ---- richer profile: tabs, records, charts, photos ---- */
+const tabs3 = (on) => `<div class="tabs3">${['Activities', 'Stats', 'Photos'].map((t, i) => `<span class="${i === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const bars = () => {
+  const v = [18, 32, 0, 24, 41, 12, 52];
+  const d = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  return `<svg class="bars" viewBox="0 0 160 64" aria-hidden="true">${v.map((h, i) => `<rect x="${i * 23 + 4}" y="${50 - h * 0.8}" width="16" height="${Math.max(h * 0.8, 1.5)}" rx="3" style="fill:${i === 6 ? 'var(--accent)' : 'var(--border)'}"/><text x="${i * 23 + 12}" y="62" text-anchor="middle" font-size="7" style="fill:var(--muted)">${d[i]}</text>`).join('')}</svg>`;
+};
+const splitBar = () => `<div class="split"><i style="flex:62;background:var(--accent)"></i><i style="flex:26;background:var(--green)"></i><i style="flex:12;background:var(--muted)"></i></div>
+  <div class="legend2"><span><i style="background:var(--accent)"></i>Run 62%</span><span><i style="background:var(--green)"></i>Walk 26%</span><span><i style="background:var(--muted)"></i>Hike 12%</span></div>`;
+const rec = (label, value, when) => `<div class="item"><span>${label}<small class="sub">${when}</small></span><b class="num">${value}</b></div>`;
+const tiles = (n) => Array.from({ length: n }, (_, i) => `<i class="tile t${i % 4}"></i>`).join('');
+const mutual = (t) => `<div class="mutual">${avatar('JP')}${avatar('LT')}${avatar('SO')}<span>${t}</span></div>`;
+
+/* 1. Your profile */
+section('s1', 'Your profile', 'The top of the You tab. A cover, your picture, who can see you, and what you have shared.',
+  (p) => ({ body: `${head(coverArt(), 'MR', 'Maria Reyes', 'maria.runs', `<span class="mini">Edit profile</span><span class="mini">Share</span>`)}
+    <div class="pillrow">${pill('Private', 'lock')}<span class="sub">Findable by name: off</span></div>
+    <div class="body">Early runs and long walks.</div>
+    ${statLine([['12', 'Followers'], ['31', 'Following'], ['2', 'Requests']])}
+    ${tabs3(0)}
+    <div class="glab">This month</div>
+    <div class="month"><div><b>46.2</b>km</div><div><b>5:12:40</b>time</div><div><b>9</b>activities</div></div>
+    <div class="glab">Shared</div>${feedCard('Morning run', 'Today, Run', ['5.2', 'km'], ['31:20', 'time'], ['6:02', '/km'], 'Followers')}
+    <div class="grow"></div>`, after: nav(p) }),
+  (p) => ({
+    body: `${back(p, 'You')}${hdr(p, 'Edit profile')}
+      ${coverPhoto()}
+      <div class="head edit">${avatar('MR', true)}<div class="hr"><span class="mini">Change photo</span><span class="mini">Remove</span></div></div>
+      ${form(field('Display name', 'Maria Reyes'), field('Bio', 'Early runs and long walks.'))}
+      <div class="glab">Who can see your profile</div>${seg(['Private', 'Public'], 0)}
+      ${grp(`<div class="item"><span>Findable by name</span>${sw(false)}</div>`)}
+      <div class="grow"></div>${pageBtn('Save')}`,
+  }),
+  'Cover, picture, name, who can see it, counts, the sports you do, this month, and what you have shared.',
+  'Edit profile: pick a cover and a picture from your photos, or keep the default. Both can be removed.',
+  [['Cover and picture', 'Chosen from your own photos on this phone. Location data in the photo is removed before anything is stored. With no photo, the cover is a contour pattern and the picture shows your initials.'],
+   ['Who sees them', 'Public profile: anyone. Private profile: your approved followers. Everyone else sees the pattern and your initials until you approve them.'],
+   ['Counts', 'Followers, Following and Requests open the people screen. Requests shows how many are waiting.'],
+   ['This month and Shared', 'Totals come from your own log. Shared shows only activities you chose to share, with the audience on each card.'],
+   ['Default', 'A new profile is Private, not findable, with no photos.']]);
+
+/* 1b. Profile tabs */
+section('s1b', 'Profile tabs', 'Under the header: Activities, Stats and Photos. The same tabs on your profile and on anyone\'s public profile.',
+  (p) => ({ body: `${head(coverArt(), 'MR', 'Maria Reyes', 'maria.runs', '<span class="mini">Edit profile</span><span class="mini">Share</span>')}
+    ${tabs3(1)}
+    <div class="glab">This week</div><div class="chartbox">${bars()}<div class="cap"><b>46.2 km</b> across 9 activities</div></div>
+    <div class="glab">Records</div>${grp(rec('5 km', '24:10', 'Mar 14'), rec('10 km', '51:48', 'Jun 2'), rec('Longest run', '21.1 km', 'Oct 19'))}
+    <div class="glab">Sports this year</div>${splitBar()}
+    <div class="grow"></div>`, after: nav(p) }),
+  (p) => ({
+    body: `${head(coverPhoto().replace('<span class="chg">Change cover</span>', ''), 'MR', 'Maria Reyes', 'maria.runs', '<span class="mini">Edit profile</span><span class="mini">Share</span>')}
+      ${tabs3(2)}
+      <div class="tilegrid">${tiles(9)}</div>
+      <div class="hint">Photos from your activities that you chose to show. Tap one to open its activity.</div>
+      <div class="grow"></div>`, after: nav(p),
+  }),
+  'Stats: this week, your records, and what you do. All of it computed on your phone from your own log.',
+  'Photos: a grid of the activity photos you chose to show on your profile.',
+  [['Stats', 'Records are your best 1 km, 5 km, 10 km and the longest in each sport. The week chart and the sport split use your log; nothing leaves the phone to make them.'],
+   ['What others see', 'Only what you choose: each of Records, This week, Sports and Photos has its own switch under Edit profile, and all are off for a private profile until a follower is approved.'],
+   ['Photos', 'Chosen one by one from your activity photos, with a switch per photo. Location data is already removed. Removing a photo from the profile does not delete it from the activity.'],
+   ['Streaks and badges', 'Weekly streak and milestones (first 10 km, 100 activities) appear as small chips under the bio when you turn them on. No rankings and no points.']]);
+
+/* 2. Share profile */
+section('s2', 'Share your profile', 'Share on the You tab. A card with your cover and picture, a code to scan, and a link.',
+  (p) => ({ body: `${back(p, 'You')}${hdr(p, 'Share profile')}
+    <div class="sharecard">${coverArt()}<div class="head sc">${avatar('MR', true)}</div>
+      <div class="who2 c"><b class="pn">Maria Reyes</b><div class="sub">maria.runs</div></div>
+      <div class="qrbox">${qrArt(88)}</div></div>
+    <div class="hint c">Anyone with this code can open your profile. It is private, so they see your name and can ask to follow.</div>
+    <div class="grow"></div>${pageBtn('Share card')}${ghostBtn('Copy link')}` }),
+  (p) => ({
+    body: `${back(p, 'You')}${hdr(p, 'Share profile')}
+      <div class="sharecard">${coverPhoto().replace('<span class="chg">Change cover</span>', '')}<div class="head sc">${avatar('MR', true)}</div>
+        <div class="who2 c"><b class="pn">Maria Reyes</b><div class="sub">maria.runs</div></div>
+        <div class="qrbox">${qrArt(88)}</div></div>
+      <div class="hint c">Your profile is public. Anyone who scans this can follow you straight away.</div>
+      <div class="grow"></div>${pageBtn('Share card')}${ghostBtn('Copy link')}`,
+  }),
+  'Private profile: pattern cover and initials for strangers; the note says what a scanner will see.',
+  'Public profile with a photo cover: the same card, ready to post or send as a picture.',
+  [['The card', 'Share card sends it as a picture, like the activity share card. The code inside is the same one the camera reads.'],
+   ['The code', 'It holds your username, the server and a fingerprint of your keys. The scanning phone remembers the fingerprint and warns if it ever changes.'],
+   ['Brightness', 'The code sits on white in both themes and the screen brightens while it is open.'],
+   ['The link', 'Needs the server\'s address, so it appears once the server has a domain. The code works before then.']]);
+
+/* 3. Find people */
+section('s3', 'Find people', 'The Feed tab\'s Find people, and Scan a code. Search shows only people who chose to be findable.',
+  (p) => ({ body: `${back(p, 'Feed')}${hdr(p, 'Find people')}
+    <div class="search">Search by username</div>
+    ${ghostBtn('Scan a code')}
+    <div class="glab">Results</div>${grp(person('Sam Okoro', 'sam.o', mini('Public')), person('Samira', 'samira_runs', mini('Private')))}
+    <div class="hint">Only people who turned on "Findable by name" appear here.</div>
+    <div class="grow"></div>` }),
+  (p) => ({
+    body: `${back(p, 'Feed')}${hdr(p, 'Find people')}
+      <div class="search">sam</div>
+      <div class="glab">Results</div><div class="empty">No one is findable under that name. Ask them for their code, or scan it.</div>
+      <div class="grow"></div>`,
+  }),
+  'Search results show a Public or Private tag, so there is no surprise on opening a profile.',
+  'No match: one honest sentence and the other way to find someone.',
+  [['Search', 'Needs at least 3 characters and matches the start of a username. Results are limited and rate limited so the list of names cannot be copied out.'],
+   ['Scan a code', 'Opens the camera, the same screen as adding a device. A Waypoint profile code opens that profile; anything else says "That is not a Waypoint code."'],
+   ['Nothing found', 'Says nothing about whether the name exists but is hidden.']]);
+
+/* 4. Someone else's profile */
+section('s4', 'Their profile', 'What a scan or a search result opens. A public profile looks like a social page; a private one is a locked card.',
+  (p) => ({ body: `${back(p, 'Find people')}${head(coverPhoto().replace('<span class="chg">Change cover</span>', ''), 'SO', 'Sam Okoro', 'sam.o', `<span class="mini solid">Follow</span>`)}
+    <div class="pillrow">${pill('Public')}</div>
+    <div class="body">Trail runs, mostly before work.</div>
+    ${statLine([['48', 'Followers'], ['60', 'Following'], ['112', 'Activities']])}
+    ${mutual('Followed by Jo, Lee and 3 others you follow')}
+    ${tabs3(0)}${feedCard('Ridge loop', 'Yesterday, Run', ['9.8', 'km'], ['58:10', 'time'], ['5:56', '/km'])}${feedCard('Easy hour', 'Sat, Run', ['7.1', 'km'], ['44:02', 'time'], ['6:12', '/km'])}
+    <div class="grow"></div>` }),
+  (p) => ({
+    body: `${back(p, 'Find people')}${head(coverArt(), 'SA', 'Samira', 'samira_runs', `<span class="mini solid">Request to follow</span>`)}
+      <div class="pillrow">${pill('Private', 'lock')}</div>
+      <div class="lockbox"><b>This profile is private.</b>Samira approves who can follow and see more.</div>
+      <div class="grow"></div>`,
+  }),
+  'Public: cover, picture, bio, counts and shared activities. Follow is immediate.',
+  'Private: the pattern cover, initials, and a plain locked state with Request to follow.',
+  [['Other states', 'Requested (tap to cancel), Following (tap to unfollow), and your own profile (no button, an Edit profile button instead).'],
+   ['Activities', 'Only what Sam shared with Anyone shows to a stranger. Followers see what was shared with Followers once follower keys exist.'],
+   ['More', 'The ... menu offers Mute, Block and Report. Block asks to confirm and removes both directions.'],
+   ['Changed keys', 'If the fingerprint differs from the one remembered, a warning replaces the button: "This profile\'s keys have changed. Check with them before following."'],
+   ['Deleted', 'A link to a deleted account says "This account no longer exists."']]);
+
+/* 5. Requests, followers, following */
+section('s5', 'Requests and followers', 'From the counts on your profile. One screen with three views.',
+  (p) => ({ body: `${back(p, 'You')}${hdr(p, 'People')}${seg(['Requests 2', 'Followers', 'Following'], 0)}
+    ${grp(person('Jo Park', 'jo.park', `<span class="two2">${mini('Decline')}${mini('Approve', true)}</span>`), person('Lee Tran', 'leetran', `<span class="two2">${mini('Decline')}${mini('Approve', true)}</span>`))}
+    <div class="hint">Approving lets them see what you share with followers.</div>
+    <div class="grow"></div>` }),
+  (p) => ({
+    body: `${back(p, 'You')}${hdr(p, 'People')}${seg(['Requests 2', 'Followers', 'Following'], 1)}
+      ${grp(person('Jo Park', 'jo.park', `<small class="go"></small>`), person('Sam Okoro', 'sam.o', `<small class="go"></small>`))}
+      <div class="hint">Tap a person to remove them as a follower, or to block them.</div>
+      <div class="grow"></div>`,
+  }),
+  'Requests: Approve or Decline, one tap each.',
+  'Followers: tap a person to remove or block. Following works the same with Unfollow.',
+  [['Remove a follower', 'They are not told. Removing changes the key used for what you share next, so they cannot read new things.'],
+   ['Block', 'Removes both directions, stops requests, and hides each of you from the other\'s search.'],
+   ['Notifications', 'A request is shown as a count on the profile; push notifications come later.']]);
+
+/* 6. Delete account, extended */
+section('s6', 'Delete account', 'As approved, now with your profile in the list and an option to export first.',
+  (p) => ({ body: `${back(p, 'You')}${hdr(p, 'Account')}${grp(item('Username', 'maria.runs', '', ''))}
+    <div class="grow"></div>${grp(item('Sign out', '', 'warn', ''), item('Delete account', '', 'warn', ''))}` }),
+  (p) => ({
+    body: `${back(p, 'You')}${hdr(p, 'Account')}${grp(item('Username', 'maria.runs', '', ''))}`,
+    overlay: `<div class="scrim"></div><div class="sheet"><div class="handle"></div><h4>Delete your account?</h4>
+      ${lead('This deletes your account, your profile, your followers and every backup on the server. It cannot be undone. Activities on this phone stay.')}
+      <div class="item off"><span>Export everything first</span><small class="go"></small></div>
+      ${form(field('Password', pw(9), { dots: true, show: true, state: 'focus' }))}
+      <div class="fin danger">Delete account</div>${ghostBtn('Cancel')}</div>`,
+  }),
+  'Unchanged from the screens you approved.',
+  'The sheet now names the profile and followers, and offers Export everything first.',
+  [['Followers', 'People who followed you are not told. Your profile link then says "This account no longer exists."'],
+   ['The name', 'Can be registered again. The new account has new keys, so anyone who remembered the old fingerprint is warned.']]);
+
+</script>

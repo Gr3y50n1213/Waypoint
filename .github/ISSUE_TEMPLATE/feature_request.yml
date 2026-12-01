@@ -1,0 +1,9 @@
+name: Idea
+description: Something Waypoint should do
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What would you like to do that you cannot do now? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How do you picture it? }

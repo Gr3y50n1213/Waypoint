@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Delete your Waypoint account · waypoint</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>waypoint</span></a>
+<nav><a href="index.html">Home</a> <a href="privacy.html">Privacy</a> <a href="rules.html">Community rules</a> <a href="terms.html">Terms</a> <a href="health-data.html">Health data</a> <a href="report.html">Report</a> <a href="delete-account.html" aria-current="page">Delete your account</a> <a href="costs.html">Costs</a></nav>
+</header>
+<main>
+<h1>Delete your Waypoint account</h1>
+<p>Draft, 16 November 2026. You can delete your account at any time. This page says how, what goes, and the few things that stay, and why.</p>
+<h2>In the app</h2>
+<p>Open <strong>You</strong>, then <strong>Settings</strong>, then <strong>Account</strong>, then <strong>Delete account</strong>, and confirm by signing in again with your password or passkey. It happens at once.</p>
+<p>The app then asks whether to keep your activities on this phone. Keeping them is the default, because with the backup gone the phone holds the only copy.</p>
+<h2>Without your phone</h2>
+<p>Your account is not tied to one phone. Install Waypoint on any Android phone, sign in with your username and password, and delete the account as above. If you also lost your password, sign in with your recovery key.</p>
+<p>If you cannot do that:</p>
+<ul><li>
+Write to waypoint@example.org [OWNER: confirm] from the verified email address you added to your account, and give your username. We delete the account within 30 days, and write back when it is done. [NEEDS CODE: the app has no screen to add an email address yet (server/src/email.rs exists), so today no account has one. Either add that screen, or a web page that deletes an account after signing in with the password, before relying on this path.]
+</li><li>
+We cannot delete an account for someone we cannot tie to it, such as a request from another email address that only gives a username. Otherwise anyone could delete anyone's account. We hold no other details about you (no name, phone number or address) that we could check instead.
+</li></ul>
+<h2>What is deleted from the server</h2>
+<ul><li>
+Your account, username, password check and keys, and every signed-in device.
+</li><li>
+Your profile, its photos, and your medals.
+</li><li>
+The locked backups of your activities, routes and strength items.
+</li><li>
+Your posts, comments, photos and videos, messages you sent, cheers, follows, follow requests and blocks.
+</li><li>
+Your segment times, challenge entries, public routes, events and replies to events, live shares, passkeys, push tokens and email address.
+</li><li>
+Your notifications, and other people's cheers and comments on your posts.
+</li><li>
+The moderation records about your account: warnings ("strikes"), your standing as a reporter, and your appeals.
+</li><li>
+Your username is free for someone else to take.
+</li></ul>
+<h2>What carries on, without your name</h2>
+<ul><li>
+Clubs and group chats you started go on for their other members.
+</li><li>
+Public segments you drew, and challenges you made, stay for others to use, with your name removed.
+</li><li>
+Copies already on other people's phones (a message they received, a post they saw) stay on their phones, as with any message. The servers can no longer read or send them.
+</li></ul>
+<h2>What is kept, and why</h2>
+<ul><li>
+<strong>The ledger entry.</strong> Waypoint keeps a public record of account keys, so that no server can quietly swap someone's keys and read their messages. Your entries hold a random account number, your public keys, a scrambled stand-in for your username (never the username itself) and the day of each change. They stay, with a "deleted" line added, because a record that could be edited would prove nothing. Nothing in them is your content.
+</li><li>
+<strong>Signed decisions to hide or show an item.</strong> They name the item, not you, and stay so no server can quietly undo one.
+</li><li>
+<strong>Reports.</strong> Reports you made stay, with your name removed, so a decision already made can still be counted again if it is appealed. Reports about your items, including anything the reporter chose to show us, and the moderation log, stay for [OWNER: proposed 12 months for reports, 24 months for the log] and are then deleted. [NEEDS CODE: nothing trims reports or the moderation log yet.]
+</li><li>
+<strong>Evidence of child sexual abuse.</strong> If an item was held as evidence of child sexual abuse, it is moved to a sealed store and kept for one year, or longer if the law or the authorities require, and then deleted. Deleting the account does not delete it. The server sends it to the authorities itself, and nobody opens it. [NEEDS CODE: the automatic report to the authorities, which needs the operator's registration with them.]
+</li><li>
+<strong>Backups.</strong> The server's daily copies are replaced as they age: the copy on the server computer within 14 days, and the locked off-site copy within 30 days. Until then your data sits in them, unused. If a backup ever had to be restored, we would delete your account from it again. [OWNER: confirm whether off-site backups are on.] [NEEDS CODE: a restore today brings back accounts deleted after that backup was taken; keep a list of recent deletions (account numbers only, 30 days) that a restore re-applies.]
+</li><li>
+<strong>Your invite code.</strong> If you joined with one, the code stays used, without your name.
+</li></ul>
+<h2>Your phone</h2>
+<p>Deleting the account does not touch the copy on your phone. To remove that too, use <strong>You, Settings, Delete data on this phone</strong>, or uninstall the app. Workouts Waypoint saved to Health Connect stay there until you delete them in Health Connect.</p>
+<h2>More</h2>
+<p>See the <a href="privacy.html">privacy policy</a> for what the server holds and for how long.</p>
+</main>
+<footer>
+<p>Waypoint is free and open source (AGPL-3.0). No ads, no tracking, no cookies on this site.</p>
+</footer>
+</body>
+</html>

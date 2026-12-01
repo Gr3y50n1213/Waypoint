@@ -1,0 +1,21 @@
+Waypoint
+Copyright (C) 2026 the Waypoint authors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License, version 3, as published by the Free Software Foundation. It
+is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the file LICENSE.
+
+Work by others included in this repository or in the built app, each under its own licence:
+
+  Phosphor icons                     MIT          app/assets/fonts/PHOSPHOR-LICENSE.txt
+  Material Symbols (sport icons)     Apache-2.0   app/assets/fonts/MATERIAL-SYMBOLS-LICENSE.txt
+  Google Sans Flex                   OFL-1.1      app/assets/fonts/OFL.txt
+  NudeNet photo model                AGPL-3.0     app/assets/models/NOTICE.md
+  CLIP photo model                   MIT          app/assets/models/NOTICE.md
+  BRouter routing core               MIT          app/assets/licenses/BROUTER-LICENSE.txt
+  Rust libraries in the core         various      app/assets/licenses/RUST-CRATES.txt
+
+The same list is shown inside the app, with the Flutter packages' licences added. Where each
+dependency comes from and why it is used is written in docs/dependencies.md. Map data shown in
+the app comes from OpenStreetMap contributors and the other sources credited on the map.
