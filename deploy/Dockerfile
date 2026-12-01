@@ -2,7 +2,7 @@
 #   docker build -f deploy/Dockerfile -t waypoint-server .
 # Small, runs as a non-root user, works with a read-only root filesystem (data lives in /data).
 
-FROM rust:1.96-slim-bookworm AS build
+FROM rust:1.99-slim-bookworm AS build
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY core core
