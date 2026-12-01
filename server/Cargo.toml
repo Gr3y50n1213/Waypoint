@@ -18,7 +18,7 @@ base64 = "0.22"
 getrandom = "0.4"
 zeroize = "1"
 bytes = "1"
-png = "0.17"
+png = "0.18"
 # Decodes public post photos once to fingerprint them (photo_marks.rs, ADR 0030); pinned,
 # MIT OR Apache-2.0, pure Rust, see docs/dependencies.md.
 image-webp = "=0.2.4"
