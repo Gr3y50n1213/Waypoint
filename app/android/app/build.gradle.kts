@@ -164,7 +164,7 @@ dependencies {
     implementation("androidx.media3:media3-common:1.9.2")
     // Checking for news (cheers, comments, messages) while the app is closed, about every 15
     // minutes or when a push wakes the phone: AndroidX WorkManager, Apache-2.0.
-    implementation("androidx.work:work-runtime-ktx:2.10.0")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
     // Instant wake-ups without Google, through a UnifiedPush app the person chooses (ntfy and
     // others): the UnifiedPush connector, Apache-2.0. Waypoint's server sends only "something changed".
     implementation("org.unifiedpush.android:connector:3.3.5")
