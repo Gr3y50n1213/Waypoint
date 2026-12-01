@@ -171,7 +171,7 @@ dependencies {
     // Instant wake-ups through Google's push service for phones without a UnifiedPush app, only
     // when the build has Firebase settings (above): Firebase Cloud Messaging, Apache-2.0. Started
     // by hand for push alone (WaypointFcm.kt); no analytics.
-    "playImplementation"("com.google.firebase:firebase-messaging:24.1.0")
+    "playImplementation"("com.google.firebase:firebase-messaging:26.0.2")
     // Routes that follow real paths, worked out on the phone: BRouter's routing core (MIT), copied
     // into android/brouter (docs/adr/0010-routing-engine.md).
     implementation(project(":brouter"))
