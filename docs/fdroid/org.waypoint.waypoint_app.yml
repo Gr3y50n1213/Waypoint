@@ -1,7 +1,3 @@
-# Draft build recipe for F-Droid's fdroiddata repository (docs/fdroid.md). Submit it once the
-# repository is public (plan-to-launch.md phase H) and tag the release as v<versionName>.
-# Versions here match this computer's builds on 2026-11-27: Flutter 3.47.9, Rust 1.96.0,
-# NDK 28.2.13676358.
 Categories:
   - Sports & Health
 License: AGPL-3.0-only
@@ -33,13 +29,12 @@ Builds:
     scandelete:
       - app/.pub-cache
     build:
-      - curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.96.0
-        --target aarch64-linux-android,armv7-linux-androideabi
+      - curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain
+        1.96.0 --target aarch64-linux-android,armv7-linux-androideabi
       - source $HOME/.cargo/env
       - export PUB_CACHE=$(pwd)/.pub-cache
       - export WAYPOINT_UNSIGNED=1
-      - $$flutter$$/bin/flutter build apk --release --flavor fdroid
-        --dart-define=WAYPOINT_SERVER=https://waypoint.example.org
+      - $$flutter$$/bin/flutter build apk --release --flavor fdroid --dart-define=WAYPOINT_SERVER=https://waypoint.example.org
     ndk: 28.2.13676358
 
 AutoUpdateMode: Version

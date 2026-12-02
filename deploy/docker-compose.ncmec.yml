@@ -1,0 +1,19 @@
+# Adds the login for reporting child-safety cases to NCMEC (ADR 0034). Used on top of the others
+# once the operator is registered with NCMEC and has made deploy/secrets/ncmec-password (a file
+# holding only the password NCMEC issued; git ignores deploy/secrets/):
+#
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.ncmec.yml up -d
+#
+# The other settings (WAYPOINT_NCMEC_URL, _USER, _CONTACT_EMAIL, ...) go in deploy/.env; see
+# docs/host-guide.md, "Reporting child-safety cases to NCMEC". The password is never in the
+# environment: the server reads it from the file Docker mounts at /run/secrets/ncmec-password.
+services:
+  waypoint:
+    environment:
+      WAYPOINT_NCMEC_PASSWORD_FILE: /run/secrets/ncmec-password
+    secrets:
+      - ncmec-password
+
+secrets:
+  ncmec-password:
+    file: ./secrets/ncmec-password

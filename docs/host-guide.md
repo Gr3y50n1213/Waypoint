@@ -19,6 +19,11 @@ The server runs in Docker on a computer at home. A Cloudflare Tunnel connects it
 ## On a rented server (VPS), with its own HTTPS
 For a project node on a rented Linux server. It runs with no Cloudflare in front, so no company in
 the middle sees who connects (`docs/plan-going-public.md`, section 10).
+
+**The kit in `deploy/vps/` does all of the steps below from a first-boot file, and
+`deploy/vps/RUNBOOK.md` walks a beginner through them** (key-only sign-in, firewall, updates,
+Docker, settings, start, check, backups, a restore drill, an uptime check, updates). The numbered
+steps here are what it automates.
 1. **The server:** any Linux VPS with 2+ cores, 4+ GB of memory and 80+ GB of disk. Sign in with
    an SSH key only (no passwords), turn on automatic security updates, and open only ports 22, 80
    and 443 in its firewall. Install Docker Engine.
@@ -76,6 +81,16 @@ The backup service copies the database and the server's keys to the backup folde
 2. Copy `deploy/offsite.env.example` to `deploy/secrets/offsite.env` and fill it in. Make the backup key with `waypoint-server offsite key` and **write it down somewhere safe**: without it no copy can be opened, and with it anyone holding a copy can.
 3. Restart: `docker compose --profile push up -d`. The day's copy goes within the hour and is retried every hour until it has gone; copies older than `WAYPOINT_OFFSITE_KEEP_DAYS` (30) are removed. A folder that fails the backup check is never sent. Limits: one copy is sent in one piece of at most 2 GiB (photos and backups all live in the database), and packing it holds it in memory twice; once the database passes that, off-site copies stop with "the backup is too big to send in one piece" (local backups carry on).
 4. To restore on a new computer: `waypoint-server offsite list`, then `waypoint-server offsite fetch <name> <folder>`, then with the server stopped `waypoint-server restore <folder>`.
+
+## Reporting child-safety cases to NCMEC (after you register)
+When three independent members have reported an item as a child-safety concern, the server hides it, holds it as evidence, and reports it to the US National Center for Missing & Exploited Children's CyberTipline by itself, with nobody viewing the material (ADR 0029 and 0034). This is **off** until you are registered. Cases wait in the meantime (`doctor` shows them in red), and the evidence is kept for a year.
+1. Register as an electronic service provider with NCMEC (the CyberTipline reporting API; they issue a username and password; ask for their **test environment** first). This needs the operator's name and a contact address.
+2. Put the password in `deploy/secrets/ncmec-password`: a file holding only the password. Git ignores the folder. The server inside Docker runs as user 10001 and must be able to read it: on Linux `sudo chown 10001 deploy/secrets/ncmec-password && sudo chmod 600 deploy/secrets/ncmec-password`. (If it cannot, `wp doctor` says the setup is wrong and nothing is sent.)
+3. In `deploy/.env` set the lines shown (commented) at the end of `deploy/.env.example`: the address (start with `https://exttest.cybertip.org/ispws`), your username, and a contact email for the report.
+4. Start with the extra file: `docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.ncmec.yml up -d`. On a rented server `deploy/vps/dc.sh` adds it by itself once the password file exists.
+5. Check: `wp cybertip check` says "ok: NCMEC accepted the login". `wp cybertip status` shows counts (waiting, stuck, failed, sent, not sendable) and never an item. `wp cybertip retry` makes waiting cases due at once and failed ones queued again after you fix the cause; a case whose finish may already have gone through is only finished, never reported a second time.
+6. Only after a test report is accepted on the test server, change the address to `https://report.cybertip.org/ispws`.
+What it does not do yet, and what is open for a lawyer, is in `docs/adr/0034-automatic-reports-to-ncmec.md`.
 
 ## Several nodes as one cluster (the project's nodes; plan-d3.md)
 Not needed for a single server. When the project runs more than one node, they work as one: one

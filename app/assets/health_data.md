@@ -53,9 +53,9 @@ Nothing else. Not for ads, not for profiles of you, not for research, and not fo
 
 ## Your consent
 
-- Waypoint asks for your consent, separately from anything else, before it backs up health data in locked form. [NEEDS CODE: this separate, optional consent at sign-up and its switch in Settings do not exist yet (compliance review 2.10).]
+- Waypoint asks for your consent, separately from anything else, before it backs up health data in locked form. The app asks once, after you sign in, and nothing is backed up until you say yes. You can change your answer at any time in Settings, Your data; saying no removes the server's copy and leaves every phone's own.
 - Connecting Health Connect, and writing to it, each need your permission in Health Connect.
-- Making an activity public is your choice, one activity at a time, and the app tells you first that anyone can then read it. [NEEDS CODE: the one-time note before the first public activity with heart rate.]
+- Making an activity public is your choice, one activity at a time. The first time a public activity has heart rate, the app asks whether to show your heart rate to everyone, and leaves it out until you answer.
 - To withdraw consent: turn the switch off in Settings, take Waypoint's permissions away in Health Connect, make a post private again or delete it, or delete your account. Withdrawing backup consent deletes the locked copies of that data on our server; your phone keeps its own.
 
 ## Your rights

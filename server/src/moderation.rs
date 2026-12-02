@@ -1294,8 +1294,8 @@ fn independent(db: &Db, mut people: Vec<(String, i64)>, now: i64) -> rusqlite::R
 }
 
 /// Keeps an open hold on the item once three independent qualifying members have reported it
-/// within the hold's 30 days. Still no strike and nothing sent: what follows is for the owner
-/// and a lawyer to decide. True when the item's hold is now kept.
+/// within the hold's 30 days. No strike; the case for the report to NCMEC is made here
+/// (`cybertip_cases::enqueue`, ADR 0034). True when the item's hold is now kept.
 fn confirm_if_agreed(db: &Db, kind: &str, id: &str, now: i64) -> rusqlite::Result<bool> {
     let open: Option<(i64, i64, Option<String>)> = db
         .0
@@ -1339,6 +1339,9 @@ fn confirm_if_agreed(db: &Db, kind: &str, id: &str, now: i64) -> rusqlite::Resul
         "three independent members' child-safety reports",
         now,
     )?;
+    // The report to NCMEC is made from here and nowhere earlier (ADR 0034): one qualifying
+    // report holds and hides, three independent ones are what the server acts on as knowledge.
+    crate::cybertip_cases::enqueue(db, kind, id, now)?;
     Ok(true)
 }
 
@@ -1578,6 +1581,7 @@ fn settle_due_telling(db: &Db, now: i64, tell: bool) -> rusqlite::Result<(usize,
 /// and suspensions from faded strikes lift on time, not only when someone signs in. A copy in a
 /// cluster leaves those to the primary, which passes the changes on.
 pub fn start_upkeep(s: Shared) {
+    crate::cybertip_cases::start(s.clone());
     if s.config.moderation && s.config.moderation_delay_ms > 0 {
         // Blurs and hides waiting for their moment (`schedule`), every minute.
         let s = s.clone();

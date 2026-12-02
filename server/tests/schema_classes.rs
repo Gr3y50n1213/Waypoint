@@ -252,6 +252,26 @@ const COLUMNS: &[(&str, Class, &[&str])] = &[
             "copied_ms",
         ],
     ),
+    // Child-safety cases to report to NCMEC: the kind and id of the item and how sending is going.
+    // No content; last_error is one of a fixed set of phrases (cybertip.rs `phrase`).
+    (
+        "cybertip_cases",
+        Seen,
+        &[
+            "case_id",
+            "kind",
+            "item_id",
+            "state",
+            "report_id",
+            "created_ms",
+            "done_ms",
+        ],
+    ),
+    (
+        "cybertip_cases",
+        Own,
+        &["attempts", "attention", "next_ms", "last_error"],
+    ),
     ("held_evidence", SealedUnlessPublic, &["body"]),
     ("held_evidence", Keys, &["signature"]),
     (

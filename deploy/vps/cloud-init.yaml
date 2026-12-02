@@ -1,0 +1,134 @@
+#cloud-config
+# First-boot setup for a Waypoint node on a rented server (Ubuntu 24.04 LTS).
+#
+# Paste this whole file into the "cloud-init" / "user data" box when you create the server, after
+# replacing the one line marked CHANGE. It contains no secret: the key below is your PUBLIC key.
+# What it does: makes a normal user, allows SSH by key only, closes every port except 22, 80 and
+# 443, turns on automatic security updates, installs Docker, adds a little swap, and downloads
+# the Waypoint code. It does not start the server: you finish that by hand (RUNBOOK.md, step 5),
+# because the server needs your domain name first.
+#
+# Every step is logged to /var/log/waypoint-first-boot.log on the server.
+
+users:
+  - name: waypoint
+    gecos: Waypoint operator
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      # CHANGE: replace the next line with your public key (one line, starts with ssh-ed25519).
+      - PASTE-YOUR-PUBLIC-KEY-HERE
+
+package_update: true
+package_upgrade: true
+packages:
+  - ca-certificates
+  - curl
+  - git
+  - ufw
+  - unattended-upgrades
+  - fail2ban
+  - tmux
+  - docker.io
+  - docker-compose-v2
+
+write_files:
+  # Key-only SSH for the one user, no root login. The "10-" name makes it win over the provider's
+  # own files (sshd uses the first value it reads).
+  - path: /etc/ssh/sshd_config.d/10-waypoint.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      MaxAuthTries 3
+      AllowUsers waypoint
+
+  # Security updates by themselves. The server restarts at the time below when an update needs it
+  # (Docker brings the node back by itself). CHANGE the time on the second server so that the two
+  # never restart together: with two nodes, writes need both.
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    permissions: "0644"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+  - path: /etc/apt/apt.conf.d/52waypoint-upgrades
+    permissions: "0644"
+    content: |
+      Unattended-Upgrade::Automatic-Reboot "true";
+      Unattended-Upgrade::Automatic-Reboot-Time "04:30";
+      Unattended-Upgrade::Remove-Unused-Dependencies "true";
+
+  # Docker keeps small, rotated logs. (The node logs one start line and errors only.)
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {
+        "log-driver": "local",
+        "log-opts": { "max-size": "10m", "max-file": "3" }
+      }
+
+  - path: /etc/fail2ban/jail.d/waypoint.local
+    permissions: "0644"
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 5
+      bantime = 1h
+
+  - path: /usr/local/sbin/waypoint-first-boot.sh
+    permissions: "0700"
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      exec > >(tee -a /var/log/waypoint-first-boot.log) 2>&1
+      echo "== Waypoint first boot, $(date -u +%FT%TZ)"
+
+      # Stop if the key was not replaced: nobody could sign in, and the server must not be left
+      # half set up and open.
+      if ! grep -Eq '^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp[0-9]+|sk-ssh-ed25519@openssh.com) ' \
+          /home/waypoint/.ssh/authorized_keys 2>/dev/null; then
+        echo "STOPPED: no valid public key was given in cloud-init. Delete this server and start again."
+        exit 1
+      fi
+
+      # Firewall: nothing in except SSH, the web (80 for the certificate, 443 for the app).
+      ufw --force reset
+      ufw default deny incoming
+      ufw default allow outgoing
+      ufw allow 22/tcp
+      ufw allow 80/tcp
+      ufw allow 443/tcp
+      ufw allow 443/udp
+      ufw --force enable
+
+      # Two gigabytes of swap, so the first build does not run out of memory on a small server.
+      if [ ! -f /swapfile ]; then
+        fallocate -l 2G /swapfile
+        chmod 600 /swapfile
+        mkswap /swapfile
+        swapon /swapfile
+        echo '/swapfile none swap sw 0 0' >> /etc/fstab
+      fi
+
+      systemctl restart ssh
+      systemctl enable --now docker fail2ban unattended-upgrades
+      systemctl restart docker
+      usermod -aG docker waypoint
+
+      # The code (the public copy; it is built on this server, so no one else's program runs).
+      if [ ! -d /opt/waypoint/.git ]; then
+        git clone --depth 1 https://github.com/Gr3y50n1213/Waypoint /opt/waypoint
+      fi
+      chown -R waypoint:waypoint /opt/waypoint
+
+      # Backups are written by the container's own user (10001), so the folder belongs to it.
+      install -d -o 10001 -g 10001 -m 0700 /var/backups/waypoint
+
+      touch /var/lib/waypoint-first-boot.done
+      echo "== done. Next: sign in as waypoint and follow RUNBOOK.md step 5."
+
+runcmd:
+  - [ /usr/local/sbin/waypoint-first-boot.sh ]

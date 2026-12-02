@@ -306,6 +306,13 @@ pub fn doctor(config: &Config) -> Vec<(bool, String)> {
     if let Some(b) = backup_status(config) {
         out.push((!b.needs_attention(now), b.line(now)));
     }
+    // Read-only: a missing database must not be created by looking at it.
+    if let Ok(conn) = Connection::open_with_flags(
+        dir.join(DB_FILE),
+        rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+    ) {
+        out.extend(crate::cybertip_cases::doctor_lines(&crate::db::Db(conn)));
+    }
     out.push((
         !config.bind.starts_with("0.0.0.0") || config.client_address_header().is_some(),
         format!(
@@ -400,6 +407,14 @@ const STAT_QUERIES: &[(&str, &str)] = &[
         "SELECT COUNT(*) FROM profiles WHERE is_public = 1",
     ),
     ("follows", "SELECT COUNT(*) FROM follows WHERE accepted = 1"),
+    (
+        "child-safety reports waiting to be sent",
+        "SELECT COUNT(*) FROM cybertip_cases WHERE state IN ('queued', 'open', 'finishing')",
+    ),
+    (
+        "child-safety reports sent",
+        "SELECT COUNT(*) FROM cybertip_cases WHERE state = 'sent'",
+    ),
 ];
 
 /// For Docker's health check: asks the running server for /v1/health over plain HTTP on its own

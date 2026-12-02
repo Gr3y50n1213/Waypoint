@@ -26,6 +26,8 @@ PAGES = [
     ("report.html", SRC / "report.md", "Report"),
     ("delete-account.html", SRC / "delete-account.md", "Delete your account"),
     ("costs.html", SRC / "costs.md", "Costs"),
+    # Served for any address that is not a page, at any depth, so its links start at the root.
+    ("404.html", SRC / "404.md", None),
 ]
 
 
@@ -120,12 +122,12 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>{title} · waypoint</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{base}style.css">
+<link rel="icon" href="{base}mark.svg" type="image/svg+xml">
 </head>
 <body>
 <header>
-<a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>waypoint</span></a>
+<a class="brand" href="{base}index.html"><img src="{base}mark.svg" alt="" width="28" height="28"><span>waypoint</span></a>
 <nav>{nav}</nav>
 </header>
 <main>
@@ -143,13 +145,14 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     for name, src, label in PAGES:
         body, title = to_html(src.read_text(encoding="utf-8"))
+        base = "/" if name == "404.html" else ""
         nav = " ".join(
-            f'<a href="{n}"{" aria-current=\"page\"" if n == name else ""}>{html.escape(l)}</a>'
+            f'<a href="{base}{n}"{" aria-current=\"page\"" if n == name else ""}>{html.escape(l)}</a>'
             for n, _, l in PAGES
             if l
         )
         (OUT / name).write_text(
-            TEMPLATE.format(title=html.escape(title), nav=nav, body=body),
+            TEMPLATE.format(title=html.escape(title), nav=nav, body=body, base=base),
             encoding="utf-8",
             newline="\n",
         )
@@ -157,6 +160,9 @@ def main() -> None:
     # One colour, Moss, which reads on both the light and the dark page.
     mark = (REPO / "docs" / "brand" / "waypoint-mark.svg").read_text(encoding="utf-8").replace("currentColor", "#327659")
     (OUT / "mark.svg").write_text(mark, encoding="utf-8", newline="\n")
+    # Files the host reads as they are: security headers and the robots file.
+    for name in ("_headers", "robots.txt"):
+        (OUT / name).write_text((ROOT / "static" / name).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     print(f"built {len(PAGES)} pages into {OUT}")
 
 

@@ -11,6 +11,7 @@ usage:
   waypoint-server stats            counts of accounts and stored data (no names, no content)
   waypoint-server backup <folder>  copy the database and secrets into a new folder
   waypoint-server restore <folder> put a backup into an empty data folder (server stopped)
+  waypoint-server cybertip status  child-safety reports to NCMEC: counts only (check: test the login, retry: try again)
   waypoint-server offsite key      make a backup key for off-site copies (write it down)
   waypoint-server offsite send <folder>         lock a backup folder and send it off-site
   waypoint-server offsite list                  the off-site copies kept
@@ -117,6 +118,7 @@ fn main() {
         }),
         Some("restore") => folder_command(&args, |f| ops::restore(&config, f)),
         Some("offsite") => offsite_command(&config, &args[1..]),
+        Some("cybertip") => waypoint_server::cybertip_cases::command(&config, &args[1..]),
         Some("admin") => admin(&config, &args[1..]),
         Some("version") => {
             println!("waypoint-server {}", env!("CARGO_PKG_VERSION"));

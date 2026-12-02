@@ -1,0 +1,84 @@
+# Roadmap: what is left, in order
+
+Status on 2026-12-01. The longer reasoning is in `docs/plan-to-launch.md` and
+`docs/plan-going-public.md`; this file is the short, ordered list an agent can work from. An item
+is **done** only when its tests pass, you ran it and can show the result, the docs match, and
+`docs/security-checklist.md` was run for anything that changes what the server sees.
+
+## Already built and checked
+Recording, the encrypted log and analysis; Feed, Maps, Log and You; accounts, passkeys,
+encrypted sync, devices added by QR code; follows, posts, cheers, comments, messages, clubs,
+events, segments, routes, challenges, live share; Health Connect, FIT, GPX, TCX, Strava import,
+Bluetooth sensors, indoor recording; training load; 39 sports and strength logging; medals; group
+badges; privacy zones and automatic start areas; abuse limits, weighted reports, appeals; the
+on-device photo check; the key-transparency ledger, signed data and the server cluster (tested on
+one computer); Play and F-Droid builds; CI on GitHub (Rust, app, Android, licences, secrets).
+
+## Suggested order for the next agent
+1. **Hosting kit** (A4): it unlocks the real servers the owner is about to rent.
+2. **Child-safety reporting automation** (A1): required before open sign-up; the longest legal
+   lead time.
+3. **Website and F-Droid** (A6, A5): small, and both are needed before the stores.
+4. **Legal-driven features** (A2), then **federation, the rest** (A3).
+5. Extras (A7 to A10) only after the owner has launched a small invite-only test.
+
+## A. Can be built now, with no outside decision
+Each item says where to start and what "done" means.
+
+1. **Child-safety reporting automation.**
+   - Built 2026-12-02 (ADR 0034): the automatic CyberTipline report from a confirmed hold, a case
+     queue with retries, counts in `doctor`/`stats`/`cybertip status`, tested end to end
+     against a stand-in for NCMEC, switched off until the operator is registered (the one-year
+     purge of evidence already existed). It follows NCMEC's public documentation and has **not**
+     been checked against their schema or test server.
+   - Left: after the operator registers, run it against NCMEC's test server and fix what it
+     reports; cases from the website notice form; a push to the operator when a case fails; the
+     UK report; the kinds not yet gathered (club, event, route, message as revealed); the lawyer's
+     points in ADR 0034.
+2. **Legal-driven features.** Built already: "Download what the server holds" (Settings), the health
+   backup consent, the one-time heart-rate note, appeal while suspended. Left: a web form for
+   takedown notices that acts automatically (the website's Report page must not go online without
+   it); an email address screen, or remove email from the policies; notices that name the rule and
+   cover the owner's own hides; sweeping expired rate-limit entries; a list of recent account
+   deletions that a restore re-applies; trimming old reports and the moderation log; a notice the
+   operator can show all members. New screens need mock-ups the owner approves first.
+3. **Federation, the rest.** The cluster, ledger and signed data are built and tested on one
+   computer (`docs/plan-d3.md`, `docs/plan-d2.md`, `docs/design-collective.md`). Left: the phone
+   side of signing in on any node, attack tests across several server containers (package D6), and
+   running it for real on a second machine.
+4. **Hosting kit.** Built 2026-12-02 in `deploy/vps/` (start with its `RUNBOOK.md`): a cloud-init
+   file, a settings script, helper and update scripts, a restore drill and an uptime check, with a
+   self-check (`check-kit.sh`, run by CI). The restore drill, settings script, uptime check and
+   restore command were tested on this computer against a real backup, and the real first-boot file
+   passed its 26 checks on a throwaway Ubuntu 24.04 machine in the cloud (`boot-test.sh`). Not yet
+   tried: building and starting the node and getting its certificate on a rented server, so the
+   first real run is still the real test. Left: that first
+   run, a prebuilt server image from CI (so a server need not compile for 20 to 40 minutes), and
+   the node approval tooling (signed public list). Starting points: `deploy/vps/RUNBOOK.md`,
+   `docs/host-guide.md`, `docs/plan-going-public.md` section 10.
+5. **F-Droid.** Tag `v1.0.0`, check the recipe (`docs/fdroid/`) with `fdroidserver` in CI, and
+   check that two builds of the same commit are identical.
+6. **Website.** `site/` builds from the app's policy files; make it deployable to Cloudflare
+   Pages and add the pages the stores ask for.
+7. **Translations.** The framework (ARB files), English first.
+8. **Extras.** Gear tracking (shoes, bikes, replacement reminders), the yearly recap, training
+   plans from open templates. All run on the phone only.
+9. **Wear OS app.** The design is chosen (`docs/watch-plan.md`); needs a paired watch.
+10. **Maps extras.** Surface filter, an opt-in popularity layer, anonymous community routes.
+
+## B. Needs the owner (an agent cannot do these)
+- Check that the name "Waypoint" is free to use; buy a domain.
+- Set a hosting budget; rent the servers. With two nodes every write needs both up; three nodes
+  is the real fault-tolerant setup (`docs/host-guide.md`, cluster section).
+- Decide who runs the service legally; fill in the blanks in `app/assets/privacy_policy.md`,
+  `terms.md`, `health_data.md` and `site/src/`; have a lawyer read them.
+- Register for the child-safety reporting service and any copyright agent a lawyer advises.
+- Google Play account and a closed test of 12 testers for 14 days; F-Droid merge request.
+- Real-world tests: outdoor accuracy on a 400 m track, a 60-minute recording with the screen
+  off, real sensors, a watch.
+- The App Store licence decision before any iPhone release (`docs/apple/`).
+
+## C. After launch
+The erasure-coded storage pool (needs six independent operators); opening node joining to anyone;
+iPhone and iPad (`docs/apple/APPLE-AGENT-PROMPT.md`); a web version; an independent security
+audit (none has been done yet).

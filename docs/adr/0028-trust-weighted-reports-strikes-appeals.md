@@ -87,7 +87,8 @@ owner has looked at the thresholds on real reports (`plan-trust-and-safety.md` s
   reach the hide score). One reporter starts at most two holds in 30 days (a third waits for a
   second reporter), never on their own post or twice on one item, and loses the fast path for
   180 days after two of their holds lapse. An appeal during a hold waits and is not used up. Open
-  for the owner: what follows a hold that stays (no NCMEC report is built), and a notice to the
+  for the owner: what follows a hold that stays (since 2026-12-02 a confirmed hold is reported to
+  NCMEC by the server when the operator is registered, ADR 0034), and a notice to the
   poster when a hold lapses (the "Your post was hidden" page speaks of a warning and offers no
   appeal without a strike).
 - Open, for the owner: deleting an account deletes its held items too (a legal hold may need to
@@ -125,8 +126,8 @@ replaces them.
   that took them; the owner's page shows counts and actions only.
 - Blurs, hides and their notices happen at a random moment within the hour after the deciding
   report; holds act at once.
-- Still open: what follows a hold that stays; NCMEC reporting, hash matching, the evidence store
-  and the checked reveal (safety review); invite chains for independence.
+- Still open: what follows a hold that stays (the NCMEC report is built, ADR 0034; hash matching,
+  the checked reveal and invite chains for independence are not); the evidence store is built.
 
 ## Consequences
 - Brigading by new accounts or one invite chain is blunted; long-standing members carry weight.

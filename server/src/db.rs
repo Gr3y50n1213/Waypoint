@@ -738,6 +738,23 @@ CREATE TABLE IF NOT EXISTS photo_seen (
     media_id TEXT PRIMARY KEY,
     seen_ms  INTEGER NOT NULL
 );
+-- Child-safety cases to report to NCMEC (cybertip_cases.rs, ADR 0034): one per confirmed hold, the
+-- kind and id of the item and how sending is going. No content, no names. Copied between a
+-- cluster's nodes like the holds they come from, so a new primary knows what was already sent.
+CREATE TABLE IF NOT EXISTS cybertip_cases (
+    case_id    INTEGER PRIMARY KEY,
+    kind       TEXT NOT NULL,
+    item_id    TEXT NOT NULL,
+    state      TEXT NOT NULL DEFAULT 'queued',
+    attempts   INTEGER NOT NULL DEFAULT 0,
+    attention  INTEGER NOT NULL DEFAULT 0,
+    next_ms    INTEGER NOT NULL DEFAULT 0,
+    last_error TEXT NOT NULL DEFAULT '',
+    report_id  INTEGER,
+    created_ms INTEGER NOT NULL,
+    done_ms    INTEGER,
+    UNIQUE (kind, item_id)
+);
 CREATE TABLE IF NOT EXISTS held_media (
     media_id   TEXT PRIMARY KEY,
     post_id    TEXT NOT NULL,

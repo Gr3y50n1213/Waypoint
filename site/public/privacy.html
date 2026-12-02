@@ -148,7 +148,7 @@ On your phone, Waypoint uses it only for you.
 </li><li>
 Waypoint asks for your explicit consent before it backs up health data (your activities, with their routes, heart rate and details) in locked form, and you can withdraw it at any time in Settings, Your data. Until you answer, it stays on your phone. Withdrawing stops new backups of that data and deletes the locked copies of it on the server; your phones keep their own copies. [LAWYER: confirm whether locked data the server cannot read needs article 9 consent; this draft takes the cautious answer, yes.]
 </li><li>
-Making an activity public when it contains heart rate or other health data is your choice, one activity at a time. The app tells you first that anyone, including the server, can then read it. [NEEDS CODE: the one-time note before the first public activity with heart rate.] [LAWYER: check whether article 9(2)(e), data manifestly made public by the person, applies here alongside consent.]
+Making an activity public when it contains heart rate or other health data is your choice, one activity at a time. The first time a public activity has heart rate, the app tells you that anyone, including the server, can then read it, and leaves the heart rate out until you answer. [LAWYER: check whether article 9(2)(e), data manifestly made public by the person, applies here alongside consent.]
 </li><li>
 For people in Washington State and other US states with health data laws, our separate Consumer Health Data Privacy Policy on the website says more.
 </li></ul>
@@ -267,7 +267,7 @@ A report keeps what was reported, the reason, when, who sent it, and how much it
 </li><li>
 Weighted reports (on unless the server's operator switches them off): each report counts according to how long the reporter has been a member and how often their reports were upheld. When enough reports add up, something shared is blurred for everyone; with more, from at least three members, it is hidden and its poster gets a warning ("strike"). Strikes stop counting after 90 days. Several active strikes limit posting for a time, or suspend the account. This is an automatic decision, and no person at Waypoint reviews it. You are told which rule applied and how it was decided, and you can appeal once within 30 days, also while your account is suspended. An appeal is a second automatic count that uses only the reports of long-standing members; if it comes out low, the item is put back and the strike is cleared. Reporters are told whether their report led to anything, never who else reported. [LAWYER: GDPR article 22 may require a person on request.]
 </li><li>
-Child-safety reports are never decided by scores. A qualifying report hides the item at once and holds it as evidence. The server sends it to the authorities itself. No person opens or looks at it. Holds cover posts, comments and profile photos: a held profile's photos and bio are taken down at once and kept sealed. Messages are locked so that the server cannot see them; reporting one stops that person messaging you. [NEEDS CODE: the automatic report to the authorities.] If you delete your own post while someone else's comment under it is held, the post goes and the held comment alone is kept, sealed, until the hold ends. [LAWYER: ADR 0029 open points on 18 U.S.C. 2258A and false reports.]
+Child-safety reports are never decided by scores. A qualifying report hides the item at once and holds it as evidence. The server sends it to the authorities itself. No person opens or looks at it. Holds cover posts, comments and profile photos: a held profile's photos and bio are taken down at once and kept sealed. Messages are locked so that the server cannot see them; reporting one stops that person messaging you. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.] If you delete your own post while someone else's comment under it is held, the post goes and the held comment alone is kept, sealed, until the hold ends. [LAWYER: ADR 0029 open points on 18 U.S.C. 2258A and false reports.]
 </li><li>
 Notices from the website (intimate images, copyright, illegal content) act automatically when they are complete. No person reads them. An intimate-image notice removes the item within 48 hours. A copyright notice removes it, and it is put back after the waiting period if the poster sends a counter-notice, unless the sender says they have gone to court. [NEEDS CODE: the website notice form and its automatic handling.]
 </li><li>
@@ -279,7 +279,7 @@ How long: a report is settled when its time for a second look is over (90 days a
 </li><li>
 If you delete your account, reports you made stay with your name removed. Reports about your items, and the moderation log, stay for the times above.
 </li><li>
-Material reported as child sexual abuse is kept as evidence, sealed, for one year or as long as the law requires, even if the account behind it is deleted. The server reports it to the authorities and hands the sealed copy over only to a valid legal order, without anyone opening it. [NEEDS CODE: the automatic report to the authorities, which needs the operator's registration with them.]
+Material reported as child sexual abuse is kept as evidence, sealed, for one year or as long as the law requires, even if the account behind it is deleted. The server reports it to the authorities and hands the sealed copy over only to a valid legal order, without anyone opening it. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.]
 </li></ul>
 <h2>Children</h2>
 <ul><li>
@@ -314,7 +314,7 @@ No locating people from their internet address, and no geofencing around any pla
 Activities start as Only you. You choose who sees each one, and the start and end of every shared route are hidden.
 </li></ul>
 <h2>Changes</h2>
-<p>When this policy changes, the date at the top changes. The app tells you about anything important before it takes effect. Earlier versions stay readable in Waypoint's public source code at [OWNER: the source repository address].</p>
+<p>When this policy changes, the date at the top changes. The app tells you about anything important before it takes effect. Earlier versions stay readable in Waypoint's public source code at https://github.com/Gr3y50n1213/Waypoint.</p>
 <h2>Contact</h2>
 <p>Questions about your data, or a request about it: waypoint@example.org [OWNER: confirm].</p>
 <p>Post: [OWNER: postal address for legal notices].</p>
