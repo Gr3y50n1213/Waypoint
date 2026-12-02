@@ -114,6 +114,9 @@ answered only once most nodes hold it.
    in a cluster does not start alone otherwise.
 7. Nodes reach each other over https only.
 With two nodes, both must be up for a write; with three, any two. Reads go on either way.
+**The app does not yet use more than one node:** it knows one address and pins that node's key, so a
+second node is a live copy of the data, not a stand-in for phones. Do not run a group for real until
+that is built (`docs/ROADMAP.md`).
 The write log keeps what any node still lacks, and a week of the rest. A **new node** (or one
 that lost its data) starts from a copy of the primary's newest backup, then catches up from the
 log by itself.

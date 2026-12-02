@@ -153,11 +153,13 @@ machine, a free outside monitoring service pointed at `https://node1.yourdomain.
 the same job; it only ever sees that address.
 
 ## Step 12: later, more nodes
-Not now. The rule that matters: the project's nodes work as one group, and a write needs most of
-them. **With two nodes both must be up for writes; with three, any two.** Reads carry on either way.
-Two servers therefore make the project more available for reading but less for writing, until a
-third node (it can be small) exists. The steps are in `docs/host-guide.md`, "Several nodes as one
-cluster". Before setting it up, do the restore drill on the first node.
+**Not yet.** Today the app knows one server address and trusts that one server's key, so a second
+node cannot take over for phones: it would only be a live copy of the data. Joined as a group it
+also makes things worse: a write needs most of the nodes, so **with two, both must be up** (with
+three, any two). Set up a group only once the app can use more than one node
+(`docs/ROADMAP.md`, federation). Until then one server with off-site backups is the better setup.
+The steps for a group, for testing, are in `docs/host-guide.md`, "Several nodes as one cluster".
+Do the restore drill on the first node before trying it.
 
 ## Everyday jobs
 | Job | Command (from `/opt/waypoint`) |

@@ -42,10 +42,17 @@ Each item says where to start and what "done" means.
    cover the owner's own hides; sweeping expired rate-limit entries; a list of recent account
    deletions that a restore re-applies; trimming old reports and the moderation log; a notice the
    operator can show all members. New screens need mock-ups the owner approves first.
-3. **Federation, the rest.** The cluster, ledger and signed data are built and tested on one
-   computer (`docs/plan-d3.md`, `docs/plan-d2.md`, `docs/design-collective.md`). Left: the phone
-   side of signing in on any node, attack tests across several server containers (package D6), and
-   running it for real on a second machine.
+3. **Federation, the rest.** The owner's direction (2026-12-02): anyone can host, files spread
+   across servers, no data lost when one goes down. **Storage nodes first:** design
+   `docs/adr/0035-storage-nodes-anyone-can-run.md`, build order `docs/plan-federation.md`
+   (P1, the pure logic, is built; P2 to P6 are not). The cluster, ledger and signed data are built
+   and tested on one computer (`docs/plan-d3.md`, `docs/plan-d2.md`, `docs/design-collective.md`). **Today phones get
+   nothing from a second node:** the app knows one address and pins one node's key; the signed node
+   list (`core/src/nodes.rs`) is built and tested but not used by the server or the app; witness
+   countersigning is not built. Left, in order: (a) use the node list, sign in on any node and add
+   witness signatures; (b) attack tests across several server containers (D6) and a real run;
+   (c) outside operators holding only public data; (d) placement, before any outside operator holds
+   private data (`design-collective.md` section 10).
 4. **Hosting kit.** Built 2026-12-02 in `deploy/vps/` (start with its `RUNBOOK.md`): a cloud-init
    file, a settings script, helper and update scripts, a restore drill and an uptime check, with a
    self-check (`check-kit.sh`, run by CI). The restore drill, settings script, uptime check and

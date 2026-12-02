@@ -30,6 +30,7 @@ pub mod ops;
 pub mod passkeys;
 mod photo;
 mod photo_marks;
+pub mod pool;
 mod posts;
 mod pow;
 mod profiles;
