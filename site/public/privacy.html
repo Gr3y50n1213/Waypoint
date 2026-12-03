@@ -101,7 +101,7 @@ The server sees your internet (IP) address while you are connected, as any websi
 </li><li>
 The server never writes addresses to disk or to its logs. It holds them only in its memory, to stop one address flooding the server: a count of requests per minute; of costly requests (new map squares, path data, pairing a device, chat requests) per hour; and of new accounts per day.
 </li><li>
-Each count is dropped once its time window has passed, so an address is held for at most one day, and everything is forgotten whenever the server restarts. [NEEDS CODE: today the server starts a fresh count when the window passes, but drops the entry itself only when 100,000 addresses are held or the server restarts (server/src/ratelimit.rs). Add a sweep of expired entries before this sentence is true.]
+Each count is dropped once its time window has passed, so an address is held for at most one day, and everything is forgotten whenever the server restarts.
 </li><li>
 If you use a VPN or Tor, the server sees that address instead.
 </li><li>
@@ -194,7 +194,7 @@ Internet addresses: in memory only, at most one day, as above.
 </li><li>
 Reports, warnings ("strikes"), appeals and the moderation log: see "Reports, moderation and automatic checks".
 </li><li>
-Server backups: a daily copy is kept for 14 days on the server computer, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. [OWNER: confirm whether off-site backups are switched on; if not, say 14 days.]
+Server backups: a daily copy is kept for 14 days on the server computer, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. If a backup has to be restored, accounts deleted since it was made are deleted again; for this the server keeps their random account numbers, and nothing else about them, for 32 days. [OWNER: confirm whether off-site backups are switched on; if not, say 14 days.]
 </li><li>
 The ledger: a public record of account changes, so no server can quietly swap someone's keys. For each account it holds a random account number, its public keys, a scrambled stand-in for the username (never the username itself) and the day of each change. It is kept after you delete your account, because a record that could be edited would prove nothing. Deleting adds a "deleted" line and frees your username.
 </li><li>
@@ -267,7 +267,7 @@ A report keeps what was reported, the reason, when, who sent it, and how much it
 </li><li>
 Weighted reports (on unless the server's operator switches them off): each report counts according to how long the reporter has been a member and how often their reports were upheld. When enough reports add up, something shared is blurred for everyone; with more, from at least three members, it is hidden and its poster gets a warning ("strike"). Strikes stop counting after 90 days. Several active strikes limit posting for a time, or suspend the account. This is an automatic decision, and no person at Waypoint reviews it. You are told which rule applied and how it was decided, and you can appeal once within 30 days, also while your account is suspended. An appeal is a second automatic count that uses only the reports of long-standing members; if it comes out low, the item is put back and the strike is cleared. Reporters are told whether their report led to anything, never who else reported. [LAWYER: GDPR article 22 may require a person on request.]
 </li><li>
-Child-safety reports are never decided by scores. A qualifying report hides the item at once and holds it as evidence. The server sends it to the authorities itself. No person opens or looks at it. Holds cover posts, comments and profile photos: a held profile's photos and bio are taken down at once and kept sealed. Messages are locked so that the server cannot see them; reporting one stops that person messaging you. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.] If you delete your own post while someone else's comment under it is held, the post goes and the held comment alone is kept, sealed, until the hold ends. [LAWYER: ADR 0029 open points on 18 U.S.C. 2258A and false reports.]
+Child-safety reports are never decided by scores. A qualifying report hides the item at once and keeps a sealed copy as evidence. If at least three independent members report it as child sexual abuse within 30 days, the copy is kept and the server sends it to the authorities itself; if they do not, the hold ends and the copy is deleted. No person opens or looks at it. Holds cover posts, comments and profile photos: a held profile's photos and bio are taken down at once and kept sealed. Messages are locked so that the server cannot see them; reporting one stops that person messaging you. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.] If you delete your own post while someone else's comment under it is held, the post goes and the held comment alone is kept, sealed, until the hold ends. [LAWYER: ADR 0029 open points on 18 U.S.C. 2258A and false reports.]
 </li><li>
 Notices from the website (intimate images, copyright, illegal content) act automatically when they are complete. No person reads them. An intimate-image notice removes the item within 48 hours. A copyright notice removes it, and it is put back after the waiting period if the poster sends a counter-notice, unless the sender says they have gone to court. [NEEDS CODE: the website notice form and its automatic handling.]
 </li><li>
@@ -279,7 +279,7 @@ How long: a report is settled when its time for a second look is over (90 days a
 </li><li>
 If you delete your account, reports you made stay with your name removed. Reports about your items, and the moderation log, stay for the times above.
 </li><li>
-Material reported as child sexual abuse is kept as evidence, sealed, for one year or as long as the law requires, even if the account behind it is deleted. The server reports it to the authorities and hands the sealed copy over only to a valid legal order, without anyone opening it. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.]
+Material that at least three independent members have reported as child sexual abuse is kept as evidence, sealed, for one year or as long as the law requires, even if the account behind it is deleted (a copy held after fewer reports is deleted after 30 days). The server reports it to the authorities and hands the sealed copy over only to a valid legal order, without anyone opening it. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.]
 </li></ul>
 <h2>Children</h2>
 <ul><li>

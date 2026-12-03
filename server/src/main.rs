@@ -11,6 +11,7 @@ usage:
   waypoint-server stats            counts of accounts and stored data (no names, no content)
   waypoint-server backup <folder>  copy the database and secrets into a new folder
   waypoint-server restore <folder> put a backup into an empty data folder (server stopped)
+  waypoint-server deletions <backups folder>  note lately deleted accounts in each backup
   waypoint-server cybertip status  child-safety reports to NCMEC: counts only (check: test the login, retry: try again)
   waypoint-server pool list        storage nodes (approve <id>, block <id>, resume after a restore)
   waypoint-server storage [id]     run a storage node (WAYPOINT_STORAGE_*), or print its id
@@ -119,6 +120,9 @@ fn main() {
             })
         }),
         Some("restore") => folder_command(&args, |f| ops::restore(&config, f)),
+        Some("deletions") => folder_command(&args, |f| {
+            waypoint_server::deletions::spread(&config, f).map(|_| ())
+        }),
         Some("offsite") => offsite_command(&config, &args[1..]),
         Some("cybertip") => waypoint_server::cybertip_cases::command(&config, &args[1..]),
         Some("pool") => waypoint_server::pool::admin::command(&config, &args[1..]),
@@ -365,6 +369,7 @@ fn serve(config: Config) -> i32 {
         push::start(state.clone());
         maps::start_upkeep(state.clone());
         waypoint_server::start_moderation_upkeep(state.clone());
+        waypoint_server::start_address_sweep(state.clone());
         waypoint_server::pool::work::start(state.clone());
         // The owner's review page, on its own port (this computer only).
         if let Some(bind) = config.admin_bind.clone() {

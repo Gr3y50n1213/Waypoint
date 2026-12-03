@@ -113,7 +113,13 @@ impl Recovery {
         // the parts: they are written over.
         let unfinished = folder.join(PARTS).is_dir();
         let ours = |name: std::ffi::OsString| {
-            let backup = [DB_FILE, SECRET_FILE, SERVER_KEY_FILE, NAME_KEY_FILE];
+            let backup = [
+                DB_FILE,
+                SECRET_FILE,
+                SERVER_KEY_FILE,
+                NAME_KEY_FILE,
+                crate::deletions::FILE,
+            ];
             name == PARTS || name == OPENING || unfinished && backup.iter().any(|f| name == *f)
         };
         if let Ok(entries) = std::fs::read_dir(folder) {

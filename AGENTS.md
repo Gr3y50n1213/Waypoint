@@ -73,8 +73,9 @@ cd app && flutter analyze && flutter test
 cd app/android && ./gradlew :app:testPlayDebugUnitTest :app:testFdroidDebugUnitTest
 ```
 The full Android release build and the Rust workspace tests are heavy. If your machine is
-small, run them on GitHub's computers (`.github/workflows/ci.yml` runs all of them on every
-push to `main`).
+small, run them on GitHub's computers (`.github/workflows/ci.yml` runs the Rust and app tests on every
+push to `main`; the Android release builds and Kotlin tests run only in the private cloud check,
+`docs/handoff/OPERATIONS.md`).
 
 ## Before you change something
 | If you touch | Read, and run |

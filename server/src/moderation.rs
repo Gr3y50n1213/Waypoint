@@ -1629,6 +1629,9 @@ fn upkeep(s: &Shared, db: &Db, now: i64) -> rusqlite::Result<Vec<String>> {
     let copy = crate::cluster::is_copy(&db.0).unwrap_or(true);
     let (_, mut told) = settle_due_telling(db, now, !copy)?;
     trim_reports(db, now)?;
+    if let Err(e) = crate::deletions::tidy(&s.config, now.max(0) as u64) {
+        eprintln!("waypoint-server: the list of deletions could not be tidied: {e}");
+    }
     if !copy {
         close_confirmed(db, now)?;
         purge_evidence(db, now)?;

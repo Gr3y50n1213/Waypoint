@@ -1,6 +1,8 @@
 # Security checklist
 
-Run this before every server rebuild and every release, and write down the result.
+Run this before every server rebuild and every release, and write down the result as a new
+"Re-run" section at the end of `docs/security-audit-2026-11-07.md` (the owner's rules call that
+file's checklist: it is this one). Run both dependency tools in item 7.
 
 1. Every new or changed endpoint: who may call it and what it may touch; a test where a second
    account and an anonymous caller try it and fail.

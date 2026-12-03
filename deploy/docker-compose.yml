@@ -67,6 +67,8 @@ services:
           if [ ! -d /backups/$$stamp ]; then
             waypoint-server backup /backups/$$stamp || echo "backup failed"
           fi
+          # Accounts deleted lately are noted in each day's backup, so a restore deletes them again.
+          waypoint-server deletions /backups || echo "noting deletions in the backups failed"
           # The day's off-site copy, tried every hour until it has gone.
           if [ -n "$$WAYPOINT_OFFSITE_ENDPOINT" ] && [ -n "$$WAYPOINT_OFFSITE_ACCESS_KEY" ] && [ -d /backups/$$stamp ] && [ ! -f /backups/.offsite-$$stamp ]; then
             waypoint-server offsite send /backups/$$stamp && touch /backups/.offsite-$$stamp || echo "off-site copy failed"

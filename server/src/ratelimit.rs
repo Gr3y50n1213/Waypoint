@@ -5,7 +5,8 @@
 //! when the host has said so; otherwise anyone could set it.
 //! Addresses are kept in memory only and never written down: each one only until its window
 //! ends (a minute for requests, an hour for map files and costly work, a day for new accounts),
-//! then dropped at the next tidy-up, at most a minute later.
+//! then dropped by the tidy-up that runs every minute ([`start_sweep`]), so at most a minute
+//! later, whether or not anything else is counted.
 
 use crate::routes::{ApiError, Shared};
 use crate::{lock, now_ms};
@@ -29,6 +30,8 @@ pub struct Windows {
     counts: HashMap<String, (u64, u32)>,
     /// When ended windows were last dropped.
     tidied: u64,
+    /// How long this table's windows are, learnt from what is counted in it.
+    window: u64,
 }
 
 impl Windows {
@@ -75,6 +78,7 @@ impl Windows {
 
     /// Counts one for the address in a `window` long count.
     pub fn add(&mut self, who: &str, now: u64, window: u64) {
+        self.window = self.window.max(window);
         // Addresses whose window has ended are dropped, so none is kept longer than its window
         // plus a minute (the privacy policy says so).
         if now.saturating_sub(self.tidied) >= WINDOW_MS || self.counts.len() >= MAX_TRACKED {
@@ -96,6 +100,30 @@ impl Windows {
         }
         e.1 += 1;
     }
+}
+
+impl Windows {
+    /// Drops every address whose window has ended.
+    pub fn drop_ended(&mut self, now: u64) {
+        let window = self.window;
+        self.counts
+            .retain(|_, (start, _)| now.saturating_sub(*start) < window);
+    }
+}
+
+/// Every minute, drops the addresses whose window has ended from every table. Counting alone only
+/// tidies the table it counts in, so a quiet one (new accounts, map files) would keep an address
+/// until something else was counted there, which could be days.
+pub fn start_sweep(s: Shared) {
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(std::time::Duration::from_millis(WINDOW_MS)).await;
+            let now = now_ms();
+            for table in [&s.rate, &s.tile_rate, &s.signups, &s.costly, &s.map_files] {
+                lock(table).drop_ended(now);
+            }
+        }
+    });
 }
 
 /// The caller's address, worked out once per request: the outer limit stores it, and the limits
@@ -306,6 +334,19 @@ mod tests {
             "another address is unaffected"
         );
         assert!(w.hit("a", 61_001, 3).is_ok(), "a new minute starts over");
+    }
+
+    #[test]
+    fn ended_counts_go_even_when_nothing_else_is_counted() {
+        let mut w = Windows::default();
+        w.add("a", 0, DAY_MS);
+        w.add("b", HOUR_MS, DAY_MS);
+        w.drop_ended(DAY_MS - 1);
+        assert_eq!(w.counts.len(), 2, "both windows still run");
+        w.drop_ended(DAY_MS);
+        assert_eq!(w.counts.keys().collect::<Vec<_>>(), ["b"]);
+        w.drop_ended(DAY_MS + HOUR_MS);
+        assert!(w.counts.is_empty(), "no address is left behind");
     }
 
     #[test]

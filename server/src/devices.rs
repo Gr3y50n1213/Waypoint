@@ -420,12 +420,34 @@ pub async fn delete_account(
 ) -> Result<StatusCode, ApiError> {
     let c = crate::routes::authenticate_appeal_only(&s, &headers)?;
     fresh(&s, &c)?;
+    let mut ledger = lock(&s.ledger);
+    let db = lock(&s.db);
+    end_account(&s, &mut ledger, &db, &c.account_id)?;
+    // Noted so that restoring an older backup deletes it again. The account is gone either way,
+    // so a failure here is said in the log and does not fail the request.
+    if let Err(e) = crate::deletions::note(&s.config, &c.account_id, crate::now_ms()) {
+        eprintln!("waypoint-server: a deletion was not noted for restores: {e}");
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// For a restore: deletes an account that had been deleted before (deletions.rs).
+pub(crate) fn remove_account(s: &crate::AppState, account_id: &str) -> Result<(), ApiError> {
+    let mut ledger = lock(&s.ledger);
+    let db = lock(&s.db);
+    end_account(s, &mut ledger, &db, account_id)
+}
+
+fn end_account(
+    s: &crate::AppState,
+    ledger: &mut crate::ledger::Ledger,
+    db: &crate::db::Db,
+    account_id: &str,
+) -> Result<(), ApiError> {
     // The ledger first: a Delete entry signed by this node closes the account's chain and frees
     // its name. If the account then fails to go, asking again finishes the job.
     let nodes = crate::ledger::standalone_nodes(&s.server_key, s.config.public_url.as_deref());
-    let mut ledger = lock(&s.ledger);
-    let db = lock(&s.db);
-    crate::ledger::record_deletion(&mut ledger, &db, &s.server_key, &nodes, &c.account_id)?;
-    db.delete_account(&c.account_id)?;
-    Ok(StatusCode::NO_CONTENT)
+    crate::ledger::record_deletion(ledger, db, &s.server_key, &nodes, account_id)?;
+    db.delete_account(account_id)?;
+    Ok(())
 }

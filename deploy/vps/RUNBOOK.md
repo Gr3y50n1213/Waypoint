@@ -184,7 +184,9 @@ check fails it prints how to go back.
    deploy/vps/dc.sh run --rm -v <folder>:/restore:ro waypoint restore /restore
    ```
    Then `deploy/vps/dc.sh up -d --build` and `deploy/vps/wp.sh doctor`. The server keeps its own
-   key and everyone's logins, because both come from the backup.
+   key and everyone's logins, because both come from the backup. Accounts deleted after the
+   backup was made are deleted again at that first start, as far as the backup knows of them (the
+   backup service notes them every hour; an off-site copy knows what was known when it was sent).
 
 ## When something is wrong
 - **A step does not look right:** stop, copy the exact output, and ask. Guessing on a server that

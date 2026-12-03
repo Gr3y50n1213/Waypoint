@@ -12,6 +12,7 @@ mod conversations;
 pub mod cybertip;
 pub mod cybertip_cases;
 mod db;
+pub mod deletions;
 mod device_login;
 mod devices;
 mod email;
@@ -62,6 +63,11 @@ pub use routes::router;
 /// suspensions from faded strikes lift, on time. With moderation off only reports settle.
 pub fn start_moderation_upkeep(s: Arc<AppState>) {
     moderation::start_upkeep(s)
+}
+
+/// Drops internet addresses from memory once their count's window has ended (ratelimit.rs).
+pub fn start_address_sweep(s: Arc<AppState>) {
+    ratelimit::start_sweep(s)
 }
 
 /// Settings, from the environment (see `Config::from_env`).
@@ -554,7 +560,7 @@ impl AppState {
         )?)
         .map_err(|_| StartError::Secret("the name key is not valid".into()))?;
         let ledger = ledger::Ledger::load(&db, name_key).map_err(StartError::Db)?;
-        Ok(Arc::new(AppState {
+        let state = Arc::new(AppState {
             config,
             db: cluster::ClusterDb::new(db),
             setup,
@@ -578,7 +584,15 @@ impl AppState {
             ledger: Mutex::new(ledger),
             cluster: Mutex::new(None),
             pool_asked: Default::default(),
-        }))
+        });
+        // A restore brings back accounts deleted since its backup: they go again, before anyone
+        // is served (deletions.rs).
+        match deletions::apply(&state) {
+            Ok(0) => {}
+            Ok(n) => eprintln!("waypoint-server: deleted {n} account(s) that were deleted before"),
+            Err(e) => return Err(StartError::Setting(e)),
+        }
+        Ok(state)
     }
 }
 

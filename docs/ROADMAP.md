@@ -1,6 +1,6 @@
 # Roadmap: what is left, in order
 
-Status on 2026-12-01. The longer reasoning is in `docs/plan-to-launch.md` and
+Status on 2026-12-03. The longer reasoning is in `docs/plan-to-launch.md` and
 `docs/plan-going-public.md`; this file is the short, ordered list an agent can work from. An item
 is **done** only when its tests pass, you ran it and can show the result, the docs match, and
 `docs/security-checklist.md` was run for anything that changes what the server sees.
@@ -12,14 +12,17 @@ events, segments, routes, challenges, live share; Health Connect, FIT, GPX, TCX,
 Bluetooth sensors, indoor recording; training load; 39 sports and strength logging; medals; group
 badges; privacy zones and automatic start areas; abuse limits, weighted reports, appeals; the
 on-device photo check; the key-transparency ledger, signed data and the server cluster (tested on
-one computer); Play and F-Droid builds; CI on GitHub (Rust, app, Android, licences, secrets).
+one computer); Play and F-Droid builds; CI on GitHub (Rust, app, licences, secrets; Android builds in the private cloud check).
 
 ## Suggested order for the next agent
-1. **Hosting kit** (A4): it unlocks the real servers the owner is about to rent.
-2. **Child-safety reporting automation** (A1): required before open sign-up; the longest legal
-   lead time.
-3. **Website and F-Droid** (A6, A5): small, and both are needed before the stores.
-4. **Legal-driven features** (A2), then **federation, the rest** (A3).
+Done since 2026-12-01: the hosting kit, automatic child-safety reporting (off until the operator
+registers), storage nodes (off), and deleting again after a restore. Next:
+1. **What the owner has answered:** fill the policy blanks (`docs/publishing/QUESTIONNAIRE.md`).
+2. **The website notice form** (A2): the website cannot go online without it. It is a new public,
+   anonymous way in, so design it first (limits, abuse, what a notice may do) and have it reviewed.
+3. **The rest of A2** (notices and appeals).
+4. **A real trial** of the server kit on a rented server, then of storage nodes with a real
+   recovery (`docs/plan-federation.md`). Both need the owner.
 5. Extras (A7 to A10) only after the owner has launched a small invite-only test.
 
 ## A. Can be built now, with no outside decision
@@ -35,13 +38,15 @@ Each item says where to start and what "done" means.
      reports; cases from the website notice form; a push to the operator when a case fails; the
      UK report; the kinds not yet gathered (club, event, route, message as revealed); the lawyer's
      points in ADR 0034.
-2. **Legal-driven features.** Built already: "Download what the server holds" (Settings), the health
-   backup consent, the one-time heart-rate note, appeal while suspended. Left: a web form for
-   takedown notices that acts automatically (the website's Report page must not go online without
-   it); an email address screen, or remove email from the policies; notices that name the rule and
-   cover the owner's own hides; sweeping expired rate-limit entries; a list of recent account
-   deletions that a restore re-applies; trimming old reports and the moderation log; a notice the
-   operator can show all members. New screens need mock-ups the owner approves first.
+2. **Legal-driven features.** Built: "Download what the server holds", the health backup consent,
+   the one-time heart-rate note, appeal while suspended (in the app), trimming old reports and the
+   moderation log, dropping internet addresses on time, deleting again after a restore, outcomes
+   told to reporters in the app, and the rule named when a post is hidden. Each `[NEEDS CODE]`
+   note on the pages says what is still missing (checked against the code 2026-12-03): the website
+   notice form with its automatic handling, counter-notices and the repeat-infringer rule; notices
+   when an item is only blurred or the operator acts by command; an appeal from the web form (a
+   blur has no appeal at all); an email address screen, or remove email from the policies. Also: a
+   notice the operator can show all members. New screens need mock-ups the owner approves first.
 3. **Federation, the rest.** The owner's direction (2026-12-02): anyone can host, files spread
    across servers, no data lost when one goes down. **Storage nodes first:** design
    `docs/adr/0035-storage-nodes-anyone-can-run.md`, build order `docs/plan-federation.md`
@@ -63,10 +68,10 @@ Each item says where to start and what "done" means.
    run, a prebuilt server image from CI (so a server need not compile for 20 to 40 minutes), and
    the node approval tooling (signed public list). Starting points: `deploy/vps/RUNBOOK.md`,
    `docs/host-guide.md`, `docs/plan-going-public.md` section 10.
-5. **F-Droid.** Tag `v1.0.0`, check the recipe (`docs/fdroid/`) with `fdroidserver` in CI, and
-   check that two builds of the same commit are identical.
-6. **Website.** `site/` builds from the app's policy files; make it deployable to Cloudflare
-   Pages and add the pages the stores ask for.
+5. **F-Droid.** The recipe passes F-Droid's own lint in CI. Left: tag `v1.0.0` (a release: ask the
+   owner), check that two builds of the same commit are identical, and open the merge request.
+6. **Website.** Deploy-ready (`site/`, checked in CI). It waits on the domain, the policy blanks and
+   the notice form: do not put it online before the form exists (`docs/publishing/WEBSITE.md`).
 7. **Translations.** The framework (ARB files), English first.
 8. **Extras.** Gear tracking (shoes, bikes, replacement reminders), the yearly recap, training
    plans from open templates. All run on the phone only.

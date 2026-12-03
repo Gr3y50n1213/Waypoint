@@ -26,9 +26,9 @@ posts, comments, messages, clubs, events, routes, segments and challenges.
   it, and a report that is not backed by enough trusted reports does nothing.
 - Depending on how serious it is: the item is blurred or hidden; a warning or strike, which fades
   with time; a pause; or, for the worst cases, the account is closed.
-- You can appeal. The appeal is a second automatic count that uses only the reports of
-  long-standing members. No person decides it. You are told which rule a decision was about.
-  [NEEDS CODE: the code does not yet tell the poster the rule; it names only "the community rules".]
+- You can appeal a decision that hid something of yours. The appeal is a second automatic count that uses only the reports of
+  long-standing members. No person decides it. When something of yours is hidden, you are told which rule it was about.
+ 
   [LAWYER: GDPR article 22 may require a person on request.]
 - Private content is never read by anyone you did not send it to. A report reveals only the
   reported item, sent by the person who received it.

@@ -83,7 +83,13 @@ pub(crate) fn backup_into(config: &Config, dest: &Path) -> Result<Vec<PathBuf>, 
     conn.execute("VACUUM INTO ?1", [target.to_string_lossy()])
         .map_err(|e| format!("snapshot failed: {e}"))?;
     let mut written = vec![target];
-    for name in [SECRET_FILE, SERVER_KEY_FILE, NAME_KEY_FILE] {
+    // The list of deleted accounts goes with every backup (deletions.rs).
+    for name in [
+        SECRET_FILE,
+        SERVER_KEY_FILE,
+        NAME_KEY_FILE,
+        crate::deletions::FILE,
+    ] {
         let from = config.data_dir.join(name);
         if from.exists() {
             let to = dest.join(name);
@@ -240,6 +246,10 @@ pub fn restore(config: &Config, from: &Path) -> Result<(), String> {
             ));
         }
     }
+    // Accounts deleted since this backup was taken are deleted again when the server next opens
+    // the database: what this folder already knows of them, and what the backup carries.
+    // Done first: if it fails, nothing has been restored and the command can simply be run again.
+    crate::deletions::carry_over(from, &config.data_dir)?;
     for name in [DB_FILE, SECRET_FILE, SERVER_KEY_FILE, NAME_KEY_FILE] {
         let src = from.join(name);
         if src.exists() {
