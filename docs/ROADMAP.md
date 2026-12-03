@@ -22,7 +22,8 @@ registers), storage nodes (off), and deleting again after a restore. Next:
    anonymous way in, so design it first (limits, abuse, what a notice may do) and have it reviewed.
 3. **The rest of A2** (notices and appeals).
 4. **A real trial** of the server kit on a rented server, then of storage nodes with a real
-   recovery (`docs/plan-federation.md`). Both need the owner.
+   recovery (`docs/plan-federation.md`). Both are rehearsed on throwaway cloud machines
+   (2026-12-03); the real ones need the owner.
 5. Extras (A7 to A10) only after the owner has launched a small invite-only test.
 
 ## A. Can be built now, with no outside decision
@@ -50,7 +51,7 @@ Each item says where to start and what "done" means.
 3. **Federation, the rest.** The owner's direction (2026-12-02): anyone can host, files spread
    across servers, no data lost when one goes down. **Storage nodes first:** design
    `docs/adr/0035-storage-nodes-anyone-can-run.md`, build order `docs/plan-federation.md`
-   (version 1 is built: locked server backups on nodes and recovery from them; off unless switched on; a trial with real nodes is not done). The cluster, ledger and signed data are built
+   (version 1 is built: locked server backups on nodes and recovery from them; off unless switched on; rehearsed on one cloud machine, not yet on separate real computers). The cluster, ledger and signed data are built
    and tested on one computer (`docs/plan-d3.md`, `docs/plan-d2.md`, `docs/design-collective.md`). **Today phones get
    nothing from a second node:** the app knows one address and pins one node's key; the signed node
    list (`core/src/nodes.rs`) is built and tested but not used by the server or the app; witness

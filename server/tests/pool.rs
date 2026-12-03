@@ -460,3 +460,36 @@ async fn a_restore_gives_no_orders_until_the_operator_resumes() {
         "orders go out again, none were lost"
     );
 }
+
+/// Switched off (after a recovery, say, where the setting was not put back) with nodes still in it,
+/// nothing new is kept: the health check must not call that well.
+#[tokio::test]
+async fn a_pool_switched_off_with_nodes_still_in_it_is_flagged() {
+    let key = waypoint_server::offsite::new_key().unwrap();
+    let s = Server::new("pool-off");
+    let mut config = waypoint_server::Config::for_tests(s.dir.clone());
+    config.offsite_key = Some(key);
+    let line = || {
+        waypoint_server::ops::doctor(&config)
+            .into_iter()
+            .find(|(_, text)| text.starts_with("storage pool"))
+    };
+    assert_eq!(line(), None, "never used: nothing to say");
+    // A node still waiting counts too: after a recovery from a copy made before it was approved,
+    // that is what every node looks like.
+    let n = node(1);
+    let a = id_of(&n);
+    s.state
+        .with_db(|db| store::ask(db, n.public().as_bytes(), "operator 1", 50 << 30, NOW).unwrap());
+    let (well, text) = line().expect("said once a node has asked");
+    assert!(!well, "{text}");
+    assert!(text.contains("WAYPOINT_POOL=on"), "{text}");
+    s.state
+        .with_db(|db| assert!(store::approve(db, &a, None, NOW).unwrap()));
+    let (well, text) = line().expect("said once nodes are in it");
+    assert!(!well, "{text}");
+    s.state
+        .with_db(|db| assert!(store::block(db, &a, NOW).unwrap()));
+    let (well, text) = line().expect("a blocked node is still listed");
+    assert!(well, "nothing is kept there any more: {text}");
+}

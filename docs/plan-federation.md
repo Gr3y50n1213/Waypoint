@@ -25,8 +25,8 @@ contract). This file is where the work stands and what comes next.
 | Tests | `server/tests/{pool,pool_flow}.rs` |
 
 ## Still to do before it is turned on for real people
-- A trial with real nodes, including a real recovery (the owner's PC plus at least one other
-  machine, then a rented server).
+- A trial on separate real computers, including a real recovery (the owner's PC plus at least one
+  other machine, then a rented server). Rehearsed on one cloud machine (State, 2026-12-03).
 - A line in `what-the-server-sees.md` and the privacy policy; terms for hosts; a legal look.
 - A reminder in `doctor` that the backup key must be written down away from the server.
 
@@ -53,3 +53,10 @@ contract). This file is where the work stands and what comes next.
   and the same look found that a server switched off for a week would have ordered its good copies
   deleted. Copies are now ordered by a number that only goes up, and nothing is given up until the
   server has been up an hour.
+- 2026-12-03: tried as separate programs on one throwaway cloud machine
+  (`deploy/storage/pool-test.sh`, the cloud check's `pool` job): a server and three nodes, the
+  server and one node destroyed, the backup returned by the other two with only the key, the same
+  node key, secrets and database, and a new complete copy on the two left. The first run showed that
+  following the guide left the recovered pool off while `doctor` said ok, and nodes approved after
+  the day's copy came back as waiting. `doctor` and `pool resume` now say so, and the guide asks
+  for `WAYPOINT_POOL=on` before the recovery.

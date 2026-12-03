@@ -74,6 +74,15 @@ fn recover_command(config: &Config, args: &[String]) -> i32 {
     }
 }
 
+/// What `pool resume` says once the recovery mark is gone.
+fn resumed(pool_on: bool) -> &'static str {
+    if pool_on {
+        "recovery ended: check the list above (block any node that should be, approve any that is waiting again); orders go out again"
+    } else {
+        "recovery ended, but the pool is OFF: set WAYPOINT_POOL=on and restart the server, or nothing is kept"
+    }
+}
+
 pub fn command(config: &Config, args: &[String]) -> i32 {
     if args.first().is_some_and(|a| a == "recover") {
         return recover_command(config, args);
@@ -155,7 +164,7 @@ pub fn command(config: &Config, args: &[String]) -> i32 {
                 }
             });
             store::end_recovery(&config.data_dir)
-                .map(|()| println!("recovery ended: check the list above (block any node that should be); orders go out again"))
+                .map(|()| println!("{}", resumed(config.pool)))
                 .map_err(|e| e.to_string())
         }
         _ => {
@@ -175,6 +184,13 @@ pub fn command(config: &Config, args: &[String]) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn resume_does_not_promise_orders_while_the_pool_is_off() {
+        assert!(super::resumed(true).contains("orders go out again"));
+        assert!(!super::resumed(false).contains("orders go out"));
+        assert!(super::resumed(false).contains("WAYPOINT_POOL=on"));
+    }
 
     #[test]
     fn a_node_id_is_read_exactly_as_printed() {

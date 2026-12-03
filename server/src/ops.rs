@@ -283,7 +283,8 @@ pub fn restore(config: &Config, from: &Path) -> Result<(), String> {
 }
 
 /// The doctor's line on the storage pool: bad when it is on and the newest complete copy made with
-/// the present key is more than two days old.
+/// the present key is more than two days old, and when it is off while nodes are in it or asking
+/// (as after a recovery that did not put the setting back: nothing new is being kept).
 fn pool_line(config: &Config, db: &crate::db::Db) -> (bool, String) {
     let now = crate::now_ms() as i64;
     let present = crate::pool::work::backup_key(config).map(|k| crate::pool::work::key_id(&k));
@@ -301,16 +302,22 @@ fn pool_line(config: &Config, db: &crate::db::Db) -> (bool, String) {
     let fresh = h
         .newest_complete
         .is_some_and(|made| (0..=2).contains(&(day(now) - day(made))));
+    let idle = !config.pool && h.approved + h.waiting > 0;
     (
-        !config.pool || fresh,
+        if config.pool { fresh } else { !idle },
         format!(
-            "storage pool ({}): {} approved nodes, {} waiting; {} complete copies of the server, newest {}",
+            "storage pool ({}): {} approved nodes, {} waiting; {} complete copies of the server, newest {}{}",
             if config.pool { "on" } else { "off" },
             h.approved,
             h.waiting,
             h.complete,
             h.newest_complete
-                .map_or_else(|| "none yet".to_string(), crate::pool::work::when)
+                .map_or_else(|| "none yet".to_string(), crate::pool::work::when),
+            if idle {
+                "; no new copies are made until WAYPOINT_POOL=on is set (or block the nodes)"
+            } else {
+                ""
+            }
         ),
     )
 }

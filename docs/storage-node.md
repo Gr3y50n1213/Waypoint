@@ -75,7 +75,8 @@ computers, which your privacy notice has to say.
   that counts when parts are placed.
 - `waypoint-server pool block <id>`: its parts stop counting at once, are placed elsewhere, and it
   is told to delete what it has. `pool forget <id>` then removes it from the list.
-- `waypoint-server doctor` says how many complete copies there are and how new the newest is.
+- `waypoint-server doctor` says how many complete copies there are and how new the newest is, and
+  warns when the pool is off while approved nodes are still in it.
 
 A node loses a part (and it is placed again) when it fails a check, asks for it more than three
 times, leaves a check unanswered three times, has not fetched and passed the first check within two
@@ -84,8 +85,9 @@ been running for an hour, so switching it off for a holiday does not cost you yo
 
 ## The server is lost: get it back
 You need: the backup key, and the same address (domain) pointing at the new computer.
-1. Install Waypoint on the new computer, but **do not start it**. Put `WAYPOINT_OFFSITE_KEY` in
-   `deploy/.env`, and set up the same tunnel or front proxy as before.
+1. Install Waypoint on the new computer, but **do not start it**. Put `WAYPOINT_OFFSITE_KEY` and
+   `WAYPOINT_POOL=on` in `deploy/.env` (without the second, no new copies are made after the
+   recovery), and set up the same tunnel or front proxy as before.
 2. Collect the backup from the nodes (this takes at least 15 minutes, while they find the new
    computer):
    `docker compose -f deploy/docker-compose.yml run --rm --service-ports waypoint pool recover /data/recovered`
@@ -103,7 +105,8 @@ it was lost if copies were being made and nodes were online, older if not (`doct
 newest complete copy, so look at it now and then). Changes after that are gone from the server;
 people's phones still have their own activities.
 
-Nodes that joined after that copy was made ask to join again; approve them as before.
+A node that joined, or was approved, after that copy was made is waiting again after the recovery
+(`pool list` shows it): approve it as before. This is usual in a pool only a day old.
 
 ## After restoring an ordinary backup
 No orders at all go out until `waypoint-server pool resume`. Run `pool list` first: a node blocked
