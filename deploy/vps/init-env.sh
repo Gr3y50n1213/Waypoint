@@ -53,4 +53,4 @@ set_key WAYPOINT_BACKUP_DIR /var/backups/waypoint
 chmod 600 "$env_file"
 
 echo "Wrote $env_file (readable by you only). Registration is by invite code."
-echo "Next: start the node (RUNBOOK.md step 6)."
+echo "Next: start the node (RUNBOOK.md step 7)."

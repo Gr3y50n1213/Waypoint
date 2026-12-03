@@ -37,6 +37,8 @@ run git merge --ff-only origin/main
 
 echo "4. Rebuild and restart (the build takes a while; the old node keeps running until it is done)"
 run "$dc" up -d --build
+# The web front reads its settings file only when it starts, and an update can change that file.
+run "$dc" up -d --force-recreate --no-deps caddy
 
 if [ "$dry" = 1 ]; then echo "(dry run: nothing changed)"; exit 0; fi
 

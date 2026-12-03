@@ -176,19 +176,45 @@ check fails it prints how to go back.
 
 ## Restoring on a new server (the server is lost)
 1. Do steps 1 to 6 on a new server (the same domain name can point to it once the old one is gone).
-2. Get the newest backup: from the off-site storage (`waypoint-server offsite list`, then
-   `offsite fetch <name> <folder>`, needing the backup key you wrote down), or from a copy you
-   kept.
-3. Put the backup in the data volume **before** the first start:
+   Then build the program **without starting it**, and make an empty folder for the backup that the
+   server's own user can use:
    ```
-   deploy/vps/dc.sh run --rm -v <folder>:/restore:ro waypoint restore /restore
+   cd /opt/waypoint
+   deploy/vps/dc.sh build
+   sudo install -d -o 10001 -g 10001 -m 700 /home/waypoint/restore
    ```
-   Then `deploy/vps/dc.sh up -d --build` and `deploy/vps/wp.sh doctor`. The server keeps its own
-   key and everyone's logins, because both come from the backup. Accounts deleted after the
-   backup was made are deleted again at that first start, as far as the backup knows of them (the
-   backup service notes them every hour; an off-site copy knows what was known when it was sent).
+2. Put the newest backup in that folder, one of two ways.
+   - **From off-site storage:** make `deploy/secrets/offsite.env` again (same bucket, and the
+     **backup key** you wrote down), then:
+     ```
+     tool="deploy/vps/dc.sh run --rm --no-deps --entrypoint waypoint-server"
+     $tool backup offsite list
+     $tool -v /home/waypoint/restore:/restore backup offsite fetch <the newest name> /restore
+     ```
+   - **From a copy you kept:** copy it to the server, then
+     ```
+     sudo cp <the folder you copied>/* /home/waypoint/restore/
+     sudo chown -R 10001:10001 /home/waypoint/restore
+     ```
+3. Put it in the data volume **before** the first start, then start and check:
+   ```
+   deploy/vps/dc.sh run --rm --no-deps -v /home/waypoint/restore:/restore:ro waypoint restore /restore
+   deploy/vps/dc.sh up -d --build
+   deploy/vps/wp.sh doctor
+   ```
+4. Delete the folder, which holds the server's secrets: `sudo rm -rf /home/waypoint/restore`.
+
+The server keeps its own key and everyone's logins, because both come from the backup. Accounts
+deleted after the backup was made are deleted again at that first start, as far as the backup knows
+of them (the backup service notes them every hour; an off-site copy knows what was known when it
+was sent).
 
 ## When something is wrong
+- **The app gets errors but `doctor` is fine:** the web front keeps no line about failed requests
+  (it would hold visitors' addresses). To look into it, remove the `log` block in
+  `deploy/Caddyfile`, run `deploy/vps/dc.sh up -d --force-recreate caddy`, then
+  `deploy/vps/dc.sh logs caddy`. Afterwards undo it: `git checkout deploy/Caddyfile`, then the
+  same recreate command, which also throws away the lines written meanwhile.
 - **A step does not look right:** stop, copy the exact output, and ask. Guessing on a server that
   holds other people's accounts costs more than a question.
 - **Locked out of SSH:** use the provider's web console; do not enable passwords. Check
@@ -203,6 +229,7 @@ check fails it prints how to go back.
 ## What this setup does and does not do
 - Does: key-only sign-in, a firewall with three ports, automatic security updates, a node with
   its own HTTPS and no company in front, daily backups, a way to prove them, a health check.
+  Neither the web front nor the firewall writes down who visits.
 - Does not: protect against someone with the provider's account (use two-factor sign-in there), watch
   the logs for you (the node writes none of the requests, by design), or replace a legal review of
   who runs the service (`docs/ROADMAP.md`, section B).

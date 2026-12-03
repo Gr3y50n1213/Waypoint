@@ -77,6 +77,7 @@ sshd -T 2>/dev/null | grep -qx 'passwordauthentication no' && ok "password sign-
 sshd -T 2>/dev/null | grep -qx 'permitrootlogin no' && ok "root sign-in is off" || bad "root sign-in is on"
 status=$(ufw status verbose)
 echo "$status" | grep -q 'Default: deny (incoming)' && ok "incoming is denied by default" || bad "incoming is not denied"
+echo "$status" | grep -qx 'Logging: off' && ok "the firewall writes down no addresses" || bad "the firewall keeps a log"
 for port in 22/tcp 80/tcp 443/tcp 443/udp; do
   echo "$status" | grep -q "^$port .*ALLOW IN" && ok "$port is allowed" || bad "$port is not allowed"
 done

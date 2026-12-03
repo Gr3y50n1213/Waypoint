@@ -58,16 +58,15 @@ Each item says where to start and what "done" means.
    witness signatures; (b) attack tests across several server containers (D6) and a real run;
    (c) outside operators holding only public data; (d) placement, before any outside operator holds
    private data (`design-collective.md` section 10).
-4. **Hosting kit.** Built 2026-12-02 in `deploy/vps/` (start with its `RUNBOOK.md`): a cloud-init
-   file, a settings script, helper and update scripts, a restore drill and an uptime check, with a
-   self-check (`check-kit.sh`, run by CI). The restore drill, settings script, uptime check and
-   restore command were tested on this computer against a real backup, and the real first-boot file
-   passed its 26 checks on a throwaway Ubuntu 24.04 machine in the cloud (`boot-test.sh`). Not yet
-   tried: building and starting the node and getting its certificate on a rented server, so the
-   first real run is still the real test. Left: that first
-   run, a prebuilt server image from CI (so a server need not compile for 20 to 40 minutes), and
-   the node approval tooling (signed public list). Starting points: `deploy/vps/RUNBOOK.md`,
-   `docs/host-guide.md`, `docs/plan-going-public.md` section 10.
+4. **Hosting kit.** Built in `deploy/vps/` (start with its `RUNBOOK.md`): a cloud-init file, a
+   settings script, helper and update scripts, a restore drill and an uptime check. CI checks the
+   files (`check-kit.sh`); the private cloud check also runs the first-boot file on a throwaway
+   Ubuntu 24.04 machine (`boot-test.sh`) and then builds, starts, backs up, updates and restores a
+   whole node there (`node-test.sh`, from 2026-12-03). **Not tried:** a rented server with a real
+   name and a public certificate, and a real off-site storage company (a stand-in is used). Left:
+   that first run, a prebuilt server image from CI (so a server need not compile for 15 to 40
+   minutes), and the node approval tooling (signed public list). Starting points:
+   `deploy/vps/RUNBOOK.md`, `docs/host-guide.md`, `docs/plan-going-public.md` section 10.
 5. **F-Droid.** The recipe passes F-Droid's own lint in CI. Left: tag `v1.0.0` (a release: ask the
    owner), check that two builds of the same commit are identical, and open the merge request.
 6. **Website.** Deploy-ready (`site/`, checked in CI). It waits on the domain, the policy blanks and

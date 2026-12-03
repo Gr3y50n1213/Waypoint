@@ -102,6 +102,9 @@ write_files:
       ufw allow 80/tcp
       ufw allow 443/tcp
       ufw allow 443/udp
+      # No firewall log: it would write down visitors' addresses (late packets of closed
+      # connections are logged as blocked).
+      ufw logging off
       ufw --force enable
 
       # Two gigabytes of swap, so the first build does not run out of memory on a small server.

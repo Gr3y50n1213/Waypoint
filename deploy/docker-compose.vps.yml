@@ -7,6 +7,10 @@
 # Caddy gets and renews the certificate for WAYPOINT_DOMAIN by itself (ports 80 and 443 must be
 # open on the server's firewall) and passes each request to the node, with the client's address
 # in X-Real-IP for the rate limits. Neither Caddy nor the node writes down requests or addresses.
+#
+# Caddy uses the server's own network (network_mode: host), not Docker's: behind Docker's port
+# forwarding every IPv6 visitor arrives with the same internal address, so the limits would count
+# all of them as one person. It also puts ports 80 and 443 under the server's firewall. Linux only.
 
 services:
   waypoint:
@@ -20,10 +24,8 @@ services:
     restart: unless-stopped
     environment:
       WAYPOINT_DOMAIN: ${WAYPOINT_DOMAIN}
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+    # Listens on 80 and 443 itself, and reaches the node on 127.0.0.1:8787 (docker-compose.yml).
+    network_mode: host
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data

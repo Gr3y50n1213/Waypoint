@@ -1,12 +1,18 @@
 # The node's own HTTPS front (docker-compose.vps.yml). No access log: Caddy writes none unless
-# told to, and none is configured here, so requests and addresses are never written down.
+# told to, and none is configured here. It would still write down the visitor's address and the
+# path asked for with every error (a request while the node restarts, a phone that gives up half
+# way), so those two kinds of line are left out. Certificate and start-up messages stay. To look
+# into a fault, remove the "log" block for a short while and put it back.
 {
 	admin off
+	log default {
+		exclude http.log.error http.handlers.reverse_proxy
+	}
 }
 
 {$WAYPOINT_DOMAIN} {
 	encode zstd gzip
-	reverse_proxy waypoint:8787 {
+	reverse_proxy 127.0.0.1:8787 {
 		# The client's address for the node's rate limits, set here so a client cannot fake it,
 		# and any Cloudflare header a client sends is dropped.
 		header_up X-Real-IP {remote_host}

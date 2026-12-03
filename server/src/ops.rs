@@ -225,16 +225,28 @@ fn note_backup(config: &Config, folder: &str, error: Option<&String>) {
     }
 }
 
+/// Whether a file a backup must hold can be used, from what looking for it `found`. A backup the
+/// server's user may not read is said to be just that, so nobody throws a good one away as broken.
+fn backup_file(from: &Path, name: &str, found: std::io::Result<bool>) -> Result<(), String> {
+    match found {
+        Ok(true) => Ok(()),
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!(
+            "cannot read {} ({e}); the user the server runs as must be able to read the folder",
+            from.display()
+        )),
+        _ => Err(format!(
+            "{} has no {name}; this is not a Waypoint backup",
+            from.display()
+        )),
+    }
+}
+
 /// Puts a backup folder back into an empty data folder. Refuses to overwrite anything: stop the
 /// server and move the old data aside first.
 pub fn restore(config: &Config, from: &Path) -> Result<(), String> {
     for name in [DB_FILE, SECRET_FILE] {
-        if !from.join(name).is_file() {
-            return Err(format!(
-                "{} has no {name}; this is not a Waypoint backup",
-                from.display()
-            ));
-        }
+        let found = std::fs::metadata(from.join(name)).map(|m| m.is_file());
+        backup_file(from, name, found)?;
     }
     std::fs::create_dir_all(&config.data_dir)
         .map_err(|e| format!("cannot create the data folder: {e}"))?;
@@ -577,6 +589,21 @@ mod tests {
         let root = std::env::temp_dir().join(format!("waypoint-ops-{}-{tag}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         Config::for_tests(root.join("data"))
+    }
+
+    #[test]
+    fn a_backup_that_may_not_be_read_is_not_called_broken() {
+        let from = Path::new("restore-from");
+        let denied = Err(std::io::ErrorKind::PermissionDenied.into());
+        let said = backup_file(from, DB_FILE, denied).unwrap_err();
+        assert!(said.contains("cannot read restore-from"), "{said}");
+        assert!(!said.contains("not a Waypoint backup"), "{said}");
+        let missing = Err(std::io::ErrorKind::NotFound.into());
+        for found in [missing, Ok(false)] {
+            let said = backup_file(from, DB_FILE, found).unwrap_err();
+            assert!(said.contains("not a Waypoint backup"), "{said}");
+        }
+        assert!(backup_file(from, DB_FILE, Ok(true)).is_ok());
     }
 
     #[test]
