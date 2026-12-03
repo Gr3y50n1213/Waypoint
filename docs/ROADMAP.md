@@ -18,8 +18,10 @@ one computer); Play and F-Droid builds; CI on GitHub (Rust, app, licences, secre
 Done since 2026-12-01: the hosting kit, automatic child-safety reporting (off until the operator
 registers), storage nodes (off), and deleting again after a restore. Next:
 1. **What the owner has answered:** fill the policy blanks (`docs/publishing/QUESTIONNAIRE.md`).
-2. **The website notice form** (A2): the website cannot go online without it. It is a new public,
-   anonymous way in, so design it first (limits, abuse, what a notice may do) and have it reviewed.
+2. **The website notice form** (A2): the website cannot go online without it. The design is
+   `docs/adr/0036-notice-form.md` (reviewed once, decisions made 2026-12-03; nothing built). Build
+   it in the ADR's order. Also before the Play release: the optional email screen in the app
+   (mock-ups first), so an account can be deleted without the app.
 3. **The rest of A2** (notices and appeals).
 4. **A real trial** of the server kit on a rented server, then of storage nodes with a real
    recovery (`docs/plan-federation.md`). Both are rehearsed on throwaway cloud machines

@@ -48,15 +48,9 @@ class CommunityRulesPage extends StatelessWidget {
   }
 }
 
-/// The youngest age that may use Waypoint where the phone's region is: 13, or the age a
-/// country's law sets for agreeing to an online service on your own (GDPR article 8 and the
-/// national laws that set it; the countries not listed use 13).
-int minimumAgeFor(String? countryCode) => switch (countryCode?.toUpperCase()) {
-  'DE' || 'NL' || 'IE' || 'LU' || 'SK' || 'HR' || 'HU' || 'PL' || 'RO' || 'LI' => 16,
-  'FR' || 'CZ' || 'GR' || 'SI' => 15,
-  'AT' || 'BG' || 'CY' || 'IT' || 'LT' || 'ES' => 14,
-  _ => 13,
-};
+/// The youngest age that may use Waypoint, everywhere: adults only (chosen 2026-12-03; the
+/// terms and privacy policy say the same).
+const minimumAge = 18;
 
 /// Whether someone born in [year] is surely [minimum] or older on [today]. Only the year is
 /// asked, so a birthday later in the year is assumed not to have come yet: someone who turns

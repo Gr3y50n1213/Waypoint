@@ -2,7 +2,6 @@ import 'erase_phone.dart';
 
 import 'dart:async';
 import 'dart:math';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -163,9 +162,6 @@ class _SignInPageState extends State<SignInPage> {
   String? _ageError;
   bool _tooYoung = false;
 
-  /// The age needed where this phone is set to be (community_rules.dart).
-  int get _minimumAge => minimumAgeFor(PlatformDispatcher.instance.locale.countryCode);
-
   /// Shown once the phone and the server both take passkeys; [_viaPasskey] while one is used.
   bool _passkeys = false;
   bool _viaPasskey = false;
@@ -272,10 +268,10 @@ class _SignInPageState extends State<SignInPage> {
         return setState(() => _passError = _strengthWord(1));
       }
       final year = _birthYear;
-      if (year == null || !oldEnough(year, DateTime.now(), _minimumAge)) {
+      if (year == null || !oldEnough(year, DateTime.now(), minimumAge)) {
         return setState(() {
           _tooYoung = true;
-          _ageError = 'Waypoint is for people $_minimumAge and older. You cannot make an account yet.';
+          _ageError = 'Waypoint is for people $minimumAge and older. You cannot make an account yet.';
         });
       }
     }
@@ -443,7 +439,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
               const SizedBox(height: Sp.xs),
               Text(
-                _ageError ?? 'Checked on this phone only, and never sent or kept. Waypoint is for people 13 and older, or 16 where the law asks it.',
+                _ageError ?? 'Checked on this phone only, and never sent or kept. Waypoint is for people $minimumAge and older.',
                 style: t.textTheme.bodySmall?.copyWith(
                   color: _ageError == null ? c.inkMuted : t.colorScheme.error,
                 ),

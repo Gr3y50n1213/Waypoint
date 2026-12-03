@@ -2,13 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:waypoint_app/community_rules.dart';
 
 void main() {
-  test('the age needed follows the phone region, 13 where no law asks more', () {
-    expect(minimumAgeFor('US'), 13);
-    expect(minimumAgeFor(null), 13);
-    expect(minimumAgeFor('de'), 16);
-    expect(minimumAgeFor('FR'), 15);
-    expect(minimumAgeFor('IT'), 14);
-    expect(minimumAgeFor('GB'), 13);
+  test('Waypoint is for adults', () {
+    expect(minimumAge, 18);
   });
 
   test('only the year is known, so a birthday later this year has not come yet', () {

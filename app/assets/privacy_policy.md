@@ -9,8 +9,6 @@ Waypoint records your workouts on your phone. This page says what Waypoint keeps
 - Waypoint is run by [OWNER: the operator's full legal name, a person or a company], [OWNER: postal address for legal notices], [OWNER: company registration number, if a company].
 - In data protection law (the EU and UK GDPR), the operator is the "controller" of the personal data the Waypoint servers hold.
 - Contact for anything in this policy: waypoint@example.org [OWNER: confirm this is the address for privacy requests, or give another].
-- Representative in the European Union: [OWNER: name and address of the EU representative under GDPR article 27, or delete this line if the operator is in the EU].
-- Representative in the United Kingdom: [OWNER: name and address of the UK representative, or delete this line if the operator is in the UK].
 - Waypoint has no data protection officer, because the law does not require one for a service of this size. [LAWYER: confirm no DPO is needed, given that health data is handled but the server cannot read most of it.]
 
 ## The short version
@@ -126,7 +124,7 @@ Giving data is up to you. You need a username and password to make an account; w
 - Notifications: the newest 1,000 for each account.
 - Internet addresses: in memory only, at most one day, as above.
 - Reports, warnings ("strikes"), appeals and the moderation log: see "Reports, moderation and automatic checks".
-- Server backups: a daily copy is kept for 14 days on the server computer, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. If a backup has to be restored, accounts deleted since it was made are deleted again; for this the server keeps their random account numbers, and nothing else about them, for 32 days. [OWNER: confirm whether off-site backups are switched on; if not, say 14 days.]
+- Server backups: a daily copy is kept for 14 days on the server computer, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. If a backup has to be restored, accounts deleted since it was made are deleted again; for this the server keeps their random account numbers, and nothing else about them, for 32 days. [OWNER: switch off-site backups on before publishing; this text assumes they are.]
 - The ledger: a public record of account changes, so no server can quietly swap someone's keys. For each account it holds a random account number, its public keys, a scrambled stand-in for the username (never the username itself) and the day of each change. It is kept after you delete your account, because a record that could be edited would prove nothing. Deleting adds a "deleted" line and frees your username.
 - Signed decisions to hide or show a public item: kept, so no server can quietly undo one. They name the item, not a person.
 
@@ -134,7 +132,7 @@ Giving data is up to you. You need a username and password to make an account; w
 
 We do not sell or share your data. A few companies handle it for us, under terms that let them use it only to provide their service ("processors"). [OWNER: confirm each one, and that its data processing terms are accepted.]
 
-- Cloudflare: carries every connection between your phone and the Waypoint server. [OWNER: say whether Cloudflare also hosts this website.] It sees what the server sees, and nothing more: it cannot read what is locked.
+- Cloudflare: carries every connection between your phone and the Waypoint server. It sees what the server sees, and nothing more: it cannot read what is locked. It also hosts this website, and sees the internet addresses of its visitors.
 - Google, through Firebase Cloud Messaging: only for the Google Play version, and only if you get instant notifications through Google. It receives the push token and the wake-up, nothing else.
 - [OWNER: the off-site backup storage, for example Cloudflare R2, and the country it is in; or delete this line]: holds the daily backup, locked with a key it does not have.
 - [OWNER: the email provider, if email confirmation is switched on; or delete this line]: sends the code that confirms your email address.
@@ -189,9 +187,9 @@ How to use them:
 
 ## Children
 
-- Waypoint is not for children under 13. Where the law of the country your phone is set to asks for an older age to agree to an online service on your own (14, 15 or 16 in some European countries), that age applies. [OWNER: confirm these minimum ages, or choose 18 and over.]
+- Waypoint is only for people aged 18 and over. For now it is offered only in the United States, by invitation.
 - At sign-up, the app asks for your year of birth and checks it on the phone only. The year is not sent or kept.
-- If we learn that an account belongs to a child under the minimum age, we delete it and its data. If you think a child is using Waypoint, write to the contact address.
+- If we learn that an account belongs to someone under 18, we delete it and its data. If you think someone under 18 is using Waypoint, write to the contact address.
 
 ## For people in California and other US states
 

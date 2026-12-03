@@ -63,3 +63,12 @@ Reading: both are young, single-maintainer and still changing their APIs. `m3e_c
 Own wrappers: full control, no supply-chain risk, no surprise breaking changes, and the same wrapper layer is needed anyway. Cost: more work, and on iOS our own Swift cannot be compiled or seen without a Mac build service, so iteration there is slow.
 
 Recommendation: Android, build our own Expressive wrappers on `material_ui` and use `m3e_core` only as a reference, switching to the official package when it ships. iOS, defer until there is a Mac build service; then trial `cupertino_native_ui` behind our wrappers on a small screen to see whether its per-page engine limit is acceptable, and fall back to our own thin Swift layer if it is not.
+
+## Re-checked 2026-12-03 (before a wording change on the sign-up screen; no package added)
+- `material_ui` is at 1.12.0 on pub.dev; its changelog now adds Material 3 Expressive support in
+  pieces (for example 1.11.0, "Adds Material 3 Expressive support and selectable states for
+  ElevatedButton"). It does not announce the full set. The app asks for `^1.9.0`.
+- `cupertino_ui` is at 1.1.7; no release note mentions iOS 26 or Liquid Glass.
+- The decision above stands. When the wrappers are next worked on, compare them with what
+  `material_ui` now ships. Sources: https://pub.dev/packages/material_ui/changelog and
+  https://pub.dev/packages/cupertino_ui/changelog

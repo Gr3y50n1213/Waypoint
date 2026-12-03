@@ -230,11 +230,14 @@ void main() {
       await t.pumpAndSettle();
       await typeInto(t, 0, 'maria');
       await typeInto(t, 1, 'long password');
-      // Born this many years ago: thirteen this year at most, so not surely thirteen yet.
-      await beforeJoining(t, year: '${DateTime.now().year - 13}');
+      // Born this many years ago: eighteen this year at most, so not surely eighteen yet.
+      await beforeJoining(t, year: '${DateTime.now().year - 18}');
       await t.tap(find.widgetWithText(FilledButton, 'Create account'));
       await t.pumpAndSettle();
-      expect(find.textContaining('You cannot make an account yet'), findsOneWidget);
+      expect(
+        find.text('Waypoint is for people 18 and older. You cannot make an account yet.'),
+        findsOneWidget,
+      );
       expect(a.log, isEmpty);
       expect(
         t.widget<FilledButton>(find.widgetWithText(FilledButton, 'Create account')).onPressed,
