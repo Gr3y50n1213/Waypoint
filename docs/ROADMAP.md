@@ -45,7 +45,7 @@ Each item says where to start and what "done" means.
 3. **Federation, the rest.** The owner's direction (2026-12-02): anyone can host, files spread
    across servers, no data lost when one goes down. **Storage nodes first:** design
    `docs/adr/0035-storage-nodes-anyone-can-run.md`, build order `docs/plan-federation.md`
-   (P1, the pure logic, is built; P2 to P6 are not). The cluster, ledger and signed data are built
+   (version 1 is built: locked server backups on nodes and recovery from them; off unless switched on; a trial with real nodes is not done). The cluster, ledger and signed data are built
    and tested on one computer (`docs/plan-d3.md`, `docs/plan-d2.md`, `docs/design-collective.md`). **Today phones get
    nothing from a second node:** the app knows one address and pins one node's key; the signed node
    list (`core/src/nodes.rs`) is built and tested but not used by the server or the app; witness

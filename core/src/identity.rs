@@ -94,6 +94,13 @@ impl Identity {
         Ok(Self::from_seed(&seed))
     }
 
+    /// An identity derived from another secret for one purpose (`label`), so that one key a person
+    /// has written down can also sign: the storage pool's recovery identity comes from the backup
+    /// key this way (ADR 0035).
+    pub fn derived(secret: &[u8; SEED_LEN], label: &[u8]) -> Self {
+        Self::from_seed(&derive::<SEED_LEN>(secret, label))
+    }
+
     pub fn from_seed(seed: &[u8; SEED_LEN]) -> Self {
         let x = StaticSecret::from(*derive::<32>(seed, b"waypoint identity x25519 v1"));
         let kem_seed = derive::<64>(seed, b"waypoint identity ml-kem-768 v1");
@@ -329,6 +336,15 @@ pub fn fingerprint_hex(fp: &[u8; FINGERPRINT_LEN]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_derived_identity_depends_on_the_secret_and_the_purpose_only() {
+        let a = Identity::derived(&[3; 32], b"purpose one").public();
+        assert_eq!(a, Identity::derived(&[3; 32], b"purpose one").public());
+        assert_ne!(a, Identity::derived(&[3; 32], b"purpose two").public());
+        assert_ne!(a, Identity::derived(&[4; 32], b"purpose one").public());
+        assert_ne!(a, Identity::from_seed(&[3; 32]).public());
+    }
 
     fn master() -> SecretKey {
         SecretKey::from_bytes([5; 32])

@@ -16,6 +16,7 @@
 //! looks at it. No error text carries content; only a code and a fixed phrase are kept.
 
 use crate::maps::civil;
+use crate::netguard::is_loopback_http;
 use zeroize::Zeroizing;
 
 /// The incident type for child sexual abuse material.
@@ -113,24 +114,6 @@ impl Settings {
             legal_url,
         }))
     }
-}
-
-/// Whether `url` is plain http to this very machine (a test stand-in). The host is read from the
-/// address itself: anything with a user name in it, such as `http://localhost:80@evil.example`,
-/// is refused, so the login cannot go in the clear to another host.
-fn is_loopback_http(url: &str) -> bool {
-    let Some(rest) = url.strip_prefix("http://") else {
-        return false;
-    };
-    let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
-    if authority.contains('@') {
-        return false;
-    }
-    let host = match authority.rsplit_once(':') {
-        Some((h, port)) if !port.is_empty() && port.bytes().all(|b| b.is_ascii_digit()) => h,
-        _ => authority,
-    };
-    host == "127.0.0.1" || host == "localhost"
 }
 
 /// The password is NCMEC's own, not ours to strengthen; only an empty or documentation value is

@@ -175,6 +175,8 @@ pub const NODE_LOCAL: &[&str] = &[
     "photo_work",
     "photo_work_photos",
     "photo_seen",
+    // Storage nodes' request counters and last contact (pool/protocol.rs).
+    "pool_seen",
 ];
 
 /// Drops the change notes on node-local tables that an older node may have set up when it still

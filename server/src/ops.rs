@@ -70,7 +70,7 @@ pub fn backup(config: &Config, dest: &Path) -> Result<Vec<PathBuf>, String> {
     made
 }
 
-fn backup_into(config: &Config, dest: &Path) -> Result<Vec<PathBuf>, String> {
+pub(crate) fn backup_into(config: &Config, dest: &Path) -> Result<Vec<PathBuf>, String> {
     // A partial folder left by a run that was killed is begun again.
     if dest.exists() {
         std::fs::remove_dir_all(dest)
@@ -243,9 +243,67 @@ pub fn restore(config: &Config, from: &Path) -> Result<(), String> {
     for name in [DB_FILE, SECRET_FILE, SERVER_KEY_FILE, NAME_KEY_FILE] {
         let src = from.join(name);
         if src.exists() {
-            std::fs::copy(&src, config.data_dir.join(name))
+            // Owner-only, whatever the source's permissions; read and write rather than copy,
+            // as in backup_into.
+            let bytes = std::fs::read(&src).map_err(|e| format!("cannot read {name}: {e}"))?;
+            crate::write_private(&config.data_dir.join(name), &bytes)
                 .map_err(|e| format!("cannot copy {name}: {e}"))?;
         }
+    }
+    // An older backup does not know about pool copies made since: no drop orders until the
+    // operator says this is the data they meant (ADR 0035).
+    crate::pool::store::start_recovery(&config.data_dir)
+        .map_err(|e| format!("cannot mark the storage pool as recovering: {e}"))?;
+    // Requests from storage nodes captured before the restore must not work again.
+    raise_pool_counters(&config.data_dir.join(DB_FILE))
+        .map_err(|e| format!("cannot protect the storage pool's counters: {e}"))?;
+    Ok(())
+}
+
+/// The doctor's line on the storage pool: bad when it is on and the newest complete copy made with
+/// the present key is more than two days old.
+fn pool_line(config: &Config, db: &crate::db::Db) -> (bool, String) {
+    let now = crate::now_ms() as i64;
+    let present = crate::pool::work::backup_key(config).map(|k| crate::pool::work::key_id(&k));
+    let h = match crate::pool::work::health(db, present.as_deref()) {
+        Ok(h) => h,
+        Err(e) => {
+            return (
+                false,
+                format!("storage pool: its records cannot be read ({e})"),
+            )
+        }
+    };
+    let day = |ms: i64| ms.div_euclid(86_400_000);
+    // A copy dated after today means a clock is or was wrong: that is not "fresh" either.
+    let fresh = h
+        .newest_complete
+        .is_some_and(|made| (0..=2).contains(&(day(now) - day(made))));
+    (
+        !config.pool || fresh,
+        format!(
+            "storage pool ({}): {} approved nodes, {} waiting; {} complete copies of the server, newest {}",
+            if config.pool { "on" } else { "off" },
+            h.approved,
+            h.waiting,
+            h.complete,
+            h.newest_complete
+                .map_or_else(|| "none yet".to_string(), crate::pool::work::when)
+        ),
+    )
+}
+
+/// Raises every storage node's request counter to now (a node's counter is at least the time).
+fn raise_pool_counters(db: &Path) -> rusqlite::Result<()> {
+    let c = Connection::open(db)?;
+    let has: i64 = c.query_row(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'pool_seen'",
+        [],
+        |r| r.get(0),
+    )?;
+    if has > 0 {
+        let now = i64::try_from(crate::now_ms()).unwrap_or(i64::MAX);
+        c.execute("UPDATE pool_seen SET counter = MAX(counter, ?1)", [now])?;
     }
     Ok(())
 }
@@ -311,7 +369,25 @@ pub fn doctor(config: &Config) -> Vec<(bool, String)> {
         dir.join(DB_FILE),
         rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
     ) {
-        out.extend(crate::cybertip_cases::doctor_lines(&crate::db::Db(conn)));
+        let db = crate::db::Db(conn);
+        out.extend(crate::cybertip_cases::doctor_lines(&db));
+        // Said only when the pool is on or was used: otherwise there is nothing to say. On with no
+        // nodes is said too: nothing is kept anywhere then.
+        let nodes = crate::pool::store::nodes(&db).map_or(0, |n| n.len());
+        if config.pool && crate::pool::work::backup_key(config).is_none() {
+            out.push((
+                false,
+                "storage pool: on, but WAYPOINT_OFFSITE_KEY is missing or not usable, so nothing is kept".into(),
+            ));
+        } else if config.pool || nodes > 0 {
+            out.push(pool_line(config, &db));
+        }
+        if nodes > 0 && crate::pool::store::in_recovery(dir) {
+            out.push((
+                false,
+                "the storage pool is in recovery after a restore: nothing is made or deleted until `waypoint-server pool resume`".into(),
+            ));
+        }
     }
     out.push((
         !config.bind.starts_with("0.0.0.0") || config.client_address_header().is_some(),
@@ -362,16 +438,21 @@ fn public_fingerprint(url: &str) -> Result<String, String> {
     })
 }
 
-/// Free space in megabytes on the disk holding [dir] (Linux and macOS, so in Docker too).
+/// Free and total bytes of the disk holding `dir` (Linux and macOS, so in Docker too).
 #[cfg(unix)]
-fn free_space_mb(dir: &Path) -> Option<u64> {
+pub(crate) fn disk_space(dir: &Path) -> Option<(u64, u64)> {
     let st = rustix::fs::statvfs(dir).ok()?;
-    Some(st.f_bavail * st.f_frsize / 1_048_576)
+    Some((st.f_bavail * st.f_frsize, st.f_blocks * st.f_frsize))
 }
 
 #[cfg(not(unix))]
-fn free_space_mb(_dir: &Path) -> Option<u64> {
+pub(crate) fn disk_space(_dir: &Path) -> Option<(u64, u64)> {
     None
+}
+
+/// Free space in megabytes on the disk holding `dir`.
+fn free_space_mb(dir: &Path) -> Option<u64> {
+    disk_space(dir).map(|(free, _)| free / 1_048_576)
 }
 
 /// Counts only: how many accounts, sessions, stored items, and how much space. No names.

@@ -1,8 +1,20 @@
-//! The storage pool (ADR 0035, `docs/plan-federation.md`): extra encrypted copies of people's
-//! backups on storage nodes that others run. Package P1, the pure part with no network or
-//! database: the core's own lock on an item before it leaves (`lock`), checking that a node still
-//! has a copy (`audit`) and choosing who holds the copies (`place`). Nothing here runs by itself.
+//! The storage pool (ADR 0035, `docs/plan-federation.md`): locked copies of the whole server
+//! backup on storage nodes that others run, and getting them back. Off unless `WAYPOINT_POOL=on`.
+//!
+//! The pure logic: a locked part of a backup (`part`), checking a node still has it (`audit`),
+//! choosing who holds it (`place`). The core: its records (`store`), admin commands (`admin`),
+//! the protocol with nodes (`protocol`, `wire`), the rounds that keep a copy placed (`work`, and
+//! `steady` for when they may give up on a node) and recovery from the nodes (`recover`). The node:
+//! `waypoint-server storage` (`node`).
 
+pub mod admin;
 pub mod audit;
-pub mod lock;
+pub mod node;
+pub mod part;
 pub mod place;
+pub mod protocol;
+pub mod recover;
+pub mod steady;
+pub mod store;
+pub mod wire;
+pub mod work;

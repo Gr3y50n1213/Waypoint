@@ -76,6 +76,8 @@ The Google key stays in a small separate service, the relay (`waypoint-server re
 6. **Rebuild the app** with the file from step 2 and install it. A phone without a UnifiedPush app then shows "Right away, through Google's push service" under You, Notifications.
 
 ## Off-site backups (a locked copy somewhere other than this computer)
+Volunteers' computers can hold locked copies too, instead of or as well as the storage company below: see `docs/storage-node.md` (new; not yet tried with real volunteers).
+
 The backup service copies the database and the server's keys to the backup folder every day. With off-site copies on, it also locks each day's copy with a backup key and sends it to S3-compatible storage (Cloudflare R2 works on its free tier). The storage company keeps bytes it cannot open.
 1. Cloudflare dashboard, R2 Object Storage: create a bucket named `waypoint-backups`. Then Manage R2 API Tokens, Create API token: permission "Object Read & Write", applied to that bucket only. Note the Access Key ID, the Secret Access Key, and the S3 address (`https://<account id>.r2.cloudflarestorage.com`).
 2. Copy `deploy/offsite.env.example` to `deploy/secrets/offsite.env` and fill it in. Make the backup key with `waypoint-server offsite key` and **write it down somewhere safe**: without it no copy can be opened, and with it anyone holding a copy can.

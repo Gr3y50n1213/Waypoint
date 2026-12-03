@@ -252,6 +252,28 @@ const COLUMNS: &[(&str, Class, &[&str])] = &[
             "copied_ms",
         ],
     ),
+    // The storage pool (ADR 0035): nodes, backup versions, copies and drop orders. A copy's key
+    // unlocks only that locked copy of a backup the phone already sealed.
+    ("pool_nodes", Keys, &["node_id", "public_key"]),
+    ("pool_nodes", Seen, &["operator", "offered"]),
+    ("pool_nodes", Own, &["state", "asked_ms", "decided_ms"]),
+    ("pool_backups", Own, &["name", "parts", "size", "made_ms"]),
+    ("pool_backups", Keys, &["key_id"]),
+    (
+        "pool_copies",
+        Seen,
+        &["piece_id", "name", "part", "node_id"],
+    ),
+    ("pool_copies", Keys, &["root"]),
+    (
+        "pool_copies",
+        Own,
+        &["len", "state", "placed_ms", "checked_ms", "served"],
+    ),
+    ("pool_seen", Keys, &["node_id"]),
+    ("pool_seen", Own, &["counter", "seen_ms", "free"]),
+    ("pool_drops", Seen, &["piece_id", "node_id"]),
+    ("pool_drops", Own, &["since_ms"]),
     // Child-safety cases to report to NCMEC: the kind and id of the item and how sending is going.
     // No content; last_error is one of a fixed set of phrases (cybertip.rs `phrase`).
     (

@@ -25,6 +25,7 @@ mod live;
 pub mod maps;
 mod media;
 mod moderation;
+mod netguard;
 pub mod offsite;
 pub mod ops;
 pub mod passkeys;
@@ -184,6 +185,8 @@ pub struct Config {
     /// Where the owner's review page listens (`WAYPOINT_ADMIN_BIND`); off while unset. Publish it
     /// on this computer only, never through the tunnel.
     pub admin_bind: Option<String>,
+    /// Whether locked copies of the server's backup go to storage nodes (`WAYPOINT_POOL=on`, ADR 0035).
+    pub pool: bool,
 }
 
 impl Config {
@@ -310,6 +313,7 @@ impl Config {
                 * 1024
                 * 1024,
             admin_bind: env_text("WAYPOINT_ADMIN_BIND"),
+            pool: env_text("WAYPOINT_POOL").is_some_and(|v| v == "on"),
         }
     }
 
@@ -363,6 +367,7 @@ impl Config {
             media_quota_bytes: 1 << 30,
             written_quota_bytes: 1 << 30,
             admin_bind: None,
+            pool: false,
         }
     }
 }
@@ -503,6 +508,8 @@ pub struct AppState {
     pub(crate) ledger: Mutex<ledger::Ledger>,
     /// This node's part in the cluster, once it has joined one (none: a single node).
     pub(crate) cluster: Mutex<Option<Arc<cluster_net::Net>>>,
+    /// The chunks asked of storage nodes and not yet answered (pool/protocol.rs).
+    pub(crate) pool_asked: pool::protocol::Asked,
 }
 
 impl AppState {
@@ -570,6 +577,7 @@ impl AppState {
             maps: maps::Maps::new(),
             ledger: Mutex::new(ledger),
             cluster: Mutex::new(None),
+            pool_asked: Default::default(),
         }))
     }
 }

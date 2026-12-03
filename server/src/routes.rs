@@ -74,6 +74,7 @@ pub fn router(state: Shared) -> Router {
         .merge(crate::safety::routes())
         .merge(crate::moderation::routes())
         .merge(crate::export::routes())
+        .merge(crate::pool::protocol::routes())
         .merge(
             crate::maps::routes().route_layer(axum::middleware::from_fn_with_state(
                 state.clone(),

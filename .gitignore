@@ -15,3 +15,5 @@ app/android/key.properties
 *.jks
 *.keystore
 !**/debug.keystore
+# A storage node's settings: the core's address and who runs it (docs/storage-node.md).
+deploy/storage/node.env

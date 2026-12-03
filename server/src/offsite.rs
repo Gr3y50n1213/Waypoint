@@ -71,7 +71,7 @@ pub fn new_key() -> Result<String, String> {
     Ok(k.iter().map(|b| format!("{b:02x}")).collect())
 }
 
-fn parse_key(hex: &str) -> Result<Zeroizing<[u8; 32]>, String> {
+pub(crate) fn parse_key(hex: &str) -> Result<Zeroizing<[u8; 32]>, String> {
     let hex = hex.trim();
     let bad = || {
         "WAYPOINT_OFFSITE_KEY must be 64 hex characters (waypoint-server offsite key)".to_string()
@@ -121,7 +121,14 @@ pub fn pack(folder: &Path) -> Result<Vec<u8>, String> {
         .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
         .collect();
     entries.sort_by_key(|e| e.file_name());
-    let mut out = MAGIC.to_vec();
+    // Room for it all at once: growing would hold the backup in memory twice for a moment.
+    let expected: u64 = entries
+        .iter()
+        .filter_map(|e| e.metadata().ok())
+        .map(|m| m.len() + 300)
+        .sum();
+    let mut out = Vec::with_capacity(expected.min(MAX_BYTES as u64) as usize + MAGIC.len());
+    out.extend_from_slice(MAGIC);
     for e in entries {
         let name = e.file_name().to_string_lossy().into_owned();
         let bytes = std::fs::read(e.path()).map_err(|err| format!("cannot read {name}: {err}"))?;
@@ -136,12 +143,11 @@ pub fn pack(folder: &Path) -> Result<Vec<u8>, String> {
     Ok(out)
 }
 
-/// Writes the files of a packed backup into `dest` (which must be empty or new).
-pub fn unpack(packed: &[u8], dest: &Path) -> Result<Vec<String>, String> {
+/// A packed backup's files, by name. Fails unless all of it is well formed.
+pub(crate) fn entries(packed: &[u8]) -> Result<Vec<(&str, &[u8])>, String> {
     let bad = || "the backup file is damaged".to_string();
     let mut rest = packed.strip_prefix(MAGIC).ok_or_else(bad)?;
-    std::fs::create_dir_all(dest).map_err(|e| format!("cannot make {}: {e}", dest.display()))?;
-    let mut names = Vec::new();
+    let mut out = Vec::new();
     while !rest.is_empty() {
         let (n, r) = rest.split_at_checked(2).ok_or_else(bad)?;
         let n = u16::from_be_bytes([n[0], n[1]]) as usize;
@@ -154,9 +160,22 @@ pub fn unpack(packed: &[u8], dest: &Path) -> Result<Vec<String>, String> {
         let (size, r) = r.split_at_checked(8).ok_or_else(bad)?;
         let size = u64::from_be_bytes(size.try_into().map_err(|_| bad())?) as usize;
         let (bytes, r) = r.split_at_checked(size).ok_or_else(bad)?;
-        std::fs::write(dest.join(name), bytes).map_err(|e| format!("cannot write {name}: {e}"))?;
-        names.push(name.to_string());
+        out.push((name, bytes));
         rest = r;
+    }
+    Ok(out)
+}
+
+/// Writes the files of a packed backup into `dest` (which must be empty or new).
+pub fn unpack(packed: &[u8], dest: &Path) -> Result<Vec<String>, String> {
+    let files = entries(packed)?;
+    std::fs::create_dir_all(dest).map_err(|e| format!("cannot make {}: {e}", dest.display()))?;
+    let mut names = Vec::new();
+    for (name, bytes) in files {
+        // These are the server's database and secrets: readable by their owner only.
+        crate::write_private(&dest.join(name), bytes)
+            .map_err(|e| format!("cannot write {name}: {e}"))?;
+        names.push(name.to_string());
     }
     Ok(names)
 }

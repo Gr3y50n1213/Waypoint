@@ -1,0 +1,33 @@
+# A Waypoint storage node (ADR 0035): locked parts of a server's backup, on your computer.
+# It needs no domain name, no open port and no certificate: it only calls out to the core.
+# Guide: docs/storage-node.md.
+#
+#   cp deploy/storage/node.env.example deploy/storage/node.env   (then fill it in)
+#   docker compose -f deploy/storage/docker-compose.yml up -d --build
+
+services:
+  storage:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+    # Its own tag: building a node on a core's computer must not replace the core's image.
+    image: waypoint-storage:local
+    restart: unless-stopped
+    command: ["storage"]
+    env_file: node.env
+    environment:
+      WAYPOINT_STORAGE_DIR: /data
+    volumes:
+      - pool-data:/data
+    # It serves nothing, so the server's health check does not apply.
+    healthcheck:
+      disable: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+volumes:
+  pool-data:

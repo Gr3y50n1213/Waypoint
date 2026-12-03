@@ -12,6 +12,8 @@ usage:
   waypoint-server backup <folder>  copy the database and secrets into a new folder
   waypoint-server restore <folder> put a backup into an empty data folder (server stopped)
   waypoint-server cybertip status  child-safety reports to NCMEC: counts only (check: test the login, retry: try again)
+  waypoint-server pool list        storage nodes (approve <id>, block <id>, resume after a restore)
+  waypoint-server storage [id]     run a storage node (WAYPOINT_STORAGE_*), or print its id
   waypoint-server offsite key      make a backup key for off-site copies (write it down)
   waypoint-server offsite send <folder>         lock a backup folder and send it off-site
   waypoint-server offsite list                  the off-site copies kept
@@ -119,6 +121,8 @@ fn main() {
         Some("restore") => folder_command(&args, |f| ops::restore(&config, f)),
         Some("offsite") => offsite_command(&config, &args[1..]),
         Some("cybertip") => waypoint_server::cybertip_cases::command(&config, &args[1..]),
+        Some("pool") => waypoint_server::pool::admin::command(&config, &args[1..]),
+        Some("storage") => waypoint_server::pool::node::command(&args[1..]),
         Some("admin") => admin(&config, &args[1..]),
         Some("version") => {
             println!("waypoint-server {}", env!("CARGO_PKG_VERSION"));
@@ -361,6 +365,7 @@ fn serve(config: Config) -> i32 {
         push::start(state.clone());
         maps::start_upkeep(state.clone());
         waypoint_server::start_moderation_upkeep(state.clone());
+        waypoint_server::pool::work::start(state.clone());
         // The owner's review page, on its own port (this computer only).
         if let Some(bind) = config.admin_bind.clone() {
             match waypoint_server::admin_web::token(&config.data_dir) {

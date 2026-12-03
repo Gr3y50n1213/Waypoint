@@ -755,6 +755,58 @@ CREATE TABLE IF NOT EXISTS cybertip_cases (
     done_ms    INTEGER,
     UNIQUE (kind, item_id)
 );
+-- Storage pool (pool/store.rs, ADR 0035). Nodes that asked to hold locked copies, and what the
+-- project decided about each.
+CREATE TABLE IF NOT EXISTS pool_nodes (
+    node_id    BLOB PRIMARY KEY,
+    public_key BLOB NOT NULL,
+    operator   TEXT NOT NULL,
+    offered    INTEGER NOT NULL,
+    state      TEXT NOT NULL DEFAULT 'pending',
+    asked_ms   INTEGER NOT NULL,
+    decided_ms INTEGER
+);
+-- A locked copy of the whole server backup being kept on storage nodes (pool/work.rs); its parts
+-- are files in the data folder's pool/ folder. The name says when it was made; key_id says which
+-- backup key locked it (the fingerprint of the recovery identity made from that key).
+CREATE TABLE IF NOT EXISTS pool_backups (
+    name    TEXT PRIMARY KEY,
+    key_id  TEXT NOT NULL,
+    parts   INTEGER NOT NULL,
+    size    INTEGER NOT NULL,
+    made_ms INTEGER NOT NULL
+);
+-- One part on one node: 'placing' until its first check passes, then 'held'. root and len describe
+-- the bytes the node was given.
+CREATE TABLE IF NOT EXISTS pool_copies (
+    piece_id   TEXT PRIMARY KEY,
+    name       TEXT NOT NULL,
+    part       INTEGER NOT NULL,
+    node_id    BLOB NOT NULL,
+    root       BLOB,
+    len        INTEGER,
+    state      TEXT NOT NULL DEFAULT 'placing',
+    placed_ms  INTEGER NOT NULL,
+    checked_ms INTEGER,
+    served     INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (name, part, node_id)
+);
+CREATE INDEX IF NOT EXISTS pool_copies_node ON pool_copies(node_id);
+-- Each storage node's last request counter, last contact and free room. Node-local: it changes
+-- every minute (cluster.rs NODE_LOCAL).
+CREATE TABLE IF NOT EXISTS pool_seen (
+    node_id BLOB PRIMARY KEY,
+    counter INTEGER NOT NULL,
+    seen_ms INTEGER NOT NULL,
+    free    INTEGER NOT NULL DEFAULT 0
+);
+-- A copy a node must delete: kept until that node says it has. A node deletes nothing else.
+CREATE TABLE IF NOT EXISTS pool_drops (
+    piece_id TEXT PRIMARY KEY,
+    node_id  BLOB NOT NULL,
+    since_ms INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pool_drops_node ON pool_drops(node_id);
 CREATE TABLE IF NOT EXISTS held_media (
     media_id   TEXT PRIMARY KEY,
     post_id    TEXT NOT NULL,
