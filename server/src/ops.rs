@@ -560,10 +560,13 @@ pub fn rows_mentioning(db: &crate::db::Db, needle: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
+    /// A data folder inside a folder of the test's own, where its backups go too: a backup clears
+    /// half-made folders beside its destination, so tests must not share that place (they did, and
+    /// one now and then deleted another's backup while it was being made).
     fn config(tag: &str) -> Config {
-        let dir = std::env::temp_dir().join(format!("waypoint-ops-{}-{tag}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        Config::for_tests(dir)
+        let root = std::env::temp_dir().join(format!("waypoint-ops-{}-{tag}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        Config::for_tests(root.join("data"))
     }
 
     #[test]
