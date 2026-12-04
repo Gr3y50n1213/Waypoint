@@ -154,7 +154,7 @@ dependencies {
     // ZXing reader (Apache-2.0) to decode them. No Google ML Kit.
     implementation("androidx.camera:camera-core:1.4.1")
     implementation("androidx.camera:camera-camera2:1.4.1")
-    implementation("androidx.camera:camera-lifecycle:1.4.1")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
     implementation("androidx.camera:camera-view:1.4.1")
     implementation("com.google.zxing:core:3.5.3")
     // Making videos for posts smaller on the phone (720p, one minute): AndroidX Media3, Apache-2.0,
