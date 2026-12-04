@@ -29,6 +29,16 @@ The name in `node.env` says who runs the node: letters, digits, spaces and `- _ 
 two copies of one part never sit with them. One home address can bring at most five new nodes an
 hour.
 
+## On Windows, without Docker
+The server's owner (or you, with Rust installed) makes a folder with
+`deploy/storage/windows/make-kit.sh <folder>`: the program, two double-click files, a guide
+(`README.txt`) and the licences. Copy the folder to the Windows computer and follow the guide.
+No installation and no open ports. One difference from Docker: on Windows the node does not
+watch how full the disk is, so offer only room you can spare.
+`deploy/storage/windows/rehearsal.sh <kit>` loses a throwaway server on one computer and gets
+it back through the kit. A node approved while it waits gets its first pieces within about five
+minutes.
+
 ## What your computer holds
 Files named by random ids. Each is a locked part of the server's backup that you cannot open; the
 only readable words in it say when that copy was made and which part this is. You can also see the sizes,
@@ -37,6 +47,12 @@ orders signed by the server it joined, and deletes a file only when ordered to.
 
 If the server is lost, its owner sets up a new one at the same address, and your node sends it the
 parts it asks for, still locked. It will do nothing else for it.
+
+## What you are agreeing to
+- You are doing a favour: there is no pay and no promise either way. Stop whenever you like.
+- Do not try to open, change or pass on the pieces.
+- When you stop for good, delete the data (the Docker volume, or the kit's folder on Windows).
+- If the server's owner asks you to delete it, do.
 
 ## Looking after it
 - Logs: `docker compose -f deploy/storage/docker-compose.yml logs storage` (errors and its id).

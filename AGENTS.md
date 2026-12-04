@@ -17,6 +17,7 @@ first.
 3. The decision records in `docs/adr/` that touch what you are about to change.
 4. For anything that touches data: `docs/what-the-server-sees.md`, `docs/threat-model.md`,
    `docs/crypto-design.md`, `docs/api/`.
+5. For anything a person sees: `docs/design/README.md`, `docs/brand.md`, `docs/ui-glossary.md`.
 
 If two of these disagree, stop, write the conflict in `docs/open-questions.md`, and ask.
 
@@ -81,6 +82,7 @@ push to `main`; the Android release builds and Kotlin tests run only in the priv
 | If you touch | Read, and run |
 |---|---|
 | A server endpoint | `AGENT-GUARDRAILS.md` 4.2 to 4.4; add the two-account test; `server/tests/` shows the pattern |
+| A screen or its look | `UI-SPEC.md`, `AGENT-GUARDRAILS.md` section 3, `docs/design/README.md`; mock-up first for a new screen |
 | A stored or sent format | `docs/crypto-design.md`, `docs/api/`, `docs/sync.md`; keep old data readable and test both |
 | Privacy zones, start and end hiding | `docs/adr/0032-automatic-private-start-areas.md`, `core/src/places/` |
 | Sync or conflicts | `docs/sync.md`, `docs/adr/0033-*` |

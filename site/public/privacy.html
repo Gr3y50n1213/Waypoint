@@ -204,7 +204,7 @@ Internet addresses: in memory only, at most one day, as above.
 </li><li>
 Reports, warnings ("strikes"), appeals and the moderation log: see "Reports, moderation and automatic checks".
 </li><li>
-Server backups: a daily copy is kept for 14 days on the server computer, a copy made before the server is updated for 30 days, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. If a backup has to be restored, accounts deleted since it was made are deleted again; for this the server keeps their random account numbers, and nothing else about them, for 32 days.
+Server backups: a daily copy is kept for 14 days on the server computer, a copy made before the server is updated for 30 days, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. If a backup has to be restored, accounts deleted since it was made are deleted again; for this the server keeps their random account numbers, and nothing else about them, for 32 days. If storage nodes are switched on (see "Who else handles your data"), they keep the three newest complete daily copies, so something you delete is usually gone from them within a few days; a computer that is switched off, or has stopped taking part, may keep old pieces, still locked, for longer.
 </li><li>
 The fingerprint of a hidden public photo (see "Reports, moderation and automatic checks"), and the id, never the picture, of a photo taken off a post that was out: up to a year.
 </li><li>
@@ -220,6 +220,8 @@ Cloudflare: carries every connection between your phone and the Waypoint server.
 Google, through Firebase Cloud Messaging: only for the Google Play version, and only if you get instant notifications through Google. It receives the push token and the wake-up, nothing else.
 </li><li>
 [OWNER: the off-site backup storage, for example Cloudflare R2, and the country it is in; or delete this line]: holds the daily backup, locked with a key it does not have.
+</li><li>
+Storage nodes, only if the operator has switched them on [OWNER: delete this line if not, or say where those computers are]: people the operator has approved keep pieces of the server's daily backup on their own computers, locked with a key they do not have. They learn how large the copies are and when they were made, and nothing about who is in them.
 </li><li>
 [OWNER: the email provider, if email confirmation is switched on; or delete this line]: sends the code that confirms your email address.
 </li><li>

@@ -160,4 +160,4 @@ Items 19 to 29 and 41 to 46 were handed to the project lead by the visionary and
 Product choices, not changed yet.
 
 68. **The lock screen shows heart rate during a recording and names in notifications.** A product choice; an option to hide them would need a mock-up.
-72. **Maps download automatically by default, and there is no in-app notice when the terms or privacy policy change.** Both are product questions for the owner (and the second for a lawyer).
+72. **There is no in-app notice when the terms or privacy policy change.** A product question (a new screen needs a mock-up) and, before strangers use it, one for a lawyer. The other half, maps downloading by themselves, is decided: they keep doing so (the owner, 2026-12-03).

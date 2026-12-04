@@ -14,6 +14,11 @@ badges; privacy zones and automatic start areas; abuse limits, weighted reports,
 on-device photo check; the key-transparency ledger, signed data and the server cluster (tested on
 one computer); Play and F-Droid builds; CI on GitHub (Rust, app, licences, secrets; Android builds in the private cloud check).
 
+## First, since 2026-12-03: federation
+The owner: a personal project for now (friends and family), and federation has to work. Follow
+the steps and checks at the top of `docs/plan-federation.md` (F1, then F2). The items below that
+only matter for strangers (website, notice form, registrations, stores) are parked.
+
 ## Suggested order for the next agent
 Done since 2026-12-01: the hosting kit, automatic child-safety reporting (off until the operator
 registers), storage nodes (off), and deleting again after a restore. Next:

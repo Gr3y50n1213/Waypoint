@@ -8,7 +8,8 @@
 //!
 //! Settings from the environment: `WAYPOINT_STORAGE_CORE` (the core's https address),
 //! `WAYPOINT_STORAGE_DIR`, `WAYPOINT_STORAGE_MAX_GB` (at least 20) and
-//! `WAYPOINT_STORAGE_OPERATOR` (who runs it).
+//! `WAYPOINT_STORAGE_OPERATOR` (who runs it). `WAYPOINT_STORAGE_SETTINGS` may name a file of the
+//! same `NAME=value` lines (the Windows kit's `node.env`), read as a person writes them.
 
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -41,9 +42,56 @@ pub struct Settings {
     pub operator: String,
 }
 
+/// The settings a file may hold.
+const FILE_SETTINGS: [&str; 3] = [
+    "WAYPOINT_STORAGE_CORE",
+    "WAYPOINT_STORAGE_MAX_GB",
+    "WAYPOINT_STORAGE_OPERATOR",
+];
+
+/// Reads `NAME=value` lines as a person writes them: Notepad's byte order mark, spaces around the
+/// name and the value and quotes around the value are left off, and lines starting with `#` are
+/// notes. A name it does not know is an error, so a typing mistake is not passed over in silence.
+fn file_settings(bytes: &[u8]) -> Result<Vec<(String, String)>, String> {
+    let text = std::str::from_utf8(bytes).map_err(|_| "save node.env as UTF-8 text".to_string())?;
+    let mut out = Vec::new();
+    for line in text.trim_start_matches('\u{feff}').lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let Some((name, value)) = line.split_once('=') else {
+            return Err(format!("node.env: a line without = in it: {line}"));
+        };
+        let (name, mut value) = (name.trim(), value.trim());
+        if !FILE_SETTINGS.contains(&name) {
+            return Err(format!("node.env: unknown setting {name}"));
+        }
+        for quote in ['"', '\''] {
+            if value.len() >= 2 && value.starts_with(quote) && value.ends_with(quote) {
+                value = value[1..value.len() - 1].trim();
+            }
+        }
+        out.push((name.to_string(), value.to_string()));
+    }
+    Ok(out)
+}
+
 impl Settings {
     pub fn from_env() -> Result<Settings, String> {
-        let get = |k: &str| std::env::var(k).unwrap_or_default().trim().to_string();
+        let var = |k: &str| std::env::var(k).unwrap_or_default().trim().to_string();
+        let path = var("WAYPOINT_STORAGE_SETTINGS");
+        let file = if path.is_empty() {
+            Vec::new()
+        } else {
+            let bytes = std::fs::read(&path).map_err(|e| format!("cannot read {path}: {e}"))?;
+            file_settings(&bytes)?
+        };
+        // A line in the file counts before a variable of the same name.
+        let get = |k: &str| {
+            let written = file.iter().rev().find(|(name, _)| name == k);
+            written.map_or_else(|| var(k), |(_, value)| value.clone())
+        };
         let gigabytes: u64 = get("WAYPOINT_STORAGE_MAX_GB")
             .parse()
             .map_err(|_| "set WAYPOINT_STORAGE_MAX_GB to the room you give, in GB".to_string())?;
@@ -645,6 +693,27 @@ mod tests {
             "op",
         )
         .unwrap()
+    }
+
+    #[test]
+    fn a_settings_file_is_read_as_a_person_writes_it() {
+        let text = "\u{feff}# a note\r\n\r\n WAYPOINT_STORAGE_CORE = https://core.example.org \r\n\
+                    WAYPOINT_STORAGE_MAX_GB=\"30\"\r\nWAYPOINT_STORAGE_OPERATOR='Zoë and Sam'";
+        let read = file_settings(text.as_bytes()).unwrap();
+        let read: Vec<_> = read.iter().map(|(n, v)| (n.as_str(), v.as_str())).collect();
+        assert_eq!(
+            read,
+            [
+                ("WAYPOINT_STORAGE_CORE", "https://core.example.org"),
+                ("WAYPOINT_STORAGE_MAX_GB", "30"),
+                ("WAYPOINT_STORAGE_OPERATOR", "Zoë and Sam"),
+            ]
+        );
+        let wrong = file_settings(b"WAYPOINT_STORAGE_CORRE=x").unwrap_err();
+        assert!(wrong.contains("unknown"), "{wrong}");
+        assert!(file_settings(b"https://core.example.org").is_err());
+        let bytes = file_settings(b"WAYPOINT_STORAGE_OPERATOR=\xff").unwrap_err();
+        assert!(bytes.contains("UTF-8"), "{bytes}");
     }
 
     #[test]

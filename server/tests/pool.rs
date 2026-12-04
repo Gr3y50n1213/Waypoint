@@ -461,6 +461,24 @@ async fn a_restore_gives_no_orders_until_the_operator_resumes() {
     );
 }
 
+/// Without the backup key the copies on the nodes cannot be opened, so it must not live only on
+/// the server they are copies of.
+#[tokio::test]
+async fn the_doctor_says_to_keep_the_backup_key_away_from_the_server() {
+    let s = Server::new("pool-key-reminder");
+    let mut config = waypoint_server::Config::for_tests(s.dir.clone());
+    config.offsite_key = Some(waypoint_server::offsite::new_key().unwrap());
+    config.pool = true;
+    let (_, text) = waypoint_server::ops::doctor(&config)
+        .into_iter()
+        .find(|(_, text)| text.starts_with("storage pool"))
+        .expect("said while the pool is on");
+    assert!(
+        text.contains("written down away from this server"),
+        "{text}"
+    );
+}
+
 /// Switched off (after a recovery, say, where the setting was not put back) with nodes still in it,
 /// nothing new is kept: the health check must not call that well.
 #[tokio::test]

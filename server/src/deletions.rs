@@ -81,10 +81,12 @@ fn write(folder: &Path, list: &List) -> Result<(), String> {
 /// Held while the data folder's list is read and written again; let go when dropped.
 fn locked(folder: &Path) -> Result<std::fs::File, String> {
     let fail = |e: std::io::Error| format!("cannot lock {FILE}: {e}");
-    let file = std::fs::OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(false)
+    let mut how = std::fs::OpenOptions::new();
+    how.write(true).create(true).truncate(false);
+    // For its owner only, like every other file in the data folder.
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut how, 0o600);
+    let file = how
         .open(folder.join(format!(".{FILE}.lock")))
         .map_err(fail)?;
     file.lock().map_err(fail)?;
@@ -216,6 +218,22 @@ mod tests {
         note(&c, "old", now - 40 * DAY_MS).unwrap();
         tidy(&c, now).unwrap();
         assert_eq!(read(&c.data_dir).unwrap().len(), 2);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn every_file_the_list_leaves_is_for_its_owner_only() {
+        use std::os::unix::fs::PermissionsExt;
+        let c = config("modes");
+        note(&c, "someone", 5).unwrap();
+        let mut files = 0;
+        for e in std::fs::read_dir(&c.data_dir).unwrap() {
+            let e = e.unwrap();
+            let mode = e.metadata().unwrap().permissions().mode();
+            assert_eq!(mode & 0o077, 0, "{:?}", e.file_name());
+            files += 1;
+        }
+        assert_eq!(files, 2, "the list and its lock");
     }
 
     #[test]

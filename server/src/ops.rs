@@ -434,6 +434,8 @@ fn pool_line(config: &Config, db: &crate::db::Db) -> (bool, String) {
                 .map_or_else(|| "none yet".to_string(), crate::pool::work::when),
             if idle {
                 "; no new copies are made until WAYPOINT_POOL=on is set (or block the nodes)"
+            } else if config.pool {
+                "; keep the backup key written down away from this server, or no copy can be opened"
             } else {
                 ""
             }
