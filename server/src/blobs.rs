@@ -290,7 +290,7 @@ async fn store(
     }
     let counter = signed_counter(&s, &c.account_id, &req.kind, &id, &wrapped, &data)?;
     check_server_room(&s, &c.account_id, &id, data.len())?;
-    let out = lock(&s.db).blob_put(
+    let put = lock(&s.db).blob_put(
         &c.account_id,
         &id,
         &req.kind,
@@ -300,8 +300,11 @@ async fn store(
         now_ms() as i64,
         s.config.quota_bytes,
         counter,
-    )?;
-    match out {
+    );
+    if !matches!(put, Ok(PutOutcome::Stored(_))) {
+        crate::room::give_back(&s, data.len());
+    }
+    match put? {
         PutOutcome::Stored(seq) => Ok(Json(Seq { seq })),
         PutOutcome::Conflict(have) => Err(ApiError::behind(have)),
         PutOutcome::OverQuota => Err(ApiError::new(
@@ -309,6 +312,7 @@ async fn store(
             "storage limit reached",
         )),
         PutOutcome::Unsigned => Err(unsigned()),
+        PutOutcome::HealthOff => Err(ApiError::new(StatusCode::FORBIDDEN, HEALTH_BACKUP_OFF)),
     }
 }
 

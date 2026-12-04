@@ -184,3 +184,24 @@ fn off_until_every_setting_is_there() {
     bad.offsite_key = Some("z".repeat(64));
     assert!(Offsite::from_config(&bad).is_err());
 }
+
+#[tokio::test]
+async fn a_storage_that_does_not_answer_is_said_without_the_signed_address() {
+    // Nothing listens on port 1, so every request fails before an answer. What is said goes into
+    // the server's logs, and a signed address works as a password for ten minutes.
+    let off = Offsite::from_config(&config("http://127.0.0.1:1", &new_key().unwrap()))
+        .unwrap()
+        .unwrap();
+    let listed = off.list().await.unwrap_err();
+    let back = std::env::temp_dir().join("waypoint-offsite-unanswered");
+    let fetched = off
+        .fetch("waypoint-backup-2026-01-01.wpbk", &back)
+        .await
+        .unwrap_err();
+    for said in [listed, fetched] {
+        for part in ["X-Amz", "127.0.0.1", "waypoint-backups"] {
+            assert!(!said.contains(part), "{said}");
+        }
+        assert!(said.contains("did not answer"), "{said}");
+    }
+}

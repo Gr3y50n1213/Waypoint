@@ -3,7 +3,7 @@
 //! public profiles, as the phone re-encoded them (see `photo`).
 
 use crate::photo::{self, Kind};
-use crate::routes::{authenticate, decode, ApiError, ApiResult, Caller, Shared};
+use crate::routes::{authenticate, decode, ApiError, ApiResult, Caller, Shared, SignedIn};
 use crate::social::{FollowOutcome, Listed, Person, Relation};
 use crate::{lock, now_ms};
 use axum::extract::{DefaultBodyLimit, Path, Query, State};
@@ -169,10 +169,9 @@ struct Save {
 
 async fn save(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<Save>,
 ) -> ApiResult<Mine> {
-    let c = authenticate(&s, &headers)?;
     let sealed = match req.bio_sealed.as_deref() {
         None => None,
         Some("") => Some(None),
@@ -207,10 +206,9 @@ struct LockedBio {
 /// A private profile's bio for its approved followers, sealed on the phone.
 async fn put_locked_bio(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<LockedBio>,
 ) -> ApiResult<Mine> {
-    let c = authenticate(&s, &headers)?;
     let bytes = if req.data.is_empty() {
         None
     } else {
@@ -268,10 +266,9 @@ struct Medals {
 /// short and plain; they are worked out on the phone, so the server only keeps what it is sent.
 async fn put_medals(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<Medals>,
 ) -> ApiResult<Mine> {
-    let c = authenticate(&s, &headers)?;
     if req.shown.len() > MAX_SHOWN
         || req.shown.iter().any(|m| {
             m.key.is_empty()
@@ -313,10 +310,9 @@ async fn put_medals(
 /// A private profile's shown medals, sealed for its approved followers ("": none).
 async fn put_locked_medals(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<LockedBio>,
 ) -> ApiResult<Mine> {
-    let c = authenticate(&s, &headers)?;
     let bytes = if req.data.is_empty() {
         None
     } else {
@@ -392,10 +388,9 @@ fn badge_of(db: &crate::db::Db, p: &crate::social::Person) -> Result<Option<Badg
 /// profile's followers are not known to the server.
 async fn put_badge(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<BadgeReq>,
 ) -> ApiResult<Mine> {
-    let c = authenticate(&s, &headers)?;
     {
         let db = lock(&s.db);
         let p = db.person_by_id(&c.account_id)?.ok_or_else(not_found)?;
@@ -455,11 +450,10 @@ fn kind_of(raw: &str) -> Result<Kind, ApiError> {
 
 async fn put_photo(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path(kind): Path<String>,
     Json(req): Json<PhotoBody>,
 ) -> ApiResult<Mine> {
-    let c = authenticate(&s, &headers)?;
     let kind = kind_of(&kind)?;
     let bytes = decode(&req.data)?;
     {
@@ -965,10 +959,9 @@ struct TheirIdentity {
 /// no other is accepted, and after a rotation or reset there the new one replaces the old.
 async fn put_identity(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<IdentityBody>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let public = decode(&req.public)?;
     let claim = decode(&req.claim)?;
     let sealed = decode(&req.sealed)?;
@@ -1086,10 +1079,9 @@ struct Counts {
 /// the profile instead of the server's old follow table.
 async fn put_counts(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<Counts>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let ok = |n: i64| (0..=1_000_000).contains(&n);
     if !ok(req.followers) || !ok(req.following) || !ok(req.requests) {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "bad counts"));

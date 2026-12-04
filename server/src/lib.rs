@@ -15,6 +15,7 @@ mod db;
 pub mod deletions;
 mod device_login;
 mod devices;
+mod dircache;
 mod email;
 mod export;
 mod groups;
@@ -527,6 +528,25 @@ impl AppState {
     /// Hides or shows an item with a verdict signed by this node (the host's command line).
     pub fn set_hidden(&self, kind: &str, id: &str, hidden: bool) -> Result<(), String> {
         safety::set_hidden(&lock(&self.db), &self.server_key, kind, id, hidden)
+    }
+
+    /// For the host: deletes an account as deleting it in the app would (a member found to be
+    /// under 18, or an account the terms close), and notes it so that restoring an older backup
+    /// deletes it again.
+    pub fn delete_account(&self, username: &str) -> Result<(), String> {
+        let id = {
+            let db = lock(&self.db);
+            if cluster::is_copy(&db.0).map_err(|e| e.to_string())? {
+                return Err("this server is a copy: delete the account on the primary".into());
+            }
+            safety::account_id(&db, username)?
+        };
+        // Noted first: a deletion cut short is then finished when the server next starts, and a
+        // restore of an older backup repeats it.
+        deletions::note(&self.config, &id, now_ms())
+            .map_err(|e| format!("nothing was deleted, it could not be noted: {e}"))?;
+        devices::remove_account(self, &id)
+            .map_err(|e| format!("not fully deleted ({e}); run this again"))
     }
 
     /// Runs `f` with the database, for the host's command-line tools.

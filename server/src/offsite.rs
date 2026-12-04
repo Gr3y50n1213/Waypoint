@@ -200,6 +200,12 @@ fn client() -> Result<reqwest::Client, String> {
         .map_err(|e| e.to_string())
 }
 
+/// What the web client said, without the address it was asking: a signed address works as a
+/// password until it runs out, and this goes into the server's logs.
+fn said(e: reqwest::Error) -> String {
+    e.without_url().to_string()
+}
+
 /// The day (`YYYY-MM-DD`) of a copy's name, as days since 1970.
 fn day_of(name: &str) -> Option<i64> {
     let day = name.strip_prefix(PREFIX)?.strip_suffix(".wpbk")?;
@@ -227,7 +233,7 @@ impl Offsite {
             .body(sealed)
             .send()
             .await
-            .map_err(|e| format!("the storage did not answer: {e}"))?;
+            .map_err(|e| format!("the storage did not answer: {}", said(e)))?;
         if !r.status().is_success() {
             return Err(format!("the storage refused the backup ({})", r.status()));
         }
@@ -244,11 +250,11 @@ impl Offsite {
             .get(action.sign(SIGNED_FOR))
             .send()
             .await
-            .map_err(|e| format!("the storage did not answer: {e}"))?;
+            .map_err(|e| format!("the storage did not answer: {}", said(e)))?;
         if !r.status().is_success() {
             return Err(format!("the storage refused the list ({})", r.status()));
         }
-        let text = r.text().await.map_err(|e| e.to_string())?;
+        let text = r.text().await.map_err(said)?;
         let parsed =
             ListObjectsV2::parse_response(&text).map_err(|e| format!("unreadable list: {e}"))?;
         let mut names: Vec<String> = parsed
@@ -275,7 +281,7 @@ impl Offsite {
                     .delete(url)
                     .send()
                     .await
-                    .map_err(|e| format!("the storage did not answer: {e}"))?;
+                    .map_err(|e| format!("the storage did not answer: {}", said(e)))?;
                 if r.status().is_success() {
                     removed += 1;
                 }
@@ -299,11 +305,11 @@ impl Offsite {
             .get(url)
             .send()
             .await
-            .map_err(|e| format!("the storage did not answer: {e}"))?;
+            .map_err(|e| format!("the storage did not answer: {}", said(e)))?;
         if !r.status().is_success() {
             return Err(format!("the storage refused the download ({})", r.status()));
         }
-        let sealed = r.bytes().await.map_err(|e| e.to_string())?;
+        let sealed = r.bytes().await.map_err(said)?;
         let packed = open(&self.key, name, &sealed)?;
         unpack(&packed, dest)
     }

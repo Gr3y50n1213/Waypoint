@@ -10,8 +10,8 @@
 //! What it cannot cover: if the computer itself is lost, deletions made after the last copy left it
 //! (an off-site copy or a storage pool copy, up to a day old) are not known anywhere.
 //!
-//! Only the running server writes the data folder's list, with the database held, and `restore`
-//! while the server is stopped: two writers cannot lose each other's lines.
+//! The data folder's list is changed under a lock on a file beside it: the running server, the
+//! host's `admin delete` (a program of its own) and `restore` cannot lose each other's lines.
 
 use crate::{lock, write_private, AppState, Config};
 use std::collections::BTreeMap;
@@ -78,8 +78,22 @@ fn write(folder: &Path, list: &List) -> Result<(), String> {
         })
 }
 
-/// Notes that an account was deleted just now. Call with the database held.
+/// Held while the data folder's list is read and written again; let go when dropped.
+fn locked(folder: &Path) -> Result<std::fs::File, String> {
+    let fail = |e: std::io::Error| format!("cannot lock {FILE}: {e}");
+    let file = std::fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(folder.join(format!(".{FILE}.lock")))
+        .map_err(fail)?;
+    file.lock().map_err(fail)?;
+    Ok(file)
+}
+
+/// Notes that an account was deleted.
 pub(crate) fn note(config: &Config, account_id: &str, now: u64) -> Result<(), String> {
+    let _held = locked(&config.data_dir)?;
     let mut list = read(&config.data_dir)?;
     prune(&mut list, config, now);
     add(&mut list, account_id, now);
@@ -88,6 +102,7 @@ pub(crate) fn note(config: &Config, account_id: &str, now: u64) -> Result<(), St
 
 /// Drops entries that are past keeping. Call with the database held.
 pub(crate) fn tidy(config: &Config, now: u64) -> Result<(), String> {
+    let _held = locked(&config.data_dir)?;
     let mut list = read(&config.data_dir)?;
     let had = list.len();
     prune(&mut list, config, now);
@@ -100,6 +115,7 @@ pub(crate) fn tidy(config: &Config, now: u64) -> Result<(), String> {
 /// For `restore`: adds what the backup's list says to the data folder's own. The server must be
 /// stopped.
 pub(crate) fn carry_over(backup: &Path, data_dir: &Path) -> Result<(), String> {
+    let _held = locked(data_dir)?;
     let mut list = read(data_dir)?;
     for (id, at) in read(backup)? {
         add(&mut list, &id, at);

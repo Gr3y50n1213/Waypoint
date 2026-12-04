@@ -380,3 +380,59 @@ fn a_log_changed_between_batches_is_read_again() {
         "{again}"
     );
 }
+
+/// An archive is a file from outside: its names are cleaned as for a single imported file, and
+/// notes keep their line breaks but no control or direction-flipping characters.
+#[test]
+fn names_and_notes_from_an_archive_are_made_safe_to_show() {
+    let d = dir("hostile");
+    let zip_path = d.join("export.zip");
+    let csv = "Activity ID,Activity Date,Activity Name,Activity Type,Activity Description,Elapsed Time,Distance,Filename\n\
+        301,\"Nov 2, 2025, 6:31:12 AM\",\"Hill\u{202e} loop\u{7}\nagain\",Run,\"One\u{2066}\u{0}\nTwo\",1800,5.4,activities/301.gpx\n\
+        302,\"Nov 4, 2025, 6:00:00 PM\",\"Leg\u{200b} day\u{1b}\",Weight Training,\"Squats\u{202e}\",2700,0,\n";
+    let mut z = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
+    let o = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated);
+    z.start_file("activities.csv", o).unwrap();
+    z.write_all(csv.as_bytes()).unwrap();
+    z.start_file("activities/301.gpx", o).unwrap();
+    z.write_all(gpx::write(&recorded(T0, 1800)).as_bytes())
+        .unwrap();
+    z.finish().unwrap();
+
+    let db = d.join("log.db").to_string_lossy().to_string();
+    let r = ok(
+        "archive_import",
+        json!({"path": zip_path.to_string_lossy(), "db": db, "key_hex": KEY, "from": 0, "count": 50}),
+    );
+    assert_eq!(
+        (r["added"].as_u64(), r["failed"].as_u64()),
+        (Some(2), Some(0)),
+        "{}",
+        r["problems"]
+    );
+    let list = ok("store_list", json!({"db": db, "key_hex": KEY}));
+    let mut seen: Vec<(String, String)> = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| {
+            let got = ok(
+                "store_get",
+                json!({"db": db, "key_hex": KEY, "id": x["id"]}),
+            );
+            (
+                x["summary"]["name"].as_str().unwrap().to_string(),
+                got["notes"].as_str().unwrap().to_string(),
+            )
+        })
+        .collect();
+    seen.sort();
+    assert_eq!(
+        seen,
+        vec![
+            ("Hill loop again".to_string(), "One\nTwo".to_string()),
+            ("Leg day".to_string(), "Squats".to_string()),
+        ]
+    );
+}

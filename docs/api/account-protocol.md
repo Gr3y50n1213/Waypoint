@@ -163,7 +163,7 @@ label is a VRF output only the name key can make.
 | `GET /v1/names/{username}` | signed in | `{label, proof, account_id}`: the name's label, the VRF proof, and who holds it |
 | `POST /v1/ledger/entries` | signed in | `{entry}` (base64 postcard `SignedEntry`) → `{index}` |
 | `POST /v1/ledger/cosign` | fresh password, passkey or QR-approval sign-in | `{entry}` (base64 postcard `Entry`) → `{node, signature}` |
-| `POST /v1/auth/device/start` | anyone | `{account_id, device}` (the device key's fingerprint) → `{login_id, challenge}` |
+| `POST /v1/auth/device/start` | anyone | `{account_id, device}` (the device key's fingerprint) → `{login_id, challenge}`; 300 starts an hour for each address (the same for `passkeys/login/start`) |
 | `POST /v1/auth/device/finish` | anyone | `{login_id, signature, device_name?}` → `{session_token, account_id, expires_ms}` |
 | `POST /v1/auth/device/trust` | fresh password or passkey sign-in | `{login_id, signature}` (a challenge from `device/start`) → 204 |
 

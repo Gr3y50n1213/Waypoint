@@ -22,7 +22,7 @@ use futures_util::StreamExt;
 use serde_json::json;
 use std::collections::HashMap;
 use std::io::Write;
-use std::path::PathBuf;
+use std::path::{Path as FsPath, PathBuf};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, SystemTime};
 
@@ -56,6 +56,13 @@ fn jobs() -> &'static Mutex<HashMap<PathBuf, Job>> {
     JOBS.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+/// How many files of this folder are being fetched.
+fn fetching_in(jobs: &HashMap<PathBuf, Job>, dir: Option<&FsPath>) -> usize {
+    jobs.iter()
+        .filter(|(p, job)| matches!(job, Job::Fetching) && p.parent() == dir)
+        .count()
+}
+
 /// "E5_N45.rd5" -> true when it names a real square (multiples of 5, inside the world).
 pub fn valid_name(name: &str) -> bool {
     let Some(stem) = name.strip_suffix(".rd5") else {
@@ -79,51 +86,62 @@ pub fn valid_name(name: &str) -> bool {
     let (Some(lo), Some(la)) = (part(lon, 'E', 'W', 180), part(lat, 'N', 'S', 90)) else {
         return false;
     };
-    (-180..180).contains(&lo) && (-90..90).contains(&la)
+    // Written one way only (no leading zeros, zero is E0 and N0), so a square is one file.
+    let written = format!(
+        "{}{}_{}{}",
+        if lo < 0 { 'W' } else { 'E' },
+        lo.abs(),
+        if la < 0 { 'S' } else { 'N' },
+        la.abs()
+    );
+    (-180..180).contains(&lo) && (-90..90).contains(&la) && written == stem
+}
+
+/// Fetches one square into `dest` by way of `tmp`; `false` where the source has no such square.
+async fn download(source: &str, name: &str, dest: &FsPath, tmp: &FsPath) -> Result<bool, String> {
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(30 * 60))
+        .connect_timeout(Duration::from_secs(20))
+        .user_agent("waypoint-server")
+        .build()
+        .map_err(|e| e.to_string())?;
+    let r = client
+        .get(format!("{}/{name}", source.trim_end_matches('/')))
+        .send()
+        .await
+        // Without the address: it names the square, and so roughly where someone wants a route.
+        .map_err(|e| e.without_url().to_string())?;
+    if r.status() == reqwest::StatusCode::NOT_FOUND {
+        return Ok(false);
+    }
+    if !r.status().is_success() {
+        return Err(format!("the source answered {}", r.status()));
+    }
+    if let Some(dir) = dest.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    }
+    let mut out = std::fs::File::create(tmp).map_err(|e| e.to_string())?;
+    let mut n: u64 = 0;
+    let mut body = r.bytes_stream();
+    while let Some(chunk) = body.next().await {
+        let chunk = chunk.map_err(|e| e.without_url().to_string())?;
+        n += chunk.len() as u64;
+        if n > MAX_FILE_BYTES {
+            return Err("the file is too big".into());
+        }
+        out.write_all(&chunk).map_err(|e| e.to_string())?;
+    }
+    out.sync_all().map_err(|e| e.to_string())?;
+    if n == 0 {
+        return Err("the file was empty".into());
+    }
+    std::fs::rename(tmp, dest).map_err(|e| e.to_string())?;
+    Ok(true)
 }
 
 async fn fetch(source: String, name: String, dest: PathBuf) {
     let tmp = dest.with_extension("rd5.part");
-    let result: Result<bool, String> = async {
-        let client = reqwest::Client::builder()
-            .timeout(Duration::from_secs(30 * 60))
-            .connect_timeout(Duration::from_secs(20))
-            .user_agent("waypoint-server")
-            .build()
-            .map_err(|e| e.to_string())?;
-        let r = client
-            .get(format!("{}/{name}", source.trim_end_matches('/')))
-            .send()
-            .await
-            .map_err(|e| e.to_string())?;
-        if r.status() == reqwest::StatusCode::NOT_FOUND {
-            return Ok(false);
-        }
-        if !r.status().is_success() {
-            return Err(format!("the source answered {}", r.status()));
-        }
-        if let Some(dir) = dest.parent() {
-            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-        }
-        let mut out = std::fs::File::create(&tmp).map_err(|e| e.to_string())?;
-        let mut n: u64 = 0;
-        let mut body = r.bytes_stream();
-        while let Some(chunk) = body.next().await {
-            let chunk = chunk.map_err(|e| e.to_string())?;
-            n += chunk.len() as u64;
-            if n > MAX_FILE_BYTES {
-                return Err("the file is too big".into());
-            }
-            out.write_all(&chunk).map_err(|e| e.to_string())?;
-        }
-        out.sync_all().map_err(|e| e.to_string())?;
-        if n == 0 {
-            return Err("the file was empty".into());
-        }
-        std::fs::rename(&tmp, &dest).map_err(|e| e.to_string())?;
-        Ok(true)
-    }
-    .await;
+    let result = download(&source, &name, &dest, &tmp).await;
     let mut j = lock(jobs());
     match result {
         Ok(true) => {
@@ -180,7 +198,13 @@ async fn file(
             .is_some_and(|age| age > STALE);
         if stale {
             let mut j = lock(jobs());
-            if !j.contains_key(&dest) {
+            let due = match j.get(&dest) {
+                None => true,
+                Some(Job::Failed(at)) => at.elapsed().is_ok_and(|e| e >= RETRY_FAILED),
+                Some(Job::Fetching | Job::None) => false,
+            };
+            // No more at once than new squares: each may be hundreds of megabytes.
+            if due && fetching_in(&j, dest.parent()) < MAX_FETCHING {
                 j.insert(dest.clone(), Job::Fetching);
                 tokio::spawn(fetch(source.clone(), name.clone(), dest.clone()));
             }
@@ -236,11 +260,7 @@ async fn file(
                 // A new file to fetch (up to hundreds of MB): each address may start only so many
                 // an hour, and the folder has a size limit.
                 let dir = dest.parent();
-                let fetching = j
-                    .iter()
-                    .filter(|(p, job)| matches!(job, Job::Fetching) && p.parent() == dir)
-                    .count();
-                if fetching >= MAX_FETCHING {
+                if fetching_in(&j, dir) >= MAX_FETCHING {
                     return Ok((
                         StatusCode::SERVICE_UNAVAILABLE,
                         [(header::RETRY_AFTER, "60")],
@@ -278,7 +298,21 @@ async fn file(
 
 #[cfg(test)]
 mod tests {
-    use super::valid_name;
+    use super::{download, valid_name};
+
+    #[tokio::test]
+    async fn a_failed_download_does_not_say_which_square() {
+        // The square says roughly where someone wanted a route, and the reason goes into the logs.
+        let dest = std::env::temp_dir().join(format!("waypoint-rd5-{}", std::process::id()));
+        let tmp = dest.with_extension("part");
+        let said = download("http://127.0.0.1:1/segments", "E0_N45.rd5", &dest, &tmp)
+            .await
+            .unwrap_err();
+        assert!(!said.is_empty());
+        for part in ["E0_N45", "127.0.0.1", "segments"] {
+            assert!(!said.contains(part), "{said}");
+        }
+    }
 
     #[test]
     fn square_names_are_checked() {
@@ -301,6 +335,10 @@ mod tests {
             "E5_N45.rd5.part",
             "E_N45.rd5",
             "E0005_N45.rd5",
+            "E05_N45.rd5",
+            "E005_N45.rd5",
+            "W0_N45.rd5",
+            "E5_S0.rd5",
         ] {
             assert!(!valid_name(bad), "{bad}");
         }

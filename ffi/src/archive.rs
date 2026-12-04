@@ -6,7 +6,7 @@
 //! in the log, or one that overlaps an activity already there by most of its time in the same
 //! sport (the same workout recorded twice: on the watch and here), is not added.
 
-use crate::api::open_store;
+use crate::api::{open_store, plain_name, plain_notes, MAX_IMPORT_POINTS};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::io::Read;
@@ -257,17 +257,20 @@ fn activity_of(
     z: &mut zip::ZipArchive<std::fs::File>,
     e: &ArchiveEntry,
 ) -> Result<(Activity, ActivityMeta), String> {
+    // The archive is a file from outside: its words are cleaned as for any imported file.
+    let notes = plain_notes(&e.description);
+    let name = (!e.name.is_empty()).then(|| plain_name(&e.name));
     let mut meta = ActivityMeta {
         source: "Strava".into(),
         source_id: format!("strava:{}", e.id),
-        notes: e.description.clone(),
+        notes: notes.clone(),
         ..Default::default()
     };
     let Some(file) = &e.file else {
         let (start, secs) = (e.start_ms.ok_or("no date")?, e.elapsed_s.ok_or("no time")?);
-        let (act, hand) =
-            edit::manual_activity(&e.name, e.sport, start, secs, e.distance_m, &e.description)
-                .map_err(|x| x.to_string())?;
+        let typed = name.as_deref().unwrap_or_default();
+        let (act, hand) = edit::manual_activity(typed, e.sport, start, secs, e.distance_m, &notes)
+            .map_err(|x| x.to_string())?;
         meta.manual = hand.manual;
         return Ok((act, meta));
     };
@@ -290,10 +293,11 @@ fn activity_of(
     if act.points.is_empty() {
         return Err(format!("{file} has no recorded samples"));
     }
-    // Strava's name and sport are the ones the person knows.
-    if !e.name.is_empty() {
-        act.name = e.name.chars().take(120).collect();
+    if act.points.len() > MAX_IMPORT_POINTS {
+        return Err(format!("{file} has more points than any real activity"));
     }
+    // Strava's name and sport are the ones the person knows.
+    act.name = name.unwrap_or_else(|| plain_name(&act.name));
     if e.sport != Sport::Other || act.sport == Sport::Other {
         act.sport = e.sport;
     }
@@ -339,7 +343,7 @@ pub(crate) fn import(a: &Value) -> Result<Value, String> {
                     let name = if e.name.is_empty() {
                         e.id.clone()
                     } else {
-                        e.name.clone()
+                        plain_name(&e.name)
                     };
                     problems.push(format!("{name}: {why}"));
                 }

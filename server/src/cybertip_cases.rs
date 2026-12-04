@@ -40,6 +40,14 @@ pub fn enqueue(db: &Db, kind: &str, item_id: &str, now: i64) -> rusqlite::Result
     } else {
         ("skipped", "this kind of item cannot be sent yet")
     };
+    // A case already finished with belongs to an earlier incident: when a hold begun since it
+    // was made is confirmed, it stays on record under its own number and a new one is made.
+    db.0.execute(
+        "UPDATE cybertip_cases SET item_id = item_id || '#' || case_id
+         WHERE kind = ?1 AND item_id = ?2 AND state IN ('sent', 'skipped') AND created_ms <
+           (SELECT COALESCE(MAX(started_ms), 0) FROM child_holds WHERE kind = ?1 AND item_id = ?2)",
+        params![kind, item_id],
+    )?;
     let n = db.0.execute(
         "INSERT OR IGNORE INTO cybertip_cases (kind, item_id, state, last_error, created_ms)
          VALUES (?1, ?2, ?3, ?4, ?5)",
@@ -49,6 +57,40 @@ pub fn enqueue(db: &Db, kind: &str, item_id: &str, now: i64) -> rusqlite::Result
         crate::moderation::log(db, kind, item_id, "cybertip_queued", why, now)?;
     }
     Ok(n > 0)
+}
+
+/// Something more was taken down under a hold already confirmed (a profile filled again). A case
+/// still waiting to be gathered takes it along; otherwise a case of its own is queued, which sends
+/// everything kept. An open hold needs nothing here: its confirmation makes the case.
+pub(crate) fn more_kept(db: &Db, kind: &str, item_id: &str, now: i64) -> rusqlite::Result<bool> {
+    let due: bool = db.0.query_row(
+        "SELECT EXISTS(SELECT 1 FROM child_holds
+                 WHERE kind = ?1 AND item_id = ?2 AND outcome = 'confirmed')
+           AND NOT EXISTS(SELECT 1 FROM child_holds
+                 WHERE kind = ?1 AND item_id = ?2 AND outcome = 'held')
+           AND NOT EXISTS(SELECT 1 FROM cybertip_cases WHERE kind = ?1 AND state = 'queued'
+                 AND (item_id = ?2 OR substr(item_id, 1, length(?2) + 1) = ?2 || '#'))",
+        params![kind, item_id],
+        |r| r.get(0),
+    )?;
+    if !due {
+        return Ok(false);
+    }
+    let n = db.0.execute(
+        "INSERT OR IGNORE INTO cybertip_cases (kind, item_id, created_ms)
+         VALUES (?1, ?2 || '#' || ?3, ?3)",
+        params![kind, item_id, now],
+    )?;
+    if n > 0 {
+        let why = "more was taken down after the case was made";
+        crate::moderation::log(db, kind, item_id, "cybertip_queued", why, now)?;
+    }
+    Ok(n > 0)
+}
+
+/// The item a case is about: a later case of the same item carries a number after `#`.
+fn item_of(case_item: &str) -> &str {
+    case_item.split('#').next().unwrap_or(case_item)
 }
 
 #[derive(Debug, Default, PartialEq)]
@@ -167,6 +209,8 @@ fn over_budget(files: usize, total: usize, size: i64) -> bool {
 }
 
 pub fn gather_head(db: &Db, kind: &str, id: &str) -> rusqlite::Result<Option<Head>> {
+    // A set-aside or follow-up case is numbered after `#`; what is kept is under the item itself.
+    let id = item_of(id);
     let head = match kind {
         "post" => gather_post(db, id)?,
         "comment" => gather_comment(db, id)?,
@@ -411,49 +455,77 @@ fn gather_comment(db: &Db, id: &str) -> rusqlite::Result<Option<Head>> {
     }))
 }
 
-/// A held profile: its bio, avatar and cover as `hold_profile` copied them (kept by account id).
-/// They are called readable only when the profile is public: a private profile's text may be
-/// sealed by the phone though its epoch says 0, and the server cannot tell which.
+/// One kept copy of something that was on a held profile.
+struct ProfileCopy {
+    kind: String,
+    epoch: i64,
+    body: Vec<u8>,
+    created_ms: i64,
+    /// None: made before this was recorded.
+    readable: Option<bool>,
+}
+
+/// A held profile: its bio, avatar and cover as `hold_profile` copied them (kept by account id),
+/// with any put up and taken down again while the hold stood. Whether each can be read was settled
+/// when it was copied. A copy from before that was recorded is called readable only when it is
+/// unlocked and the profile is public now: a private profile's text may be sealed under epoch 0.
 fn gather_profile(db: &Db, account: &str) -> rusqlite::Result<Option<Head>> {
     let mut st = db.0.prepare(
-        "SELECT kind, epoch, body, created_ms FROM held_evidence
-         WHERE item_id = ?1 AND kind IN ('profile', 'profile_avatar', 'profile_cover') ORDER BY kind",
+        "SELECT kind, epoch, body, created_ms, readable FROM held_evidence
+         WHERE item_id = ?1 AND kind LIKE 'profile%' ORDER BY kind",
     )?;
-    let rows: Vec<(String, i64, Vec<u8>, i64)> = st
+    let mut rows: Vec<ProfileCopy> = st
         .query_map([account], |r| {
-            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
+            Ok(ProfileCopy {
+                kind: r.get(0)?,
+                epoch: r.get(1)?,
+                body: r.get(2)?,
+                created_ms: r.get(3)?,
+                readable: r.get(4)?,
+            })
         })?
         .collect::<Result<_, _>>()?;
     if rows.is_empty() {
         return Ok(None);
     }
-    let open_profile =
+    let open_now =
         db.0.query_row(
             "SELECT is_public FROM profiles WHERE account_id = ?1",
             [account],
-            |r| r.get::<_, i64>(0),
+            |r| r.get::<_, bool>(0),
         )
         .optional()?
-        .unwrap_or(0)
-            != 0;
-    let incident = rows.iter().map(|r| r.3).min().unwrap_or(0);
+        .unwrap_or(false);
+    for r in &mut rows {
+        r.readable = r.readable.or(Some(r.epoch == 0 && open_now));
+    }
+    // The profile was public when its text was kept readable (an older copy: it is public now).
+    let public = rows
+        .iter()
+        .any(|r| r.kind.split('#').next() == Some("profile") && r.readable == Some(true));
+    let incident = rows.iter().map(|r| r.created_ms).min().unwrap_or(0);
+    let mut seen = std::collections::HashMap::new();
     let files: Vec<MaterialFile> = rows
         .into_iter()
-        .map(|(k, epoch, body, ms)| {
-            let readable = epoch == 0 && open_profile;
+        .map(|copy| {
+            let readable = copy.readable == Some(true);
+            let part = match copy.kind.split('#').next() {
+                Some("profile_avatar") => "avatar",
+                Some("profile_cover") => "cover",
+                _ => "bio",
+            };
+            let n = seen.entry(part).and_modify(|n| *n += 1).or_insert(1);
+            let number = if *n > 1 {
+                format!("-{n}")
+            } else {
+                String::new()
+            };
+            let ext = if readable { "bin" } else { "sealed" };
             MaterialFile {
-                name: format!(
-                    "{}.{}",
-                    match k.as_str() {
-                        "profile_avatar" => "avatar",
-                        "profile_cover" => "cover",
-                        _ => "bio",
-                    },
-                    if readable { "bin" } else { "sealed" }
-                ),
-                bytes: body,
+                name: format!("{part}{number}.{ext}"),
+                bytes: copy.body,
                 readable,
-                stored_ms: ms,
+                stored_ms: copy.created_ms,
             }
         })
         .collect();
@@ -464,7 +536,7 @@ fn gather_profile(db: &Db, account: &str) -> rusqlite::Result<Option<Head>> {
             incident_ms: incident,
             account_id: Some(account.into()),
             username: None,
-            public: open_profile,
+            public,
             files,
             left_out: 0,
         },
@@ -668,8 +740,8 @@ fn after_finish_failure(d: &Due, report: i64, f: Failure, fresh: bool) -> Settle
 /// Writes a try's end into the database, with its log line, in one transaction.
 fn record(db: &Db, d: &Due, settle: &Settle, now: i64) -> rusqlite::Result<()> {
     let tx = db.0.unchecked_transaction()?;
-    let log =
-        |action: &str, why: &str| crate::moderation::log(db, &d.kind, &d.item_id, action, why, now);
+    let item = item_of(&d.item_id);
+    let log = |action: &str, why: &str| crate::moderation::log(db, &d.kind, item, action, why, now);
     match settle {
         Settle::Sent(report) => {
             note(

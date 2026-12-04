@@ -113,23 +113,33 @@ async fn segments_efforts_and_leaderboards() {
         .0,
         StatusCode::BAD_REQUEST
     );
-    // Flags hide an effort; you cannot flag your own.
+    // Five brand-new accounts cannot take someone's time off the board: only reports, weighed
+    // by how long members have been here (moderation.rs), can. The old unweighed "flag" address
+    // is gone.
     let bobs = board["rows"][0]["effort_id"].as_str().unwrap().to_string();
-    assert_eq!(
-        s.post(&b, &format!("/v1/efforts/{bobs}/flag"), json!({}))
+    for i in 0..5 {
+        let crowd = s.person(&format!("flag{i}")).await;
+        assert_eq!(
+            s.post(&crowd, &format!("/v1/efforts/{bobs}/flag"), json!({}))
+                .await
+                .0,
+            StatusCode::NOT_FOUND
+        );
+        assert_eq!(
+            s.post(
+                &crowd,
+                "/v1/reports",
+                json!({"kind": "effort", "id": bobs, "code": "other"})
+            )
             .await
             .0,
-        StatusCode::BAD_REQUEST
-    );
-    for i in 0..5 {
-        let flagger = s.person(&format!("flag{i}")).await;
-        s.post(&flagger, &format!("/v1/efforts/{bobs}/flag"), json!({}))
-            .await;
+            StatusCode::CREATED
+        );
     }
     let (_, board) = s.get(&a, &format!("/v1/segments/{seg}/leaderboard")).await;
     assert_eq!(
-        board["rows"][0]["display_name"], "ada",
-        "flagged off for review"
+        board["rows"][0]["display_name"], "bob",
+        "new accounts alone hide nothing"
     );
     // Its maker cannot delete a segment others have used.
     assert_eq!(
@@ -925,4 +935,36 @@ async fn the_export_holds_the_account_s_data_and_deletion_removes_all_of_it() {
             .unwrap()
     });
     assert_eq!(kept, cid);
+}
+
+/// The mail password and each code travel on that connection: a setting that would send them
+/// unencrypted across a network leaves email off.
+#[tokio::test]
+async fn email_stays_off_when_the_setting_would_send_the_password_unencrypted() {
+    let available = |url: &'static str| async move {
+        let s = Server::with("mail-clear", move |c| waypoint_server::Config {
+            smtp_url: Some(url.into()),
+            mail_from: Some("Waypoint <noreply@example.org>".into()),
+            ..c
+        });
+        let p = s.person("kay").await;
+        s.get(&p, "/v1/me/email").await.1["available"] == true
+    };
+    for url in [
+        "smtp://user:pass@mail.example.org:587",
+        "smtp://user:pass@mail.example.org:587?tls=opportunistic",
+        "smtp://user:pass@localhost.example.org:25",
+        "not a setting",
+    ] {
+        assert!(!available(url).await, "{url}");
+    }
+    for url in [
+        "smtps://user:pass@mail.example.org:465",
+        "smtp://user:pass@mail.example.org:587?tls=required",
+        "smtp://localhost:25",
+        "smtp://127.0.0.1:25",
+        "smtp://[::1]:25",
+    ] {
+        assert!(available(url).await, "{url}");
+    }
 }

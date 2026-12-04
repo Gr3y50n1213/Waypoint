@@ -53,6 +53,19 @@ async fn signed_in(s: &Server, token: &str) -> StatusCode {
     s.call(Method::GET, "/v1/me", None, Some(token)).await.0
 }
 
+/// Whether the account is on the server. (A restore ends every sign-in, so a token would not say.)
+fn has_account(s: &Server, account_id: &str) -> bool {
+    s.state.with_db(|db| {
+        db.conn()
+            .query_row(
+                "SELECT EXISTS(SELECT 1 FROM accounts WHERE account_id = ?1)",
+                [account_id],
+                |r| r.get(0),
+            )
+            .unwrap()
+    })
+}
+
 #[tokio::test]
 async fn a_restore_deletes_again_what_was_deleted_since_the_backup() {
     let s = Server::new("del-data");
@@ -69,8 +82,9 @@ async fn a_restore_deletes_again_what_was_deleted_since_the_backup() {
     ops::restore(&cfg, &day).unwrap();
 
     let s = start(dir);
-    assert_eq!(signed_in(&s, &ana.token).await, StatusCode::UNAUTHORIZED);
-    assert_eq!(signed_in(&s, &ben.token).await, StatusCode::OK);
+    assert!(!has_account(&s, &ana.id), "deleted again");
+    assert!(has_account(&s, &ben.id));
+    assert_eq!(signed_in(&s, &ben.token).await, StatusCode::UNAUTHORIZED);
 }
 
 #[tokio::test]
@@ -95,8 +109,9 @@ async fn the_backups_know_of_later_deletions_when_the_whole_data_folder_is_lost(
     ops::restore(&cfg, &day).unwrap();
 
     let s = start(dir.clone());
-    assert_eq!(signed_in(&s, &ana.token).await, StatusCode::UNAUTHORIZED);
-    assert_eq!(signed_in(&s, &ben.token).await, StatusCode::OK);
+    assert!(!has_account(&s, &ana.id), "deleted again");
+    assert!(has_account(&s, &ben.id));
+    assert_eq!(signed_in(&s, &ben.token).await, StatusCode::UNAUTHORIZED);
     // Her name is free again, as after any deletion, and a second start changes nothing.
     let again = s.person("ana").await;
     let s = start(stop(s));

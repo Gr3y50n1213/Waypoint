@@ -154,3 +154,10 @@ Items 19 to 29 and 41 to 46 were handed to the project lead by the visionary and
 61. **A blurred item has no appeal, and its owner is not told** (only hidden items can be appealed). The pages now say so. Whether the law allows it (DSA articles 17 and 20) is a lawyer question; building both is the safer answer.
 62. **Older documents disagree with later decisions** (found by a cold read, 2026-12-03): `UI-SPEC.md` and `AGENT-GUARDRAILS.md` still name an orange accent where ADR 0007 chose Moss; `PLAN.md` names `flutter_rust_bridge` where the bridge is one `call(method, json)`; `CLAUDE.md` points to `docs/work-order.md` (2026-11-07) as what to build next, while `docs/ROADMAP.md` is the current list. Follow the ADR, the code and the roadmap. Changing the owner's rule files needs the owner.
 63. **A profile cleared after reports cannot be put back** (found 2026-12-03). Moderation deletes its photos, cover and bio (`safety::clear_profile_media`), so a successful appeal clears the strike but restores nothing. The owner of the profile can set them again from their phone. Either keep a sealed copy until the appeal time has passed, or say so in the appeal screen and the terms.
+
+## Open 2026-12-03 (second round of security checks)
+
+Product choices, not changed yet.
+
+68. **The lock screen shows heart rate during a recording and names in notifications.** A product choice; an option to hide them would need a mock-up.
+72. **Maps download automatically by default, and there is no in-app notice when the terms or privacy policy change.** Both are product questions for the owner (and the second for a lawyer).

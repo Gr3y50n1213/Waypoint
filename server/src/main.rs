@@ -12,6 +12,7 @@ usage:
   waypoint-server backup <folder>  copy the database and secrets into a new folder
   waypoint-server restore <folder> put a backup into an empty data folder (server stopped)
   waypoint-server deletions <backups folder>  note lately deleted accounts in each backup
+  waypoint-server prune <backups folder>      remove safety copies older than 30 days
   waypoint-server cybertip status  child-safety reports to NCMEC: counts only (check: test the login, retry: try again)
   waypoint-server pool list        storage nodes (approve <id>, block <id>, resume after a restore)
   waypoint-server storage [id]     run a storage node (WAYPOINT_STORAGE_*), or print its id
@@ -35,6 +36,8 @@ admin (on the server only, never over the web):
   waypoint-server admin suspend <username>         end its sessions; it may sign in only to appeal,
                                                    download its data or delete itself
   waypoint-server admin unsuspend <username>
+  waypoint-server admin delete <username> --yes    delete an account and what is stored for it,
+                                                   as its owner would. It cannot be undone
 
 settings come from the environment: WAYPOINT_DATA, WAYPOINT_BIND, WAYPOINT_PUBLIC_URL,
 WAYPOINT_REGISTRATION (open, invite or closed), WAYPOINT_TRUST_CLOUDFLARE, WAYPOINT_QUOTA_MB,
@@ -120,6 +123,15 @@ fn main() {
             })
         }),
         Some("restore") => folder_command(&args, |f| ops::restore(&config, f)),
+        Some("prune") => folder_command(&args, |f| {
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_err(|e| e.to_string())?;
+            for name in ops::prune_safety_copies(f, now.as_millis() as u64)? {
+                println!("removed {name}: a safety copy older than 30 days");
+            }
+            Ok(())
+        }),
         Some("deletions") => folder_command(&args, |f| {
             waypoint_server::deletions::spread(&config, f).map(|_| ())
         }),
@@ -178,6 +190,11 @@ fn admin(config: &Config, args: &[String]) -> i32 {
         // Signed by this node's key, so outside the plain database call.
         "hide" => state.set_hidden(arg(1), arg(2), true),
         "unhide" => state.set_hidden(arg(1), arg(2), false),
+        // Writes the ledger too, so outside the plain database call.
+        "delete" if arg(2) == "--yes" => state
+            .delete_account(arg(1))
+            .map(|()| println!("the account was deleted")),
+        "delete" => Err("this cannot be undone: add --yes after the username".into()),
         _ => state.with_db(|db| match arg(0) {
             "invite" => {
                 let count = arg(1).parse().unwrap_or(1).clamp(1, 100);
@@ -262,10 +279,16 @@ fn offsite_command(config: &Config, args: &[String]) -> i32 {
     };
     let done = rt.block_on(async {
         match (args.first().map(String::as_str), args.get(1), args.get(2)) {
-            (Some("send"), Some(folder), None) => off
-                .send(Path::new(folder))
-                .await
-                .map(|(name, removed)| println!("sent {name}; removed {removed} older copies")),
+            (Some("send"), Some(folder), None) => {
+                let sent = off.send(Path::new(folder)).await;
+                // Noted for doctor and the owner's page, whichever way it went.
+                let name = match &sent {
+                    Ok((name, _)) => name.clone(),
+                    Err(_) => String::new(),
+                };
+                ops::note_offsite(config, &name, sent.as_ref().err());
+                sent.map(|(name, removed)| println!("sent {name}; removed {removed} older copies"))
+            }
             (Some("list"), None, None) => off.list().await.map(|names| {
                 for n in names {
                     println!("{n}");

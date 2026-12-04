@@ -893,8 +893,11 @@ class ServerClubService extends ClubService {
 
   // ---- segments on the map and public routes ----
 
-  String _boxText((double, double, double, double) b) =>
-      [b.$1, b.$2, b.$3, b.$4].map((v) => v.toStringAsFixed(5)).join(',');
+  /// The only way a box reaches the server: never its exact edges (MapStore.coarseBox).
+  String _boxText((double, double, double, double) exact) {
+    final b = MapStore.coarseBox(exact);
+    return [b.$1, b.$2, b.$3, b.$4].map((v) => v.toStringAsFixed(5)).join(',');
+  }
 
   @override
   Future<List<Segment>> segmentsIn((double, double, double, double) box) async {
@@ -1985,15 +1988,10 @@ class ServerClubService extends ClubService {
         max(box.$4, lon),
       );
     }
-    // The server answers for areas up to 2 degrees across; bigger activities are rare.
-    if (box.$3 - box.$1 > 2 || box.$4 - box.$2 > 2) return const [];
-    final bbox = [
-      box.$1,
-      box.$2,
-      box.$3,
-      box.$4,
-    ].map((v) => v.toStringAsFixed(5)).join(',');
-    final b = await _ok('GET', '/v1/segments?bbox=$bbox', 'segment');
+    // The server answers for areas up to 2 degrees across, and rounding to whole cells can add a
+    // tenth; bigger activities are rare.
+    if (box.$3 - box.$1 > 1.9 || box.$4 - box.$2 > 1.9) return const [];
+    final b = await _ok('GET', '/v1/segments?bbox=${_boxText(box)}', 'segment');
     Map<String, String> prefs = const {};
     try {
       prefs = await _backend.prefsGet();

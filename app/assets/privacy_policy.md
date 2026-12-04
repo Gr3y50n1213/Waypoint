@@ -1,6 +1,6 @@
 # Waypoint privacy policy
 
-Last updated 16 November 2026. Draft for review, not yet in force. It takes effect on [OWNER: the date it takes effect].
+Last updated 3 December 2026. Draft for review, not yet in force. It takes effect on [OWNER: the date it takes effect].
 
 Waypoint records your workouts on your phone. This page says what Waypoint keeps, where, for how long, who can see it, and what you can do about it. In short: your activities stay on your phone; anything private that goes to a server is locked on your phone first, so the server cannot read it; what you choose to make public can be read by anyone, including the server; and nothing about you is sold, used for ads or tracked.
 
@@ -13,7 +13,7 @@ Waypoint records your workouts on your phone. This page says what Waypoint keeps
 
 ## The short version
 
-- You can use Waypoint without an account. Then nothing about you reaches any server.
+- You can use Waypoint without an account. Your workouts and details about you then stay on your phone. The app still fetches maps from our server, by itself unless you turn that off (see "Maps").
 - With an account, your activities, routes, heart rate, private profile, followers-only posts and messages are locked on your phone before they are sent. The server keeps scrambled data it has no key for.
 - What you make public (a public profile, public post, public route, segment time or public event) can be read by anyone, including the server, the person who runs it, and Cloudflare, which carries the connection.
 - No ads, no analytics, no tracking, no selling of data.
@@ -48,8 +48,9 @@ The server, the person who runs it, and Cloudflare (which carries the connection
 - Anything you make public: public posts with everything in them (route, heart rate, distance, times, words, photos and videos), comments on public posts, public routes, segments you draw, segment times (the time, the day and the name you chose), challenge entries, and public clubs and events. A public post's photos are locked, but the key travels inside the public post, so anyone who can read the post can open them.
 - Who you follow and who follows you, and who you blocked. A newer way of following, in which the server cannot see who follows whom, is being introduced. This policy will be updated when it is in use for everyone.
 - Which clubs and conversations you are in, who cheered which post, when messages are sent (not what they say), and who you chose to watch a live share (not where you are).
+- The plain facts around locked things: what kind of post it is and who it is for; who answered an event, and how; a private club challenge's kind, target and dates; how far you have read each chat, and whether you muted it or send read receipts.
 - The notifications kept for you (for example "someone cheered your post"): the newest 1,000.
-- For each signed-in device: the name you gave it, when it signed in and was last seen, and how it signed in (password, passkey, pairing or device key). For each passkey: its public part, the name you gave it, and when it was made and last used.
+- For each signed-in device: its name (your phone's maker and model unless you change it), when it signed in and was last seen, and how it signed in (password, passkey, pairing or device key). For each passkey: its public part, the name you gave it, and when it was made and last used.
 - If you turn on notifications: the push token or push address of that phone.
 - An email address, only if you add one. It is never shown to anyone. [NEEDS CODE: the app has no screen to add an email address yet; server/src/email.rs exists. Remove this line if the feature will not ship.]
 - Reports, as described under "Reports, moderation and automatic checks".
@@ -60,10 +61,18 @@ Your password is never sent to the server in any form it could use. Waypoint sig
 ## Your internet address
 
 - The server sees your internet (IP) address while you are connected, as any website does. Cloudflare sees it too.
-- The server never writes addresses to disk or to its logs. It holds them only in its memory, to stop one address flooding the server: a count of requests per minute; of costly requests (new map squares, path data, pairing a device, chat requests) per hour; and of new accounts per day.
+- The server never writes addresses to disk or to its logs. It holds them only in its memory, to stop one address flooding the server: a count of requests per minute; of costly requests (map files, path data, pairing a device, chat requests, follow requests and email codes) per hour; and of new accounts per day.
 - Each count is dropped once its time window has passed, so an address is held for at most one day, and everything is forgotten whenever the server restarts.
 - If you use a VPN or Tor, the server sees that address instead.
-- When you download maps or path data, the server learns which area you asked for, together with your address, while it answers. It does not keep this, and maps need no account. The server fetches map pictures from public sources itself; those sources see the server, never you.
+- Asking for maps is a request like any other: see "Maps" below.
+
+## Maps
+
+- Maps download by themselves, with no account. This is on by default and waits for Wi-Fi unless you change it; you can switch it off under You, Offline maps.
+- The app asks for standard map squares about 100 km across for where you are and where your activities start, for path data in bigger squares, and for detailed Terrain and Satellite pictures of the area about 5 km across that you are in, record in or often start from. These downloads never send your exact position.
+- So the server, and Cloudflare, can see with your internet address roughly where you are or train, to within about 5 km, and while you record, that you move from one such area to the next. Looking at a part of the map that is not on your phone yet asks for that part, as closely as you zoom.
+- The server keeps no record of who asked for what. It fetches map pictures from public sources itself; those sources see the server, never you.
+- When you search the map for shared routes or segments, or look for the segments on one of your activities, the app asks the server for that area, signed in, with its edges rounded outward to squares of about 5 km. Nothing more exact is sent, and the server keeps no record of it.
 
 ## Health Connect
 
@@ -87,7 +96,7 @@ Only if you turn it on, on Android.
 
 - On phones with Google Play, the Google Play version of Waypoint can be woken at once through Google's push service (Firebase Cloud Messaging). The wake-up carries nothing about you: no names, no words, no account. Google learns that a phone was woken, and handles the push token under its own terms.
 - If you use a UnifiedPush app such as ntfy instead, its server sees only that something changed. You choose that server.
-- Without either, the app checks for news about every 15 minutes. The F-Droid version contains no Google code at all.
+- Without either, the app checks for news about every 15 minutes. The F-Droid version contains no Google Play services or Firebase.
 
 ## Health data and your consent
 
@@ -124,8 +133,9 @@ Giving data is up to you. You need a username and password to make an account; w
 - Notifications: the newest 1,000 for each account.
 - Internet addresses: in memory only, at most one day, as above.
 - Reports, warnings ("strikes"), appeals and the moderation log: see "Reports, moderation and automatic checks".
-- Server backups: a daily copy is kept for 14 days on the server computer, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. If a backup has to be restored, accounts deleted since it was made are deleted again; for this the server keeps their random account numbers, and nothing else about them, for 32 days. [OWNER: switch off-site backups on before publishing; this text assumes they are.]
-- The ledger: a public record of account changes, so no server can quietly swap someone's keys. For each account it holds a random account number, its public keys, a scrambled stand-in for the username (never the username itself) and the day of each change. It is kept after you delete your account, because a record that could be edited would prove nothing. Deleting adds a "deleted" line and frees your username.
+- Server backups: a daily copy is kept for 14 days on the server computer, a copy made before the server is updated for 30 days, and a locked copy for 30 days off site. Something you delete can therefore remain in a backup for up to 30 days, and is then gone. If a backup has to be restored, accounts deleted since it was made are deleted again; for this the server keeps their random account numbers, and nothing else about them, for 32 days.
+- The fingerprint of a hidden public photo (see "Reports, moderation and automatic checks"), and the id, never the picture, of a photo taken off a post that was out: up to a year.
+- The ledger: a public record of account changes, so no server can quietly swap someone's keys. For each account it holds a random account number, its public keys (those of each device, and a short fingerprint of each passkey), a scrambled stand-in for the username (never the username itself) and the day of each change, including when a device or passkey was added or removed. It is kept after you delete your account, because a record that could be edited would prove nothing. Deleting adds a "deleted" line and frees your username.
 - Signed decisions to hide or show a public item: kept, so no server can quietly undo one. They name the item, not a person.
 
 ## Who else handles your data
@@ -160,7 +170,7 @@ Wherever you live, you can:
 How to use them:
 
 - In the app: export your activities (You, Your data, Export), change your profile, delete your account.
-- A copy of what the server holds about you: in the app, You, Settings, Download what the server holds. It includes what moderation decided about your things, your warnings and appeals, and how your own reports were judged. Locked items come out locked, for your phone to open. While a child-safety report about something of yours is still open, that item is left out until the hold ends. [LAWYER: confirm this restriction of the right of access.] It also has your ledger entries and the list of your photos and videos; the pictures themselves stay on your phone and can each be fetched again.
+- A copy of what the server holds about you: in the app, You, Settings, Download what the server holds. It includes what moderation decided about your things, your warnings and appeals, and how your own reports were judged. Locked items come out locked, for your phone to open; your locked backups are listed, not included, because your phone holds the originals. While a child-safety report about something of yours is still open, what was done about that item is left out until the hold ends. [LAWYER: confirm this restriction of the right of access.] It also has your ledger entries and the list of your photos and videos; the pictures themselves stay on your phone and can each be fetched again.
 - By email, to the contact address above. To protect your account, we act only on a request we can tie to the account: one sent from the verified email address on the account, or confirmed by signing in to the app.
 - We answer within one month. If a request is complex, we may take up to two more months, and we will tell you why within the first month. Where a US state law sets its own deadline, we keep to whichever is shorter.
 - It is free, and we do not treat you differently for using your rights.
@@ -175,7 +185,7 @@ How to use them:
 ## Reports, moderation and automatic checks
 
 - Anyone signed in can report a post, comment, message, profile, club, event, segment, segment time, route or challenge. Anyone, with or without an account, can send a notice about illegal content through the Report page on the website.
-- A report keeps what was reported, the reason, when, who sent it, and how much it counted. It carries no words of the reporter's own and nothing of what they saw: the reporter only picks a reason. Once a report is settled (when the time to appeal is over, or after 90 days at most), it no longer says who sent it. Nothing about where anyone was or which device they used.
+- A report keeps what was reported, the reason, when, who sent it, and how much it counted. It carries no words of the reporter's own and nothing of what they saw: the reporter only picks a reason. Once a report is settled (when the time to appeal is over, or after 90 days at most), it no longer says who sent it. Two smaller records name reporters for longer, so that groups cannot gang up on someone and false alarms are limited: which members reported together (90 days), and who started a child-safety hold (180 days after it ends). Nothing about where anyone was or which device they used.
 - Weighted reports (on unless the server's operator switches them off): each report counts according to how long the reporter has been a member and how often their reports were upheld. When enough reports add up, something shared is blurred for everyone; with more, from at least three members, it is hidden and its poster gets a warning ("strike"). Strikes stop counting after 90 days. Several active strikes limit posting for a time, or suspend the account. This is an automatic decision, and no person at Waypoint reviews it. You are told which rule applied and how it was decided, and you can appeal once within 30 days, also while your account is suspended. An appeal is a second automatic count that uses only the reports of long-standing members; if it comes out low, the item is put back and the strike is cleared. Reporters are told whether their report led to anything, never who else reported. [LAWYER: GDPR article 22 may require a person on request.]
 - Child-safety reports are never decided by scores. A qualifying report hides the item at once and keeps a sealed copy as evidence. If at least three independent members report it as child sexual abuse within 30 days, the copy is kept and the server sends it to the authorities itself; if they do not, the hold ends and the copy is deleted. No person opens or looks at it. Holds cover posts, comments and profile photos: a held profile's photos and bio are taken down at once and kept sealed. Messages are locked so that the server cannot see them; reporting one stops that person messaging you. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.] If you delete your own post while someone else's comment under it is held, the post goes and the held comment alone is kept, sealed, until the hold ends. [LAWYER: ADR 0029 open points on 18 U.S.C. 2258A and false reports.]
 - Notices from the website (intimate images, copyright, illegal content) act automatically when they are complete. No person reads them. An intimate-image notice removes the item within 48 hours. A copyright notice removes it, and it is put back after the waiting period if the poster sends a counter-notice, unless the sender says they have gone to court. [NEEDS CODE: the website notice form and its automatic handling.]
@@ -209,7 +219,7 @@ How to use them:
 
 ## Changes
 
-When this policy changes, the date at the top changes. The app tells you about anything important before it takes effect. Earlier versions stay readable in Waypoint's public source code at https://github.com/Gr3y50n1213/Waypoint.
+When this policy changes, the date at the top changes, and we say so on our website before anything important takes effect. [NEEDS CODE: the app has no way to show such a notice yet.] Earlier versions stay readable in Waypoint's public source code at https://github.com/Gr3y50n1213/Waypoint.
 
 ## Contact
 

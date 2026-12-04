@@ -229,6 +229,14 @@ part "backup and restore drill (step 10)"
 check "the daily backup was made" test -f "/var/backups/waypoint/$(date -u +%F)/waypoint.db"
 op "deploy/vps/dc.sh exec -T backup waypoint-server backup /backups/drill" > "$work/backup.log" 2>&1
 check "a backup on demand" test -f /var/backups/waypoint/drill/waypoint.db
+# Safety copies made before updates are removed once older than the 30 days the policy allows.
+recent="/var/backups/waypoint/before-update-$(date -u +%Y%m%d)-0000"
+cp -a /var/backups/waypoint/drill /var/backups/waypoint/before-update-20200101-0000
+cp -a /var/backups/waypoint/drill "$recent"
+op "deploy/vps/dc.sh exec -T backup waypoint-server prune /backups" > "$work/prune.log" 2>&1
+check "an old safety copy is removed" test ! -e /var/backups/waypoint/before-update-20200101-0000
+check "a new one is kept" test -f "$recent/waypoint.db"
+rm -rf "$recent"
 key=$(op "deploy/vps/wp.sh node-key" 2>/dev/null)
 check "the node has a key" test -n "$key"
 (cd "$app" && deploy/vps/restore-drill.sh /var/backups/waypoint/drill "$key") > "$work/drill.log" 2>&1
@@ -316,6 +324,8 @@ for _ in $(seq 1 45); do
 done
 check "the day's copy went off site (got $sent)" test "$sent" = yes
 [ "$sent" = yes ] || logs | tail -n 15
+op "deploy/vps/wp.sh doctor" > "$work/doctor-offsite.log" 2>&1
+check "doctor says when the last copy went off site" grep -q "last good off-site copy" "$work/doctor-offsite.log"
 
 part "restore onto an empty node (RUNBOOK, Restoring)"
 # A copy brought by hand belongs to the person who brought it.

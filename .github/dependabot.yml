@@ -22,3 +22,8 @@ updates:
     directory: /deploy
     schedule: { interval: weekly }
     cooldown: { default-days: 14 }
+  # The images named in the compose files (the web front among them) are a list of their own.
+  - package-ecosystem: docker-compose
+    directory: /deploy
+    schedule: { interval: weekly }
+    cooldown: { default-days: 14 }

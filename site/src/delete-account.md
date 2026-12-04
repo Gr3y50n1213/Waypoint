@@ -1,6 +1,6 @@
 # Delete your Waypoint account
 
-Draft, 16 November 2026. You can delete your account at any time. This page says how, what goes, and the few things that stay, and why.
+Draft, 3 December 2026. You can delete your account at any time. This page says how, what goes, and the few things that stay, and why.
 
 ## In the app
 Open **You**, then **Settings**, then **Account**, then **Delete account**, and confirm by signing in again with your password or passkey. It happens at once.
@@ -32,9 +32,9 @@ If you cannot do that:
 ## What is kept, and why
 - **The ledger entry.** Waypoint keeps a public record of account keys, so that no server can quietly swap someone's keys and read their messages. Your entries hold a random account number, your public keys, a scrambled stand-in for your username (never the username itself) and the day of each change. They stay, with a "deleted" line added, because a record that could be edited would prove nothing. Nothing in them is your content.
 - **Signed decisions to hide or show an item.** They name the item, not you, and stay so no server can quietly undo one.
-- **Reports.** Reports you made stay, with your name removed, so a decision already made can still be counted again if it is appealed. Reports about your items are settled after at most 90 days (longer only while a child-safety hold runs); anything the reporter chose to show us is erased then. The rest of the report stays for 12 months after that, and the moderation log for 24 months; then they are deleted.
+- **Reports.** Reports you made stay, with your name removed, so a decision already made can still be counted again if it is appealed. Reports about your items are settled after at most 90 days (longer only while a child-safety hold runs). The report stays for 12 months after that, and the moderation log for 24 months; then they are deleted.
 - **Evidence of child sexual abuse.** If at least three independent members reported an item of yours as child sexual abuse, it is moved to a sealed store and kept for one year, or longer if the law or the authorities require, and then deleted. The server sends it to the authorities itself, and nobody opens it. If fewer reported it, the held copy is deleted when the 30-day hold ends. Deleting the account does not end a hold. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.]
-- **Backups.** The server's daily copies are replaced as they age: the copy on the server computer within 14 days, and the locked off-site copy within 30 days. Until then your data sits in them, unused. If a backup ever has to be restored, the server deletes your account from it again; for this it keeps your random account number, and nothing else about you, for 32 days. If the server computer itself were lost, a deletion made in the last day or so before the loss might not be known: if your account came back, delete it again. [OWNER: switch off-site backups on before publishing; this text assumes they are.]
+- **Backups.** The server's daily copies are replaced as they age: the copy on the server computer within 14 days, a copy made before the server was updated within 30 days, and the locked off-site copy within 30 days. Until then your data sits in them, unused. If a backup ever has to be restored, the server deletes your account from it again; for this it keeps your random account number, and nothing else about you, for 32 days. If the server computer itself were lost, a deletion made in the last day or so before the loss might not be known: if your account came back, delete it again.
 - **Your invite code.** If you joined with one, the code stays used, without your name.
 
 ## Your phone

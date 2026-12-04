@@ -67,7 +67,17 @@ struct Offer {
     challenge: String,
 }
 
-async fn start(State(s): State<Shared>, Json(req): Json<Start>) -> ApiResult<Offer> {
+async fn start(
+    State(s): State<Shared>,
+    addr: Option<axum::Extension<crate::ratelimit::ClientAddr>>,
+    Json(req): Json<Start>,
+) -> ApiResult<Offer> {
+    crate::ratelimit::costly(
+        &s,
+        addr.as_ref().map(|a| &a.0),
+        "device-start",
+        crate::ratelimit::SIGN_IN_STARTS_PER_HOUR,
+    )?;
     let bad = || ApiError::new(StatusCode::BAD_REQUEST, "bad message");
     if req.account_id.is_empty() || req.account_id.len() > MAX_ACCOUNT_ID || req.device.len() > 64 {
         return Err(bad());

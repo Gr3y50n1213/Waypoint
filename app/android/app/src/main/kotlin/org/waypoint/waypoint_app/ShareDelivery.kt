@@ -84,11 +84,7 @@ class ShareDelivery(private val activity: Activity) {
         // A track copied as text is cleared after a minute, as other private copies are (full
         // review 2026-11-17), unless something else was copied meanwhile.
         if (mode == "text") {
-            val text = clip.getItemAt(0).text?.toString()
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                val now = cm.primaryClip?.getItemAt(0)?.text?.toString()
-                if (now == text && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) cm.clearPrimaryClip()
-            }, MainActivity.CLIP_CLEAR_MS)
+            clip.getItemAt(0).text?.toString()?.let { clearCopyLater(cm, it) }
         }
         return mode
     }
@@ -133,4 +129,19 @@ class ShareDelivery(private val activity: Activity) {
 
     /** Whether Save to Photos works without a permission prompt on this phone. */
     fun photosSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+}
+
+/** Clears a private text copy from the clipboard after a minute (ShareFiles.shouldClearCopy). */
+fun clearCopyLater(cm: ClipboardManager, copied: String) {
+    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+        val clip = cm.primaryClip
+        val current = clip?.getItemAt(0)?.text?.toString()
+        if (ShareFiles.shouldClearCopy(clip == null, current, copied)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                cm.clearPrimaryClip()
+            } else {
+                cm.setPrimaryClip(ClipData.newPlainText("", ""))
+            }
+        }
+    }, MainActivity.CLIP_CLEAR_MS)
 }

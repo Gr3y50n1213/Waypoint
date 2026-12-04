@@ -23,6 +23,7 @@ import 'format.dart';
 import 'models.dart' show sportLabelForKey;
 import 'social_service.dart';
 import 'theme.dart';
+import 'safety_sheets.dart';
 
 // Challenges (wireframes docs/design/wireframes/clubs-screens.html, sections 4 and 5): the
 // Challenges view of the Feed, one challenge with its standings, and starting one.
@@ -479,7 +480,20 @@ class _ChallengePageState extends State<ChallengePage> {
         child: ContentColumn(
           child: Column(
             children: [
-              WpTopBar(title: c.title),
+              WpTopBar(
+                title: c.title,
+                trailing: WpMenuButton<int>(
+                  items: const [
+                    WpMenuItem(0, 'Report challenge', icon: WpIcons.flag),
+                  ],
+                  onSelected: (_) => showReport(
+                    context,
+                    widget.deps,
+                    kind: ReportKind.challenge,
+                    id: c.id,
+                  ),
+                ),
+              ),
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: _load,

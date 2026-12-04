@@ -176,3 +176,49 @@ async fn open_sea_bad_names_and_no_source_are_told_apart() {
         StatusCode::NOT_FOUND
     );
 }
+
+/// Old copies are fetched again in the background, but no more of them at once than new squares:
+/// each may be hundreds of megabytes on its way to the disk, and anyone may ask.
+#[tokio::test]
+async fn old_copies_are_refreshed_only_a_few_at_a_time() {
+    let hits = Arc::new(AtomicUsize::new(0));
+    let h = hits.clone();
+    let app = Router::new().route(
+        "/segments4/{file}",
+        get(move || {
+            let h = h.clone();
+            async move {
+                h.fetch_add(1, Ordering::SeqCst);
+                tokio::time::sleep(std::time::Duration::from_secs(600)).await;
+                (StatusCode::OK, vec![1u8; 10])
+            }
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let s = Server::with("routing-stale", |mut c| {
+        c.routing_source = Some(format!("http://{addr}/segments4"));
+        c
+    });
+    let me = s.person("maria").await;
+    let dir = s.dir.join("routing");
+    std::fs::create_dir_all(&dir).unwrap();
+    let old = std::time::SystemTime::now() - std::time::Duration::from_secs(30 * 86_400);
+    let squares = ["E0_N0.rd5", "E5_N0.rd5", "E10_N0.rd5", "E15_N0.rd5"];
+    for name in squares {
+        std::fs::write(dir.join(name), b"kept").unwrap();
+        std::fs::File::options()
+            .write(true)
+            .open(dir.join(name))
+            .unwrap()
+            .set_modified(old)
+            .unwrap();
+    }
+    for name in squares {
+        let (st, body) = get_file(&s, &me, &format!("/v1/routing/{name}")).await;
+        assert_eq!((st, &body[..]), (StatusCode::OK, &b"kept"[..]));
+    }
+    tokio::time::sleep(std::time::Duration::from_millis(1500)).await;
+    assert_eq!(hits.load(Ordering::SeqCst), 2);
+}

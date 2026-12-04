@@ -3,8 +3,8 @@ package org.waypoint.waypoint_app
 import java.io.File
 
 /**
- * The pure parts of sharing: file names, file types and which way a file is copied. Kept free of
- * Android classes so they stay small and checkable (there is no Kotlin unit-test setup yet).
+ * The pure parts of sharing: file names, file types, which way a file is copied and when a copy is
+ * cleared. Kept free of Android classes so they stay small and checkable.
  */
 object ShareFiles {
     /** The only kinds of file the app hands out. */
@@ -47,6 +47,15 @@ object ShareFiles {
         if (name != File(name).name || name.startsWith(".") || name.contains('\u0000')) return false
         return extensionOf(name) in allowed
     }
+
+    /**
+     * Whether the clipboard is cleared when a private copy's minute is up. [hidden] is when
+     * Android will not show the clipboard: an app in the background cannot read it, which is
+     * exactly when someone has gone elsewhere to paste, so it is cleared then too. Otherwise
+     * only the copy itself is cleared, never something copied since.
+     */
+    fun shouldClearCopy(hidden: Boolean, current: String?, copied: String): Boolean =
+        hidden || current == copied
 
     /** How Copy puts [ext] on the clipboard: "picture", "text" or "file". */
     fun copyMode(ext: String, size: Long): String = when {

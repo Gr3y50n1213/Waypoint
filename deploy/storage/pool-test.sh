@@ -18,6 +18,10 @@ if [ "${WAYPOINT_DISPOSABLE_MACHINE:-}" != yes ]; then
   exit 2
 fi
 [ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 2; }
+if docker volume inspect deploy_waypoint-data > /dev/null 2>&1; then
+  echo "refusing: a Waypoint server's data is already on this machine (deploy_waypoint-data)." >&2
+  exit 2
+fi
 [ $# -eq 1 ] && [ -d "$1/.git" ] || { echo "usage: $0 <folder holding a public copy>" >&2; exit 2; }
 
 src=$(cd "$1" && pwd)

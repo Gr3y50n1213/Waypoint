@@ -192,6 +192,10 @@ fn is_map(path: &str) -> bool {
 #[derive(Clone)]
 pub(crate) struct ClientAddr(pub String);
 
+/// Sign-ins one address may start in an hour: each is held until used or run out, and the
+/// ceiling on those is shared by everyone.
+pub(crate) const SIGN_IN_STARTS_PER_HOUR: u32 = 300;
+
 /// Counts one piece of costly work (`what`: a new map square, a path data file, a pairing) for
 /// the caller's address, refusing it past `per_hour` (0 is no limit).
 pub(crate) fn costly(

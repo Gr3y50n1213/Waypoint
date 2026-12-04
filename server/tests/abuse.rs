@@ -302,3 +302,34 @@ async fn a_new_account_posts_and_follows_a_little_less_in_its_first_days() {
         StatusCode::OK
     );
 }
+
+/// An upload that is turned down takes no room: sending refused ones again and again must not
+/// make the server call itself full.
+#[tokio::test]
+async fn a_refused_upload_takes_none_of_the_servers_room() {
+    let s = Server::with("storage-refused", |mut c| {
+        c.storage_total_bytes = 1_000;
+        c
+    });
+    let a = s.person("ana").await;
+    let blob = |n: usize, base: i64| json!({"kind": "activity", "wrapped_key": B64.encode(b"key"), "data": B64.encode(vec![7u8; n]), "base_seq": base});
+    for _ in 0..3 {
+        // A version that is not there to be replaced: a conflict.
+        let (st, _) = s
+            .put(
+                &a,
+                "/v1/blobs/0123456789abcdef0123456789abcdef",
+                blob(600, 9),
+            )
+            .await;
+        assert_eq!(st, StatusCode::CONFLICT);
+    }
+    let (st, _) = s
+        .put(
+            &a,
+            "/v1/blobs/fedcba9876543210fedcba9876543210",
+            blob(600, 0),
+        )
+        .await;
+    assert_eq!(st, StatusCode::OK);
+}

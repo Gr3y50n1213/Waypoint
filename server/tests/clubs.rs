@@ -1139,3 +1139,97 @@ async fn deleting_a_club_keeps_what_a_child_safety_hold_holds() {
     });
     assert_eq!(posts, 0, "the club's posts are still deleted");
 }
+
+#[tokio::test]
+async fn joining_again_changes_nobodys_role() {
+    let s = Server::new("club-rejoin");
+    let owner = s.person("olga").await;
+    let admin = s.person("pete").await;
+    let (id, _) = make_club(&s, &owner, true, "open").await;
+    let join = format!("/v1/clubs/{id}/join");
+    assert_eq!(s.post(&admin, &join, json!({})).await.1["status"], "active");
+    assert_eq!(
+        s.post(
+            &owner,
+            &format!("/v1/clubs/{id}/members/pete/make_admin"),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let told = |v: Value| {
+        v["notifications"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|n| n["kind"] == "club_join")
+            .count()
+    };
+    let before = told(s.get(&owner, "/v1/notifications").await.1);
+    // An owner who pressed Join became an ordinary member: the club then had no owner, could not
+    // be deleted or hidden after reports, and no longer counted as theirs.
+    for who in [&owner, &admin] {
+        assert_eq!(s.post(who, &join, json!({})).await.1["status"], "active");
+    }
+    assert_eq!(
+        s.get(&owner, "/v1/clubs").await.1["clubs"][0]["role"],
+        "owner"
+    );
+    assert_eq!(
+        s.get(&admin, "/v1/clubs").await.1["clubs"][0]["role"],
+        "admin"
+    );
+    assert_eq!(
+        told(s.get(&owner, "/v1/notifications").await.1),
+        before,
+        "nobody new joined"
+    );
+}
+
+#[tokio::test]
+async fn a_message_id_already_used_is_refused_not_answered_as_sent() {
+    let s = Server::new("message-ids");
+    let a = s.person("yan").await;
+    let b = s.person("zoe").await;
+    s.profile(&a, true).await;
+    s.profile(&b, true).await;
+    s.follow(&a, &b).await;
+    s.follow(&b, &a).await;
+    let key = envelope::new_group_key().unwrap();
+    // Two chats between the same two people.
+    let (one, two) = (new_id(), new_id());
+    for (owner, other, other_name, id) in [(&a, &b, "zoe", &one), (&b, &a, "yan", &two)] {
+        let scope = format!("conversation/{id}");
+        let start = json!({"id": id, "members": [other_name], "envelopes": [seal(owner, owner, &scope, 1, &key), seal(owner, other, &scope, 1, &key)]});
+        assert!(s
+            .post(owner, "/v1/conversations", start)
+            .await
+            .0
+            .is_success());
+    }
+    let mid = new_id();
+    let send = |who: &Person, conv: &str| {
+        let scope = format!("conversation/{conv}");
+        let body = envelope::seal_content(&key, &scope, 1, &mid, b"hello").unwrap();
+        let sig = who
+            .keys
+            .sign(
+                signed::MESSAGE_LABEL,
+                &signed::chat_message(&mid, conv, 1, &body),
+            )
+            .unwrap();
+        (
+            format!("/v1/conversations/{conv}/messages/{mid}"),
+            json!({"epoch": 1, "body": b64(&body), "signature": b64(&sig)}),
+        )
+    };
+    let (path, body) = send(&a, &one);
+    assert_eq!(s.put(&a, &path, body).await.0, StatusCode::OK);
+    // Someone else reusing the id in that chat is told no, not that it was sent.
+    let (path, body) = send(&b, &one);
+    assert_eq!(s.put(&b, &path, body).await.0, StatusCode::CONFLICT);
+    // In another chat it is refused too, never a server error.
+    let (path, body) = send(&a, &two);
+    assert_eq!(s.put(&a, &path, body).await.0, StatusCode::CONFLICT);
+}

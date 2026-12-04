@@ -549,15 +549,19 @@ async fn send(
         let m = waypoint_core::signed::chat_message(&message_id, &id, req.epoch as u64, &body);
         keys.verify(waypoint_core::signed::MESSAGE_LABEL, &m, &signature)
             .map_err(|_| bad("the signature does not match"))?;
-        // Sent again after a lost answer: the same message keeps its place.
-        if let Some(seq) =
+        // Sent again after a lost answer: the sender's own message keeps its place. An id used
+        // by anyone else, or in another chat, is refused: nothing of this one would be kept.
+        if let Some((seq, same)) =
             db.0.query_row(
-                "SELECT seq FROM messages WHERE message_id = ?1 AND conv_id = ?2",
-                params![message_id, id],
-                |r| r.get::<_, i64>(0),
+                "SELECT seq, conv_id = ?2 AND sender_id = ?3 FROM messages WHERE message_id = ?1",
+                params![message_id, id, c.account_id],
+                |r| Ok((r.get::<_, i64>(0)?, r.get::<_, bool>(1)?)),
             )
             .optional()?
         {
+            if !same {
+                return Err(ApiError::new(StatusCode::CONFLICT, "that id is taken"));
+            }
             return Ok(Json(Sent { seq }));
         }
         crate::young::check(

@@ -10,6 +10,7 @@
 //! Satellite is EOX's Sentinel-2 cloudless mosaic of 2016 (10 m, CC BY 4.0) and Terrain is
 //! hill shading with contour lines drawn here from the open Terrain Tiles on AWS (terrain.rs).
 
+use crate::dircache::Directories;
 use crate::lock;
 use crate::routes::{ApiError, Shared};
 use axum::extract::{Path, State};
@@ -17,7 +18,7 @@ use axum::http::{header, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use axum::Router;
-use pmtiles::{AsyncPmTilesReader, HashMapCache, PmtResult, TileCoord};
+use pmtiles::{AsyncPmTilesReader, PmtResult, TileCoord};
 use std::collections::{HashMap, VecDeque};
 use std::sync::Arc;
 use std::sync::OnceLock;
@@ -487,10 +488,14 @@ async fn world_terrain(
     Ok(send(png, "image/png"))
 }
 
+/// Memory for the world map's directories, and for each kept square's (64 may be open).
+const WORLD_DIRS: usize = 48 << 20;
+const SQUARE_DIRS: usize = 2 << 20;
+
 /// The world map the standard tiles come from: the same source as the map squares.
 pub(crate) enum World {
-    Remote(AsyncPmTilesReader<crate::maps::Remote, HashMapCache>),
-    Local(AsyncPmTilesReader<crate::maps::Local, HashMapCache>),
+    Remote(AsyncPmTilesReader<crate::maps::Remote, Directories>),
+    Local(AsyncPmTilesReader<crate::maps::Local, Directories>),
 }
 
 impl World {
@@ -528,14 +533,14 @@ async fn world(s: &Shared) -> Result<Arc<World>, ApiError> {
             url: key.clone(),
         };
         World::Remote(
-            AsyncPmTilesReader::try_from_cached_source(backend, HashMapCache::default())
+            AsyncPmTilesReader::try_from_cached_source(backend, Directories::new(WORLD_DIRS))
                 .await
                 .map_err(failed)?,
         )
     } else {
         let backend = crate::maps::Local(std::path::PathBuf::from(&key));
         World::Local(
-            AsyncPmTilesReader::try_from_cached_source(backend, HashMapCache::default())
+            AsyncPmTilesReader::try_from_cached_source(backend, Directories::new(WORLD_DIRS))
                 .await
                 .map_err(failed)?,
         )
@@ -549,7 +554,7 @@ async fn world(s: &Shared) -> Result<Arc<World>, ApiError> {
 pub(crate) const STANDARD_MAX_ZOOM: u8 = 15;
 
 /// A kept map square opened for reading standard tiles.
-pub(crate) type Square = AsyncPmTilesReader<crate::maps::Local, HashMapCache>;
+pub(crate) type Square = AsyncPmTilesReader<crate::maps::Local, Directories>;
 
 /// The standard tile from a map square this server keeps, when one covers it (zoom 7 up to the
 /// square's own zoom); none otherwise. A square cut again is opened again.
@@ -573,9 +578,12 @@ async fn from_square(s: &Shared, z: u8, x: u32, y: u32) -> Option<Vec<u8>> {
             _ => {
                 let backend = crate::maps::Local(path);
                 let r = Arc::new(
-                    AsyncPmTilesReader::try_from_cached_source(backend, HashMapCache::default())
-                        .await
-                        .ok()?,
+                    AsyncPmTilesReader::try_from_cached_source(
+                        backend,
+                        Directories::new(SQUARE_DIRS),
+                    )
+                    .await
+                    .ok()?,
                 );
                 if open.len() >= 64 {
                     open.clear();

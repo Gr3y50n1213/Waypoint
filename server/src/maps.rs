@@ -58,6 +58,8 @@ const REFRESH_DAYS: i64 = 30;
 const UPKEEP_EVERY: Duration = Duration::from_secs(6 * 3600);
 /// Most squares waiting to be cut; past it a new square is "busy, ask later".
 const MAX_QUEUE: usize = 400;
+/// No square is cut with less than this free on the disk, which the database shares.
+const MIN_FREE_BYTES: u64 = 2 << 30;
 /// The version a phone says its copy is (`YYYYMMDD`); the answer carries the server's.
 const HAVE: &str = "x-map-have";
 const VERSION: HeaderName = HeaderName::from_static("x-map-version");
@@ -481,9 +483,24 @@ fn stored_bytes(dir: &FsPath) -> u64 {
         .unwrap_or(0)
 }
 
+/// Whether one more square may be put on the disk. Anyone may ask for one with no account, so
+/// it ends: at twice the storage setting (a setting of 0 only turns block filling off), and
+/// when the disk is nearly full.
+fn room_to_cut(stored: u64, setting: u64, free: Option<u64>) -> bool {
+    free.is_none_or(|f| f >= MIN_FREE_BYTES) && (setting == 0 || stored < setting.saturating_mul(2))
+}
+
+fn has_room(s: &Shared) -> bool {
+    room_to_cut(
+        stored_bytes(&maps_dir(s)),
+        s.config.map_storage_bytes,
+        crate::ops::disk_space(&s.config.data_dir).map(|(free, _)| free),
+    )
+}
+
 /// Puts the rest of a square's block in line, so what is kept is whole blocks and not the
 /// squares people asked for. Stops at the storage limit (`WAYPOINT_MAP_STORAGE_GB`); squares a
-/// phone asks for are still cut then.
+/// phone asks for are still cut then, as far as `room_to_cut` allows.
 fn fill_block(s: &Shared, lat: i32, lon: i32) {
     let dir = maps_dir(s);
     let missing: Vec<(String, i32, i32)> = block_of(lat, lon)
@@ -501,6 +518,13 @@ fn fill_block(s: &Shared, lat: i32, lon: i32) {
 
 /// Cuts one square and keeps it with a note of the build it came from; records why if it fails.
 async fn cut_square(s: &Shared, name: &str, lat: i32, lon: i32) {
+    // A square already kept is only replaced, so the storage ceiling is not asked about it.
+    let kept = maps_dir(s).join(format!("{name}.pmtiles")).exists();
+    if !kept && !has_room(s) {
+        // The next request for it is told the server is full.
+        lock(&s.maps.jobs).remove(name);
+        return;
+    }
     let result = async {
         let dir = maps_dir(s);
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
@@ -711,11 +735,12 @@ async fn square(
             "squares",
             s.config.new_squares_per_hour,
         )?;
-        if lock(&s.maps.queue).len() >= MAX_QUEUE {
+        let full = !has_room(&s);
+        if full || lock(&s.maps.queue).len() >= MAX_QUEUE {
             return Ok((
                 StatusCode::SERVICE_UNAVAILABLE,
                 [(header::RETRY_AFTER, "600")],
-                Json(json!({"state": "busy"})),
+                Json(json!({"state": if full { "full" } else { "busy" }})),
             )
                 .into_response());
         }
@@ -733,6 +758,20 @@ async fn square(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn squares_stop_at_twice_the_setting_and_on_a_nearly_full_disk() {
+        let enough = Some(MIN_FREE_BYTES);
+        assert!(room_to_cut(0, 100, enough));
+        assert!(room_to_cut(199, 100, enough));
+        assert!(!room_to_cut(200, 100, enough));
+        assert!(
+            room_to_cut(1_000, 0, enough),
+            "0 turns block filling off only"
+        );
+        assert!(!room_to_cut(0, 100, Some(MIN_FREE_BYTES - 1)));
+        assert!(room_to_cut(0, 100, None), "where the disk cannot be asked");
+    }
 
     #[test]
     fn square_names_round_trip_and_nothing_else_is_accepted() {

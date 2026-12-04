@@ -906,3 +906,41 @@ async fn a_report_that_keeps_vanishing_waits_between_tries_and_is_not_sent_in_a_
         1
     );
 }
+
+/// A profile can be the subject of a second incident long after the first was sent.
+#[tokio::test]
+async fn a_later_confirmed_hold_on_the_same_item_gets_a_case_of_its_own() {
+    let s = Server::new("cybertip-again");
+    assert!(queue(&s, "profile", "acc"));
+    assert!(!queue(&s, "profile", "acc"), "once per incident");
+    s.state.with_db(|db| {
+        db.conn()
+            .execute(
+                "UPDATE cybertip_cases SET state = 'sent', report_id = 7",
+                [],
+            )
+            .unwrap();
+        // A hold that began after that report was made, now confirmed.
+        db.conn()
+            .execute(
+                "INSERT INTO child_holds (kind, item_id, started_ms, outcome)
+                 VALUES ('profile', 'acc', 1700000200000, 'confirmed')",
+                [],
+            )
+            .unwrap();
+    });
+    assert!(s
+        .state
+        .with_db(|db| enqueue(db, "profile", "acc", 1_700_000_300_000).unwrap()));
+    assert!(
+        !s.state
+            .with_db(|db| enqueue(db, "profile", "acc", 1_700_000_400_000).unwrap()),
+        "and once"
+    );
+    let n = s.state.with_db(|db| counts(db).unwrap());
+    assert_eq!(
+        (n.waiting, n.sent),
+        (1, 1),
+        "the first report stays on record"
+    );
+}

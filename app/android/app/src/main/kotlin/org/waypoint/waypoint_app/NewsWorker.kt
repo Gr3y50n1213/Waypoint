@@ -215,12 +215,25 @@ class NewsWorker(context: Context, params: WorkerParameters) : Worker(context, p
             val wm = WorkManager.getInstance(ctx)
             if (!on) {
                 wm.cancelUniqueWork(PERIODIC)
+                wm.cancelUniqueWork(NOW)
                 return
             }
             val req = PeriodicWorkRequestBuilder<NewsWorker>(15, TimeUnit.MINUTES)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()
             wm.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP, req)
+        }
+
+        /**
+         * Signed out: the news this account was shown goes from the screen, and where the check
+         * had got to is forgotten, so whoever signs in next starts clean.
+         */
+        fun forget(ctx: Context) {
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(LAST_ID).remove(MSG_SEEN).apply()
+            val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            for (n in nm.activeNotifications) {
+                if (n.id in NOTE_BASE until NOTE_BASE + 10_000 || n.id in MSG_BASE..MSG_BASE + 0xffff) nm.cancel(n.tag, n.id)
+            }
         }
 
         /** Checks now (a push arrived, or the app asked). */

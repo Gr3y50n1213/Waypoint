@@ -191,9 +191,31 @@ class MapStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Pictures around a place are downloaded once per about 2 km, and again after [keepDays].
-  static String _packKey(double lat, double lon) =>
-      '${(lat / 0.02).round()},${(lon / 0.02).round()}';
+  /// The cell of the grid a place is in, a twentieth of a degree each way (about 5 km). Pictures
+  /// saved by themselves are chosen from the cell alone, never from the place, so what the server
+  /// is asked for says no more than which cell it was.
+  static (int, int) cellOf(double lat, double lon) =>
+      ((lat * cellsPerDegree).floor(), (lon * cellsPerDegree).floor());
+  static const cellsPerDegree = 20;
+
+  /// [box] (south, west, north, east) rounded outward to whole cells: what the server is told
+  /// instead of the exact edges of a view or of an activity, which would say where someone is or
+  /// where they start.
+  static (double, double, double, double) coarseBox((double, double, double, double) box) {
+    // Within a few centimetres of a grid line counts as on it (floating point).
+    const slack = 1e-6;
+    final s = (box.$1 * cellsPerDegree + slack).floor();
+    final w = (box.$2 * cellsPerDegree + slack).floor();
+    final n = math.max((box.$3 * cellsPerDegree - slack).ceil(), s + 1);
+    final e = math.max((box.$4 * cellsPerDegree - slack).ceil(), w + 1);
+    return (s / cellsPerDegree, w / cellsPerDegree, n / cellsPerDegree, e / cellsPerDegree);
+  }
+
+  // Pictures for a cell are downloaded once, and again after [keepDays].
+  static String _packKey(double lat, double lon) {
+    final (y, x) = cellOf(lat, lon);
+    return 'c$y,$x';
+  }
 
   Future<bool> packDone(double lat, double lon) async {
     if (await _open() == null) return true;

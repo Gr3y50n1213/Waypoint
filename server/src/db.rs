@@ -271,6 +271,12 @@ const REPORT_COLUMNS: [(&str, &str); 7] = [
 /// Child-safety hold columns added later: whose the held item was, so the hold can still be
 /// confirmed after its owner deletes the account (full review 2026-11-17). No reference to
 /// accounts: it outlives the account, like the evidence.
+/// Whether a profile's copy can be read as it is, settled when it is copied (NULL: not recorded).
+const HELD_EVIDENCE_COLUMNS: [(&str, &str); 1] = [(
+    "readable",
+    "ALTER TABLE held_evidence ADD COLUMN readable INTEGER",
+)];
+
 const CHILD_HOLD_COLUMNS: [(&str, &str); 1] = [(
     "owner_id",
     "ALTER TABLE child_holds ADD COLUMN owner_id TEXT",
@@ -554,6 +560,8 @@ CREATE TABLE IF NOT EXISTS efforts (
     hidden       INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS efforts_segment ON efforts(segment_id, elapsed_ms);
+-- No longer written (2026-12-03: segment times are reported like everything else). Kept for the
+-- rows older servers hold, which the copy of what the server holds still lists.
 CREATE TABLE IF NOT EXISTS effort_flags (
     effort_id  TEXT NOT NULL REFERENCES efforts(effort_id) ON DELETE CASCADE,
     account_id TEXT NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE,
@@ -1083,6 +1091,8 @@ pub enum PutOutcome {
     /// The item is signed and this version is not: an older app. Refused, so nothing goes back
     /// to "made before signatures".
     Unsigned,
+    /// Health data, and the member has said no to backing it up.
+    HealthOff,
 }
 
 /// How a deletion went.
@@ -1213,6 +1223,15 @@ impl Db {
             .prepare("SELECT name FROM pragma_table_info('child_holds')")?
             .query_map([], |r| r.get(0))?
             .collect::<Result<_, _>>()?;
+        let evidence: Vec<String> = c
+            .prepare("SELECT name FROM pragma_table_info('held_evidence')")?
+            .query_map([], |r| r.get(0))?
+            .collect::<Result<_, _>>()?;
+        for (name, sql) in HELD_EVIDENCE_COLUMNS {
+            if !evidence.iter().any(|e| e == name) {
+                c.execute_batch(sql)?;
+            }
+        }
         for (name, sql) in CHILD_HOLD_COLUMNS {
             if !child_holds.iter().any(|e| e == name) {
                 c.execute_batch(sql)?;
@@ -1435,6 +1454,17 @@ impl Db {
         counter: i64,
     ) -> rusqlite::Result<PutOutcome> {
         let tx = self.0.transaction()?;
+        // Asked again here: the member may have said no, and had the stored items emptied, after
+        // the request was first checked.
+        if crate::blobs::HEALTH_KINDS.contains(&kind)
+            && tx.query_row(
+                "SELECT EXISTS(SELECT 1 FROM health_backup_off WHERE account_id = ?1)",
+                [account_id],
+                |r| r.get(0),
+            )?
+        {
+            return Ok(PutOutcome::HealthOff);
+        }
         let current: Option<(i64, i64, bool, i64)> = tx
             .query_row(
                 "SELECT seq, size, deleted, counter FROM blobs WHERE account_id = ?1 AND blob_id = ?2",
@@ -1945,6 +1975,28 @@ impl Db {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// An upload checked before the member said no, and stored after the stored items were
+    /// emptied, would put health data back: the storing itself asks again.
+    #[test]
+    fn health_data_is_not_stored_once_the_member_has_said_no() {
+        let (mut db, path) = temp_db("health-no");
+        assert!(db.create_account("acc", "pat", b"file", 1, 0).unwrap());
+        db.set_health_backup("acc", false, 5).unwrap();
+        for kind in crate::blobs::HEALTH_KINDS {
+            let out = db
+                .blob_put("acc", kind, kind, b"key", b"data", 0, 6, 1_000, 0)
+                .unwrap();
+            assert!(!matches!(out, PutOutcome::Stored(_)), "{kind}");
+        }
+        // Other things are still kept.
+        let out = db
+            .blob_put("acc", "x", "settings", b"key", b"data", 0, 6, 1_000, 0)
+            .unwrap();
+        assert!(matches!(out, PutOutcome::Stored(_)));
+        drop(db);
+        let _ = std::fs::remove_file(path);
+    }
 
     fn temp_db(tag: &str) -> (Db, std::path::PathBuf) {
         let path =

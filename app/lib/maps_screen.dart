@@ -37,6 +37,7 @@ import 'world_tiles.dart';
 import 'design/wp_icons.dart';
 import 'design/wp_press.dart';
 import 'design/wp_snap_sheet.dart';
+import 'safety_sheets.dart';
 
 // The sport key picks the icon (the gear set, or figures when chosen in Appearance).
 const _sports = <(int, String, String)>[
@@ -232,14 +233,15 @@ class MapsScreenState extends State<MapsScreen>
   bool get _hasModes => _d.clubs.available;
   MapMode get _activeMode => _hasModes ? _mode : MapMode.routes;
 
-  /// The area to ask the server about: exactly what the map shows, at least about 5 km across
-  /// and at most 2 degrees across. It is the map's box, never the person's own position.
+  /// The area to ask the server about: what the map shows, at least about 5 km across and at
+  /// most 1.8 degrees. The club service rounds it to whole cells of about 5 km before sending, so
+  /// the server is never told exactly where the map is centred.
   (double, double, double, double)? _modeBox(MapRegion region) {
     final v = _view;
     if (v != null) {
       final cLat = (v.south + v.north) / 2, cLon = (v.west + v.east) / 2;
-      final h = ((v.north - v.south) / 2).clamp(0.025, 1.0);
-      final w = ((v.east - v.west) / 2).clamp(0.025, 1.0);
+      final h = ((v.north - v.south) / 2).clamp(0.025, 0.9);
+      final w = ((v.east - v.west) / 2).clamp(0.025, 0.9);
       return (cLat - h, cLon - w, cLat + h, cLon + w);
     }
     // No view yet: the middle of a small map file, but not of the whole world.
@@ -1636,6 +1638,15 @@ class MapsScreenState extends State<MapsScreen>
               onTap: () => _choosePublic(r),
               onSave: () => _savePublic(_publicChosen!),
               onFollow: () => _followPublic(_publicChosen!),
+              onReport: r.owner == _d.account.session?.username
+                  ? null
+                  : () => showReport(
+                      context,
+                      _d,
+                      kind: ReportKind.route,
+                      id: r.id,
+                      owner: r.owner,
+                    ),
             )
         else
           for (final s in segments)

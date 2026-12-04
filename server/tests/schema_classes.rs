@@ -250,6 +250,8 @@ const COLUMNS: &[(&str, Class, &[&str])] = &[
             "epoch",
             "created_ms",
             "copied_ms",
+            // A yes or no: whether this copy was readable by the server when it was taken.
+            "readable",
         ],
     ),
     // The storage pool (ADR 0035): nodes, backup versions, copies and drop orders. A copy's key

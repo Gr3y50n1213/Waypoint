@@ -12,6 +12,7 @@ import 'package:waypoint_app/theme.dart';
 
 import 'support/fake_account.dart';
 import 'support/fake_backend.dart';
+import 'support/fake_social.dart';
 
 Widget host(Widget child) => MaterialApp(
   theme: buildTheme(WaypointColors.light, Brightness.light),
@@ -829,6 +830,83 @@ void main() {
       await t.tap(find.text('Leave'));
       await t.pumpAndSettle();
       expect(c.calls, contains('leave challenge'));
+    });
+  });
+
+  // Segments, the times on them and challenges are public words of other people: each can be
+  // reported where it is shown (the community rules, and what Google Play asks of an app).
+  group('reporting what others made public', () {
+    const theirs = Segment(
+      id: 's1',
+      name: 'River sprint',
+      sport: 'run',
+      points: [(47.0, 8.0), (47.002, 8.0)],
+      distanceM: 220,
+      createdBy: 'jo',
+    );
+    const own = Segment(
+      id: 's2',
+      name: 'My hill',
+      sport: 'run',
+      points: [(47.0, 8.0), (47.002, 8.0)],
+      distanceM: 220,
+      createdBy: 'maria',
+    );
+
+    Future<FakeSocial> open(WidgetTester t, Widget Function(AppDeps) page) async {
+      setSize(t);
+      final social = FakeSocial();
+      final d = AppDeps(
+        backend: FakeBackend(),
+        clubs: FakeClubs(),
+        social: social,
+        account: FakeAccount(
+          session: const AccountSession(
+            token: 't',
+            accountId: 'a1',
+            username: 'maria',
+          ),
+        ),
+      );
+      await t.pumpWidget(host(page(d)));
+      await t.pumpAndSettle();
+      return social;
+    }
+
+    Future<void> spam(WidgetTester t, String item) async {
+      await t.tap(find.text(item));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Spam or scam'));
+      await t.pump();
+      await t.ensureVisible(find.text('Send report'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Send report'));
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('a segment', (t) async {
+      final s = await open(t, (d) => SegmentPage(deps: d, segment: theirs));
+      await t.tap(find.byTooltip('More actions'));
+      await t.pumpAndSettle();
+      await spam(t, 'Report segment');
+      expect(s.log, contains('report segment s1 Spam or scam [spam]'));
+    });
+
+    testWidgets('a time on a segment, also on your own segment', (t) async {
+      final s = await open(t, (d) => SegmentPage(deps: d, segment: own));
+      expect(find.byTooltip('More actions'), findsNothing);
+      await t.tap(find.byTooltip('Actions for the time by Tyra'));
+      await t.pumpAndSettle();
+      await spam(t, 'Report this time');
+      expect(s.log, contains('report effort x Spam or scam [spam]'));
+    });
+
+    testWidgets('a challenge', (t) async {
+      final s = await open(t, (d) => ChallengePage(deps: d, challenge: ch()));
+      await t.tap(find.byTooltip('More actions'));
+      await t.pumpAndSettle();
+      await spam(t, 'Report challenge');
+      expect(s.log, contains('report challenge ch1 Spam or scam [spam]'));
     });
   });
 }

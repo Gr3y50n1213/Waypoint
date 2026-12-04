@@ -803,7 +803,7 @@ void main() {
         final w = world();
         final run = straightRun();
         w.b.items['r1'] = run;
-        w.t.replies['GET /v1/segments?bbox=47.00000,8.00000,47.01180,8.00000'] =
+        w.t.replies['GET /v1/segments?bbox=47.00000,8.00000,47.05000,8.05000'] =
             ServerReply(200, {
               'segments': [
                 {
@@ -947,6 +947,27 @@ void main() {
 
   group('public routes and segments by area', () {
     final box = (47.0, 8.0, 47.1, 8.1);
+
+    test('the server is only ever told an area of about 5 km', () async {
+      // Rounded outward to a 0.05 degree grid: the exact box of a view or of an activity would
+      // say where someone is or where they start (security pass 2026-12-03).
+      final w = world();
+      const asked = 'bbox=47.00000,8.00000,47.10000,8.10000';
+      w.t.replies['GET /v1/segments?$asked'] = const ServerReply(200, {});
+      w.t.replies['GET /v1/routes?$asked'] = const ServerReply(200, {});
+      const exact = (47.01234, 8.04567, 47.05678, 8.07891);
+      await w.clubs.segmentsIn(exact);
+      await w.clubs.publicRoutesIn(exact);
+      w.b.items['r1'] = straightRun();
+      const run = 'bbox=47.00000,8.00000,47.05000,8.05000';
+      w.t.replies['GET /v1/segments?$run'] = const ServerReply(200, {});
+      await w.clubs.segmentsOn('r1');
+      expect(w.t.calls.where((c) => c.contains('bbox')), [
+        'GET /v1/segments?$asked',
+        'GET /v1/routes?$asked',
+        'GET /v1/segments?$run',
+      ]);
+    });
 
     test('segments in a box are asked for by the box and read back', () async {
       final w = world();

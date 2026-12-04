@@ -13,6 +13,7 @@ import 'account_service.dart';
 import 'analysis.dart' show trimEnds;
 import 'backend.dart';
 import 'diagnostics.dart';
+import 'map_store.dart';
 import 'personal_bests.dart';
 import 'models.dart';
 import 'post_media.dart';

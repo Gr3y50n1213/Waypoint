@@ -420,11 +420,14 @@ pub async fn delete_account(
 ) -> Result<StatusCode, ApiError> {
     let c = crate::routes::authenticate_appeal_only(&s, &headers)?;
     fresh(&s, &c)?;
-    let mut ledger = lock(&s.ledger);
-    let db = lock(&s.db);
-    end_account(&s, &mut ledger, &db, &c.account_id)?;
+    {
+        let mut ledger = lock(&s.ledger);
+        let db = lock(&s.db);
+        end_account(&s, &mut ledger, &db, &c.account_id)?;
+    }
     // Noted so that restoring an older backup deletes it again. The account is gone either way,
-    // so a failure here is said in the log and does not fail the request.
+    // so a failure here is said in the log and does not fail the request. The database is let go
+    // first: the list has a lock of its own, which another program may be holding.
     if let Err(e) = crate::deletions::note(&s.config, &c.account_id, crate::now_ms()) {
         eprintln!("waypoint-server: a deletion was not noted for restores: {e}");
     }

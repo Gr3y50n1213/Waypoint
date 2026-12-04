@@ -12,6 +12,7 @@ use waypoint_core::device_login;
 use waypoint_core::identity::{Identity, PublicIdentity};
 use waypoint_core::ledger::{leaf_hash, verify_inclusion, SignedHead, HEAD_LABEL};
 use waypoint_core::names::verify_label;
+use waypoint_server::{AppState, Config};
 
 fn today() -> u32 {
     let ms = std::time::SystemTime::now()
@@ -961,4 +962,70 @@ async fn a_phone_added_by_qr_code_joins_with_the_node_co_signature_but_cannot_re
         },
     );
     assert_eq!(cosign(&s, &paired, &reset).await.0, StatusCode::FORBIDDEN);
+}
+
+/// The host's `admin delete` is a program of its own, run beside the server: the account goes
+/// with everything of it, the deletion is noted for restores, and the running server's ledger
+/// carries on after it.
+#[tokio::test]
+async fn the_host_can_delete_an_account_while_the_server_runs() {
+    let s = Server::new("ledger-host-delete");
+    let alice = s.person("alice").await;
+    let bob = s.person("bob").await;
+    for p in [&alice, &bob] {
+        let phone = Identity::generate().unwrap();
+        let first = create(p, &phone, label_of(&s, p).await);
+        assert_eq!(post_entry(&s, p, &first).await.0, StatusCode::OK);
+    }
+    let host = AppState::open(Config::for_tests(s.dir.clone())).unwrap();
+    assert!(host.delete_account("nobody").is_err());
+    host.delete_account("alice").unwrap();
+    drop(host);
+
+    assert_eq!(me(&s, &alice.token).await, StatusCode::UNAUTHORIZED);
+    assert_eq!(me(&s, &bob.token).await, StatusCode::OK);
+    let (_, name) = s.get(&bob, "/v1/names/alice").await;
+    assert!(name["account_id"].is_null(), "the name is free");
+    let noted = std::fs::read_to_string(s.dir.join("deleted-accounts")).unwrap();
+    assert!(noted.contains(&alice.id), "a restore deletes it again");
+
+    // The server writes its next entry after the host's.
+    assert_eq!(s.delete(&bob, "/v1/me").await.0, StatusCode::NO_CONTENT);
+}
+
+/// Two programs write the same database and log: the server and the host's `admin delete`. An
+/// entry must be made from what is there once the other program's write has finished, never from
+/// what was read before it: or one account could get two entries with the same number, in a log
+/// nobody can mend.
+#[tokio::test]
+async fn an_entry_is_made_after_another_programs_write_not_from_before_it() {
+    let s = Server::new("ledger-other-writer");
+    let alice = s.person("alice").await;
+    let phone = Identity::generate().unwrap();
+    let first = create(&alice, &phone, label_of(&s, &alice).await);
+    assert_eq!(post_entry(&s, &alice, &first).await.0, StatusCode::OK);
+    let host = AppState::open(Config::for_tests(s.dir.clone())).unwrap();
+
+    // The other program is in the middle of closing the account's history: it holds the lock.
+    let other = rusqlite::Connection::open(s.dir.join("waypoint.db")).unwrap();
+    other.execute_batch("BEGIN IMMEDIATE").unwrap();
+    let gone = other
+        .execute(
+            "DELETE FROM ledger_state WHERE account_id = ?1",
+            [&alice.id],
+        )
+        .unwrap();
+    assert_eq!(gone, 1);
+    let finish = std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(700));
+        other.execute_batch("COMMIT").unwrap();
+    });
+
+    host.delete_account("alice").unwrap();
+    finish.join().unwrap();
+    let count: i64 = rusqlite::Connection::open(s.dir.join("waypoint.db"))
+        .unwrap()
+        .query_row("SELECT COUNT(*) FROM ledger_entries", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(count, 1, "an entry was made from what was read before");
 }

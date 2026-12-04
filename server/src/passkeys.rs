@@ -484,7 +484,16 @@ async fn remove(
 
 // ---- signing in with a passkey ----
 
-async fn login_start(State(s): State<Shared>) -> ApiResult<Value> {
+async fn login_start(
+    State(s): State<Shared>,
+    addr: Option<axum::Extension<crate::ratelimit::ClientAddr>>,
+) -> ApiResult<Value> {
+    crate::ratelimit::costly(
+        &s,
+        addr.as_ref().map(|a| &a.0),
+        "passkey-start",
+        crate::ratelimit::SIGN_IN_STARTS_PER_HOUR,
+    )?;
     let rp = rp_id(&s)?;
     let challenge = new_challenge(Purpose::Login)?;
     Ok(Json(json!({
@@ -574,10 +583,7 @@ async fn login_finish(
     // A counter that goes backwards means a copied passkey (synced passkeys keep it at zero).
     let count = i64::from(ad.sign_count);
     if (count != 0 || stored_count != 0) && count <= stored_count {
-        return Err(ApiError::new(
-            StatusCode::UNAUTHORIZED,
-            "this passkey looks copied; sign in with your password",
-        ));
+        return Err(copied());
     }
     // A suspended account still signs in, to an appeal-only session (safety review M6).
     let suspended = lock(&s.db).is_suspended(&account_id)?;
@@ -586,6 +592,10 @@ async fn login_finish(
     let expires = now + crate::routes::SESSION_MS;
     {
         let db = lock(&s.db);
+        // Checked again as it is written: two copies used at the same time both passed above.
+        if !use_counter(&db, &id, count, now as i64)? {
+            return Err(copied());
+        }
         db.purge_expired(now as i64)?;
         db.put_session(
             &crate::routes::token_hash(&token),
@@ -595,10 +605,6 @@ async fn login_finish(
             &crate::devices::clean_name(&req.device_name),
             "passkey",
             None,
-        )?;
-        db.0.execute(
-            "UPDATE passkeys SET sign_count = ?2, last_used_ms = ?3 WHERE credential_id = ?1",
-            params![id, count, now as i64],
         )?;
     }
     Ok(Json(PasskeySession {
@@ -610,6 +616,24 @@ async fn login_finish(
         bundle: B64.encode(bundle),
         suspended,
     }))
+}
+
+fn copied() -> ApiError {
+    ApiError::new(
+        StatusCode::UNAUTHORIZED,
+        "this passkey looks copied; sign in with your password",
+    )
+}
+
+/// Records a sign-in with the passkey's counter. False when the counter has not moved on
+/// (a passkey that keeps it at zero may use zero again).
+fn use_counter(db: &crate::db::Db, id: &str, count: i64, now: i64) -> rusqlite::Result<bool> {
+    let n = db.0.execute(
+        "UPDATE passkeys SET sign_count = ?2, last_used_ms = ?3
+         WHERE credential_id = ?1 AND (sign_count < ?2 OR (sign_count = 0 AND ?2 = 0))",
+        params![id, count, now],
+    )?;
+    Ok(n == 1)
 }
 
 /// Just enough CBOR (RFC 8949) for WebAuthn: definite lengths, no tags beyond skipping them,
@@ -763,5 +787,34 @@ pub(crate) mod cbor {
             assert!(decode(&[0x5a, 0xff, 0xff, 0xff, 0xff]).is_err());
             assert!(decode(&[]).is_err());
         }
+    }
+}
+
+#[cfg(test)]
+mod counter_tests {
+    use super::use_counter;
+
+    #[test]
+    fn a_counter_that_has_not_moved_on_is_not_recorded() {
+        let dir = std::env::temp_dir().join(format!("waypoint-counter-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let db = crate::db::Db::open(&dir.join("t.db")).unwrap();
+        db.0.execute_batch(
+            "PRAGMA foreign_keys = OFF;
+             INSERT INTO passkeys (credential_id, account_id, name, alg, sign_count, created_ms, last_used_ms, public_key, bundle)
+             VALUES ('a', 'x', '', -7, 0, 0, 0, x'00', x'00');",
+        )
+        .unwrap();
+        let used = |n| use_counter(&db, "a", n, 1).unwrap();
+        // A synced passkey stays at zero; one that counts must go up each time.
+        assert!(used(0) && used(0));
+        assert!(used(5));
+        for stale in [5, 4, 0] {
+            assert!(!used(stale), "{stale}");
+        }
+        assert!(used(6));
+        drop(db);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

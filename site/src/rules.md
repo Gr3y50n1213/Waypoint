@@ -1,6 +1,6 @@
 # Community rules
 
-Draft, 13 November 2026. Shown when you make an account, and they apply everywhere in Waypoint:
+Draft, 3 December 2026. Shown when you make an account, and they apply everywhere in Waypoint:
 posts, comments, messages, clubs, events, routes, segments and challenges.
 
 ## Be decent
@@ -21,8 +21,8 @@ posts, comments, messages, clubs, events, routes, segments and challenges.
 - No sharing a live position or a regular route of someone else.
 
 ## What happens when a rule is broken
-- Anyone can report a post, comment, message, club, route or person. Reports are weighed by how
-  reliable each reporter has been. No person at Waypoint reads reports to decide; the system does
+- Members can report a post, comment, message, profile, club, event, segment, segment time,
+  route or challenge. Reports are weighed by how reliable each reporter has been. No person at Waypoint reads reports to decide; the system does
   it, and a report that is not backed by enough trusted reports does nothing.
 - Depending on how serious it is: the item is blurred or hidden; a warning or strike, which fades
   with time; a pause; or, for the worst cases, the account is closed.
@@ -30,5 +30,5 @@ posts, comments, messages, clubs, events, routes, segments and challenges.
   long-standing members. No person decides it. When something of yours is hidden, you are told which rule it was about.
  
   [LAWYER: GDPR article 22 may require a person on request.]
-- Private content is never read by anyone you did not send it to. A report reveals only the
-  reported item, sent by the person who received it.
+- Private content is never read by anyone you did not send it to. Reporting something locked sends
+  no copy of it: only which item it is and why.

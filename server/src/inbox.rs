@@ -35,6 +35,8 @@ const NOTES_PER_ADDRESS_HOUR: u32 = 120;
 /// Notes one recipient may be sent in an hour, counted apart from what is kept (so reading and
 /// clearing the inbox does not reset it).
 const NOTES_PER_RECIPIENT_HOUR: u32 = 300;
+/// What one address may leave one account in an hour: its share of the limit above.
+const NOTES_PER_PAIR_HOUR: u32 = 30;
 /// Notes, mailboxes or envelopes listed per request.
 const PAGE: i64 = 200;
 const DAY_MS: i64 = 24 * 3600 * 1000;
@@ -90,6 +92,14 @@ async fn leave_note(
     let recipient = {
         let db = lock(&s.db);
         let p = db.person_by_name(&name)?.ok_or_else(nf)?;
+        // Counted before the account's own limit, so what is refused here takes nothing from
+        // what everyone else may still leave.
+        crate::ratelimit::costly(
+            &s,
+            addr.as_ref().map(|a| &a.0),
+            &format!("notes-pair:{}", p.account_id),
+            NOTES_PER_PAIR_HOUR,
+        )?;
         let to = crate::ratelimit::ClientAddr(p.account_id.clone());
         crate::ratelimit::costly(&s, Some(&to), "notes-to", NOTES_PER_RECIPIENT_HOUR)?;
         let now = now_ms() as i64;

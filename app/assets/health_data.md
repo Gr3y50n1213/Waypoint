@@ -1,6 +1,6 @@
 # Consumer health data privacy policy
 
-Last updated 16 November 2026. Draft for review, not yet in force. It takes effect on [OWNER: the date it takes effect].
+Last updated 3 December 2026. Draft for review, not yet in force. It takes effect on [OWNER: the date it takes effect].
 
 This page is for people in Washington State, under its My Health My Data Act, and in other US states with similar laws (such as Nevada and Connecticut). It adds to the [privacy policy](privacy.md) and does not replace it. [LAWYER: confirm which state laws apply to the operator, and whether an individual operator counts as a "regulated entity" under the Washington law.]
 
@@ -24,7 +24,7 @@ Waypoint is run by [OWNER: the operator's full legal name], [OWNER: postal addre
 
 Where each of these is:
 - On your phone: all of them, stored encrypted. We cannot see them there.
-- In your locked backup on our server, only if you have an account and said yes to backing up health data: all of them, with your saved routes and strength routines, locked on your phone with a key only your devices hold. We hold the locked copy; we cannot read it. If you say no, or later stop, none of these leave your phone, and the locked copies are deleted from the server.
+- In your locked backup on our server, only if you have an account and said yes to backing up health data: all of them except your body details, which are never sent, with your saved routes and strength routines, locked on your phone with a key only your devices hold. We hold the locked copy; we cannot read it. If you say no, or later stop, none of these are backed up, and the locked copies are deleted from the server. What you share with people or make public is still sent, as below.
 - In posts you share with followers or a club: locked the same way, for the people you chose.
 - In anything you make public: a public post (with its route, heart rate and other numbers), a public route, a segment time or a challenge entry. These are readable by anyone, including our server, the person who runs it, and Cloudflare, which carries the connection.
 
@@ -80,4 +80,4 @@ We do not set up virtual boundaries around any place, including places where hea
 
 ## Changes and contact
 
-When this page changes, the date at the top changes, and the app tells you about anything important before it takes effect. Questions: waypoint@example.org [OWNER: confirm].
+When this page changes, the date at the top changes, and we say so on our website before anything important takes effect. [NEEDS CODE: the app has no way to show such a notice yet.] Questions: waypoint@example.org [OWNER: confirm].

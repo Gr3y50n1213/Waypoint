@@ -427,6 +427,7 @@ class AppDeps {
     } finally {
       if (!_accountRestored.isCompleted) _accountRestored.complete();
     }
+    _signedIn = account.session != null;
     _news();
     await sync.restore();
     _couldSync = account.canSync;
@@ -436,8 +437,15 @@ class AppDeps {
   /// A login (or the key coming back) starts a sync; signing out stops being able to.
   String? _notedAccount;
 
+  bool _signedIn = false;
+
   void _accountChanged() {
-    if (account.session == null) profile.clear();
+    if (account.session == null) {
+      profile.clear();
+      // Signed out: photos and videos opened from other people's posts go from the phone.
+      if (_signedIn) unawaited(mediaCache.clear());
+    }
+    _signedIn = account.session != null;
     // Whose the phone's items are, noted at once, before anything is made (review C2).
     final id = account.session?.accountId;
     if (id != null && id != _notedAccount) {
@@ -462,8 +470,9 @@ class AppDeps {
     if (!phone.active) return;
     final on = account.session != null && serverBase != null;
     if (on == _newsOn) return;
+    final signedOut = _newsOn == true && !on;
     _newsOn = on;
-    unawaited(phone.news(on: on, server: serverBase));
+    unawaited(phone.news(on: on, server: serverBase, forget: signedOut));
   }
 
   /// Your three heart-rate zones (training_load.dart), worked out from your body details and your

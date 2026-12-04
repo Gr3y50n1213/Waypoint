@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -18,6 +20,7 @@ import 'package:waypoint_app/weeks.dart';
 import 'package:waypoint_app/training_load_view.dart';
 import 'package:waypoint_app/widget_snapshot.dart';
 import 'package:waypoint_app/your_week.dart';
+import 'package:waypoint_app/post_media.dart';
 import 'package:waypoint_app/you_pages.dart';
 
 import 'package:waypoint_app/account_service.dart';
@@ -34,6 +37,7 @@ class FakePhone implements PhoneLink {
   String? launch;
   final saved = <Map<String, Object?>>[];
   final newsCalls = <(bool, Uri?)>[];
+  var forgot = 0;
   void Function(String target)? handler;
 
   @override
@@ -66,8 +70,10 @@ class FakePhone implements PhoneLink {
   Future<void> voiceSample(String text, int rate) async =>
       samples.add((text, rate));
   @override
-  Future<void> news({required bool on, Uri? server}) async =>
-      newsCalls.add((on, server));
+  Future<void> news({required bool on, Uri? server, bool forget = false}) async {
+    newsCalls.add((on, server));
+    if (forget) forgot++;
+  }
   @override
   Future<String?> takeLaunch() async {
     final t = launch;
@@ -87,6 +93,14 @@ class FakePhone implements PhoneLink {
   final chatsOpen = <String?>[];
   @override
   Future<void> chatOpen(String? id) async => chatsOpen.add(id);
+}
+
+/// Only the folder opened media is kept in.
+class _CacheOnly extends NoMedia {
+  _CacheOnly(this.dir);
+  final String dir;
+  @override
+  Future<({String out, String cache})> dirs() async => (out: '', cache: dir);
 }
 
 // Thursday 5 November 2026 is "today"; the week started on Monday the 2nd.
@@ -243,6 +257,10 @@ void main() {
   });
 
   test('news checks run while signed in and stop on sign-out', () async {
+    final cache = Directory.systemTemp.createTempSync('waypoint-cache-');
+    addTearDown(() => cache.deleteSync(recursive: true));
+    // A photo from someone's post, opened on this phone.
+    final opened = File('${cache.path}/${'a' * 32}')..writeAsBytesSync([1, 2, 3]);
     final account = FakeAccount(
       session: const AccountSession(
         token: 't',
@@ -257,13 +275,32 @@ void main() {
       account: account,
       phone: phone,
       serverBase: server,
+      mediaNative: _CacheOnly(cache.path),
     );
     await deps.init();
     await Future<void>.delayed(const Duration(milliseconds: 1300));
     expect(phone.newsCalls, [(true, server)]);
     expect(phone.saved, isNotEmpty, reason: 'widgets are filled at start');
+    expect(phone.forgot, 0);
+    expect(opened.existsSync(), isTrue);
     await account.endExpiredSession();
     expect(phone.newsCalls.last, (false, server));
+    // Signed out: what this account was shown is not left for whoever has the phone next.
+    expect(phone.forgot, 1);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(opened.existsSync(), isFalse);
+  });
+
+  test('a phone that starts signed out has nothing to forget', () async {
+    final phone = FakePhone(active: true);
+    final deps = AppDeps(
+      backend: FakeBackend(),
+      account: FakeAccount(),
+      phone: phone,
+      serverBase: Uri.parse('https://waypoint.example'),
+    );
+    await deps.init();
+    expect(phone.forgot, 0);
   });
 
   group('notification settings', () {

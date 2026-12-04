@@ -1,9 +1,9 @@
 # Your training, yours alone
 
 Waypoint is a free, open-source app for running, riding, walking, swimming, the gym and 35 other
-sports. It records, analyses and shares like the apps you know, with one difference: your data is
-locked on your phone before it goes anywhere, so no server, company or person in between can read
-it.
+sports. It records, analyses and shares like the apps you know, with one difference: what is
+private is locked on your phone before it goes anywhere, so no server, company or person in
+between can read it. What you choose to make public is public.
 
 ## What it does
 - Records with GPS, heart-rate straps, power meters and gym machines, indoors and out.
@@ -19,9 +19,9 @@ it.
 - Your full log always stays on your phone, so a server going away never loses your training.
 
 ## How it is run
-Waypoint is run as one collective. Servers run by the project and by people who contribute a
-machine work together. They hold only locked data, and nobody is tied to one of them. The code is
-open for anyone to check. See [what it costs](costs.md) and how it is paid for.
+Waypoint is run as one collective. It starts with one server; later, servers run by people who
+contribute a machine can work with it as one, holding private things only in locked form. The
+code is open for anyone to check. See [what it costs](costs.md) and how it is paid for.
 
 ## Get it
 Waypoint is in testing. It will come to Google Play and F-Droid once every safety and legal check

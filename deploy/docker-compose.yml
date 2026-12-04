@@ -27,6 +27,8 @@ services:
       # The owner's review page (reports, suspensions, invite codes). Published below on this
       # computer only; the tunnel forwards 8787 alone, so it is never on the internet.
       WAYPOINT_ADMIN_BIND: 0.0.0.0:8788
+      # The tunnel's key is the tunnel's alone: .env reaches this container whole.
+      CLOUDFLARE_TUNNEL_TOKEN: ""
     volumes:
       - waypoint-data:/data
     # Published on this computer only (127.0.0.1), never the home network: the tunnel (here or as
@@ -53,6 +55,7 @@ services:
         required: false
     environment:
       WAYPOINT_DATA: /data
+      CLOUDFLARE_TUNNEL_TOKEN: ""
     volumes:
       - waypoint-data:/data
       - ${WAYPOINT_BACKUP_DIR:-./backups}:/backups
@@ -69,6 +72,8 @@ services:
           fi
           # Accounts deleted lately are noted in each day's backup, so a restore deletes them again.
           waypoint-server deletions /backups || echo "noting deletions in the backups failed"
+          # Safety copies made before updates are not kept past the 30 days the privacy policy allows.
+          waypoint-server prune /backups || echo "removing old safety copies failed"
           # The day's off-site copy, tried every hour until it has gone.
           if [ -n "$$WAYPOINT_OFFSITE_ENDPOINT" ] && [ -n "$$WAYPOINT_OFFSITE_ACCESS_KEY" ] && [ -d /backups/$$stamp ] && [ ! -f /backups/.offsite-$$stamp ]; then
             waypoint-server offsite send /backups/$$stamp && touch /backups/.offsite-$$stamp || echo "off-site copy failed"

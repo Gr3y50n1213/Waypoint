@@ -14,6 +14,7 @@ import 'format.dart';
 import 'models.dart';
 import 'privacy_zones.dart' show placeItem;
 import 'public_routes.dart' show publicEndsM, segmentMinM, trimForPublic;
+import 'safety_sheets.dart';
 import 'social_service.dart';
 import 'theme.dart';
 
@@ -163,7 +164,23 @@ class _SegmentPageState extends State<SegmentPage> {
         child: ContentColumn(
           child: Column(
             children: [
-              WpTopBar(title: s.name),
+              WpTopBar(
+                title: s.name,
+                trailing: s.createdBy == widget.deps.account.session?.username
+                    ? null
+                    : WpMenuButton<int>(
+                        items: const [
+                          WpMenuItem(0, 'Report segment', icon: WpIcons.flag),
+                        ],
+                        onSelected: (_) => showReport(
+                          context,
+                          widget.deps,
+                          kind: ReportKind.segment,
+                          id: s.id,
+                          owner: s.createdBy,
+                        ),
+                      ),
+              ),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(Sp.l, Sp.s, Sp.l, Sp.xl),
@@ -200,12 +217,40 @@ class _SegmentPageState extends State<SegmentPage> {
                       )
                     else
                       for (final r in rows)
-                        RankRow(
-                          rank: r.rank,
-                          name: r.mine ? 'You' : r.name,
-                          face: r.name,
-                          value: effortTime(r.elapsedMs),
-                          mine: r.mine,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: RankRow(
+                                rank: r.rank,
+                                name: r.mine ? 'You' : r.name,
+                                face: r.name,
+                                value: effortTime(r.elapsedMs),
+                                mine: r.mine,
+                              ),
+                            ),
+                            // The same width on every row, so the times line up.
+                            SizedBox(
+                              width: 48,
+                              child: r.mine
+                                  ? null
+                                  : WpMenuButton<int>(
+                                      tooltip: 'Actions for the time by ${r.name}',
+                                      items: const [
+                                        WpMenuItem(
+                                          0,
+                                          'Report this time',
+                                          icon: WpIcons.flag,
+                                        ),
+                                      ],
+                                      onSelected: (_) => showReport(
+                                        context,
+                                        widget.deps,
+                                        kind: ReportKind.time,
+                                        id: r.effortId,
+                                      ),
+                                    ),
+                            ),
+                          ],
                         ),
                     const SizedBox(height: Sp.m),
                     Text(

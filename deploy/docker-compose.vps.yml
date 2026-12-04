@@ -20,7 +20,7 @@ services:
       WAYPOINT_CLIENT_IP_HEADER: x-real-ip
 
   caddy:
-    image: caddy:2.8.4-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     environment:
       WAYPOINT_DOMAIN: ${WAYPOINT_DOMAIN}

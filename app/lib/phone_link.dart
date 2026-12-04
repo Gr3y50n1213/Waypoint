@@ -41,8 +41,10 @@ abstract class PhoneLink {
   /// Says [text] in that voice at [rate] (0 slower, 1 normal, 2 faster), for Settings.
   Future<void> voiceSample(String text, int rate);
 
-  /// Turns the background check for news on (signed in) or off (signed out).
-  Future<void> news({required bool on, Uri? server});
+  /// Turns the background check for news on (signed in) or off (signed out). [forget] after
+  /// signing out: the news shown goes from the screen, and where the check had got to is
+  /// forgotten, so whoever signs in next starts clean.
+  Future<void> news({required bool on, Uri? server, bool forget = false});
 
   /// The name of the push app that wakes the phone for news (for example "ntfy"), or null
   /// when there is none and news is checked about every 15 minutes.
@@ -86,7 +88,7 @@ class NoPhoneLink implements PhoneLink {
   @override
   Future<void> voiceSample(String text, int rate) async {}
   @override
-  Future<void> news({required bool on, Uri? server}) async {}
+  Future<void> news({required bool on, Uri? server, bool forget = false}) async {}
   @override
   Future<String?> takeLaunch() async => null;
   @override
@@ -174,9 +176,10 @@ class NativePhoneLink implements PhoneLink {
       _call<void>('widgetsSave', {'json': jsonEncode(snapshot)});
 
   @override
-  Future<void> news({required bool on, Uri? server}) => _call<void>('news', {
+  Future<void> news({required bool on, Uri? server, bool forget = false}) => _call<void>('news', {
     'on': on && server != null,
     'server': server?.toString() ?? '',
+    'forget': forget,
   });
 
   @override

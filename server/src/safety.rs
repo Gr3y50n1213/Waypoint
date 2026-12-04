@@ -448,7 +448,7 @@ pub fn set_suspended(db: &Db, username: &str, suspended: bool) -> Result<(), Str
     Ok(())
 }
 
-fn account_id(db: &Db, username: &str) -> Result<String, String> {
+pub(crate) fn account_id(db: &Db, username: &str) -> Result<String, String> {
     let name = waypoint_core::account::normalize_username(username).ok_or("not a username")?;
     db.0.query_row(
         "SELECT account_id FROM accounts WHERE username = ?1",

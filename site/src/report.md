@@ -1,6 +1,6 @@
 # Report illegal content
 
-Draft, 16 November 2026, not yet in force. Anyone can use this page. You do not need a Waypoint account.
+Draft, 3 December 2026, not yet in force. Anyone can use this page. You do not need a Waypoint account.
 
 If someone is in danger right now, call your local emergency number first.
 
@@ -20,7 +20,7 @@ We handle notices in English.
 
 ## What we can and cannot see
 - Most of Waypoint is locked on people's phones before it is sent, so we cannot read followers-only posts, club posts or messages. The server can read what is public, but no person at Waypoint opens it to judge a report.
-- If you received a locked item, the in-app report lets you show us what you saw. From outside the app, describe it as well as you can. We can still hide a locked item, or act on the account behind it, when the evidence is enough.
+- If you received a locked item, report it in the app: the report says which item it was and why, and sends no copy of it, because nobody reads reports. From outside the app, describe it as well as you can. A locked item can still be hidden, and the account behind it limited, when enough members' reports add up.
 - We do not keep internet addresses, so we cannot tell anyone where a post was sent from.
 
 ## Illegal content (any country, and the EU Digital Services Act)
@@ -71,7 +71,7 @@ Use the form with "Complaint". Say what happened, and what you would like us to 
 ## What happens next
 - We confirm that we received your notice, if you gave us a way to reach you.
 - No person reads notices. The system acts when a notice is complete. If it is not complete, we tell you what is missing.
-- Child sexual abuse material: the item is hidden at once, held as evidence for a year and sent to NCMEC's CyberTipline by the server, without anyone opening it.
+- Child sexual abuse material: the item is hidden at once and kept sealed. If at least three independent members report it within 30 days, it is held as evidence for a year and sent to NCMEC's CyberTipline by the server, without anyone opening it; if they do not, the copy is deleted. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.]
 - Intimate images shared without consent: removed within 48 hours of a complete request.
 - Copyright: removed when the notice is complete. If the poster sends a counter-notice, see below.
 - Other illegal content: acted on automatically when the notice is complete, in line with the DSA. [NEEDS CODE: automatic handling of a complete illegal-content notice; what it does is not yet defined.] [LAWYER: how an automatic system can judge "illegal" for any country's law, and what to do when it cannot.]

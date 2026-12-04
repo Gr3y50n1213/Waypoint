@@ -63,7 +63,7 @@ fn mutual(db: &Db, a: &str, b: &str) -> rusqlite::Result<bool> {
 }
 
 /// Deletes shares that went quiet.
-fn tidy(db: &Db, now: i64) -> rusqlite::Result<()> {
+pub(crate) fn tidy(db: &Db, now: i64) -> rusqlite::Result<()> {
     db.0.execute(
         "DELETE FROM live_shares WHERE last_ms < ?1",
         [now - QUIET_MS],

@@ -7,7 +7,7 @@
 //! apart from the account's row, so removing the email address does not start them again.
 
 use crate::ratelimit::{costly, ClientAddr};
-use crate::routes::{authenticate, ApiError, ApiResult, Shared};
+use crate::routes::{authenticate, ApiError, ApiResult, Shared, SignedIn};
 use crate::{lock, now_ms};
 use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode};
@@ -34,7 +34,32 @@ pub fn routes() -> Router<Shared> {
 }
 
 fn configured(s: &Shared) -> bool {
-    s.config.smtp_url.is_some() && s.config.mail_from.is_some()
+    s.config.smtp_url.as_deref().is_some_and(sends_safely) && s.config.mail_from.is_some()
+}
+
+/// Whether mail sent with this setting cannot be read on the way: TLS from the start
+/// (`smtps://`), required before anything is sent (`?tls=required`), or a mail server on this
+/// computer. The connection carries the mail password and each code.
+pub(crate) fn sends_safely(url: &str) -> bool {
+    if url == TEST_OUTBOX {
+        return true;
+    }
+    let Ok(u) = reqwest::Url::parse(url) else {
+        return false;
+    };
+    match u.scheme() {
+        "smtps" => true,
+        "smtp" => {
+            u.query_pairs().any(|(k, v)| k == "tls" && v == "required")
+                || u.host_str().is_some_and(|h| {
+                    h.eq_ignore_ascii_case("localhost")
+                        || h.trim_matches(['[', ']'])
+                            .parse::<std::net::IpAddr>()
+                            .is_ok_and(|ip| ip.is_loopback())
+                })
+        }
+        _ => false,
+    }
 }
 
 fn valid_email(e: &str) -> bool {
@@ -74,6 +99,9 @@ pub(crate) async fn send_mail(
     let (Some(url), Some(from)) = (&s.config.smtp_url, &s.config.mail_from) else {
         return Err("email is not set up".into());
     };
+    if !sends_safely(url) {
+        return Err("email is off: the setting would send the password unencrypted".into());
+    }
     if url == TEST_OUTBOX {
         lock(&s.outbox).push((to.to_string(), format!("{subject}\n{body}")));
         return Ok(());
@@ -144,11 +172,10 @@ fn within_limits(
 /// Sets (or changes) the address and sends a code to it. The address counts only once confirmed.
 async fn set(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     from: Option<axum::Extension<ClientAddr>>,
     Json(req): Json<SetEmail>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     if !configured(&s) {
         return Err(ApiError::new(
             StatusCode::SERVICE_UNAVAILABLE,
@@ -216,10 +243,9 @@ struct Verify {
 
 async fn verify(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<Verify>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let db = lock(&s.db);
     let row: Option<(Option<Vec<u8>>, i64, i64)> =
         db.0.query_row(

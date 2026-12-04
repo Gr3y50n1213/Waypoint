@@ -2,6 +2,9 @@ target
 app
 docs
 deploy/data
-deploy/.env
+deploy/.env*
+deploy/secrets
+deploy/backups
+**/*.env
 .git
 **/*.db

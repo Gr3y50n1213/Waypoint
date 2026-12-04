@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:waypoint_app/account_service.dart';
@@ -154,6 +155,7 @@ void main() {
   httpTests();
   freshTests();
   wantTests();
+  coarseTests();
   test('squares are named like the server names them', () {
     expect(squareOf(48.6059, 2.0167), 'n48e002');
     expect(squareOf(-33.9, 151.2), 's34e151');
@@ -610,6 +612,58 @@ void wantTests() {
       w.down.want(46.2, -121.1);
       await settle(w.down);
       expect(w.asked.where((s) => s == 'n46w122'), hasLength(1));
+    });
+  });
+}
+
+/// The map tile (as the server is asked for it) that holds a point at zoom [z].
+(int, int, int) tileAt(int z, double lat, double lon) {
+  final n = 1 << z;
+  final s = math.log(math.tan(math.pi / 4 + lat * math.pi / 360));
+  return (
+    z,
+    ((lon + 180) / 360 * n).floor(),
+    ((1 - s / math.pi) / 2 * n).floor(),
+  );
+}
+
+void coarseTests() {
+  group('pictures saved around a place', () {
+    // The server is asked for these by number, so they must not point at the place itself:
+    // a circle around a home would give the home away. Simulated Paris area.
+    test('say no more than which cell of a twentieth of a degree it is in', () {
+      final one = MapDownloader.packTiles(48.8504, 2.3501);
+      expect(MapDownloader.packTiles(48.8996, 2.3999), one);
+      expect(MapDownloader.packTiles(48.8566, 2.3522), one);
+      expect(MapDownloader.packTiles(48.9004, 2.3501), isNot(one));
+      expect(MapDownloader.packTiles(48.8504, 2.4001), isNot(one));
+    });
+
+    test('still surround every place in the cell', () {
+      final tiles = MapDownloader.packTiles(48.8566, 2.3522).toSet();
+      for (final (lat, lon) in [
+        (48.8501, 2.3501),
+        (48.8501, 2.3999),
+        (48.8999, 2.3501),
+        (48.8999, 2.3999),
+        (48.8750, 2.3750),
+      ]) {
+        for (final (z, km) in [(16, 1.5), (15, 3.0), (14, 6.0), (12, 17.0)]) {
+          final dLat = km / 111.32;
+          final dLon = km / (111.32 * math.cos(lat * math.pi / 180));
+          for (final y in [lat - dLat, lat, lat + dLat]) {
+            for (final x in [lon - dLon, lon, lon + dLon]) {
+              expect(tiles, contains(tileAt(z, y, x)), reason: '$z $km');
+            }
+          }
+        }
+      }
+    });
+
+    test('stay within what a phone can keep', () {
+      for (final lat in [0.0, 35.0, 48.8566, 60.0, -33.9]) {
+        expect(MapDownloader.packTiles(lat, 2.3522).length, lessThan(1500));
+      }
     });
   });
 }

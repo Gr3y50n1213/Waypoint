@@ -232,6 +232,7 @@ class ExploreRow extends StatelessWidget {
     required this.onSave,
     required this.onFollow,
     this.shape,
+    this.onReport,
   });
   final PublicRouteListing route;
   final bool imperial;
@@ -243,6 +244,9 @@ class ExploreRow extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onSave;
   final VoidCallback onFollow;
+
+  /// Reports the route; null for one of your own.
+  final VoidCallback? onReport;
 
   @override
   Widget build(BuildContext context) {
@@ -313,6 +317,13 @@ class ExploreRow extends StatelessWidget {
                           ),
                         ),
                         if (loading) const WpSpinner(size: 22),
+                        if (selected && onReport != null)
+                          WpMenuButton<int>(
+                            items: const [
+                              WpMenuItem(0, 'Report route', icon: WpIcons.flag),
+                            ],
+                            onSelected: (_) => onReport!(),
+                          ),
                       ],
                     ),
                     if (selected && shape != null) ...[

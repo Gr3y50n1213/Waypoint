@@ -3,21 +3,21 @@
 //! - **Efforts**: matched on the phone; the phone publishes only the time, the day and a chosen
 //!   name, signed with the account's identity keys. Never the track.
 //! - **Leaderboards**: each person's best effort, from efforts that pass a plausibility check and
-//!   have not been flagged off.
+//!   are not hidden.
 //! - **Public routes**: routes their owners chose to publish, found by area.
 //! - **Challenges**: a distance, time, climb or count goal with signed progress entries.
 //!
-//! Anti-cheat is best effort and said so: speed limits per sport, signatures, and community flags
-//! (five flags hide an effort until an admin looks).
+//! Anti-cheat is best effort and said so: speed limits per sport, signatures, and members'
+//! reports, weighed like every other report (moderation.rs).
 
 use crate::posts::valid_id;
 use crate::routes::{
-    authenticate, decode, kept_as_signed, owner_signature, ApiError, ApiResult, Shared,
+    authenticate, decode, kept_as_signed, owner_signature, ApiError, ApiResult, Shared, SignedIn,
 };
 use crate::{lock, now_ms};
 use axum::extract::{DefaultBodyLimit, Path, Query, State};
 use axum::http::{HeaderMap, StatusCode};
-use axum::routing::{get, post, put};
+use axum::routing::{get, put};
 use axum::{Json, Router};
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
 use rusqlite::{params, OptionalExtension};
@@ -26,7 +26,6 @@ use waypoint_core::signed;
 
 const MAX_POINTS: usize = 5000;
 const MAX_ROUTE: usize = 512 * 1024;
-const FLAGS_TO_HIDE: i64 = 5;
 const MAX_NAME: usize = 80;
 /// Most segments, challenges and efforts one account may have, and efforts on one segment (a
 /// leaderboard reads every effort on its segment).
@@ -67,7 +66,6 @@ pub fn routes() -> Router<Shared> {
             put(publish_effort).delete(withdraw_effort),
         )
         .route("/v1/segments/{id}/leaderboard", get(leaderboard))
-        .route("/v1/efforts/{effort}/flag", post(flag_effort))
         .route("/v1/routes", get(find_routes))
         .route(
             "/v1/routes/{id}",
@@ -233,10 +231,9 @@ struct SegmentOut {
 
 async fn create_segment(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<NewSegment>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     if !valid_id(&req.id) {
         return Err(bad("bad segment id"));
     }
@@ -371,11 +368,10 @@ async fn find_segments(
 /// Its creator may delete a segment only while nobody else has an effort on it.
 async fn delete_segment(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path(id): Path<String>,
     body: axum::body::Bytes,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let db = lock(&s.db);
     let owner: Option<Option<String>> =
         db.0.query_row(
@@ -436,11 +432,10 @@ fn valid_day(d: &str) -> bool {
 
 async fn publish_effort(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path((id, effort)): Path<(String, String)>,
     Json(req): Json<Effort>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     if !valid_id(&effort) {
         return Err(bad("bad effort id"));
     }
@@ -540,11 +535,10 @@ fn room_for_effort(
 
 async fn withdraw_effort(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path((id, effort)): Path<(String, String)>,
     body: axum::body::Bytes,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let db = lock(&s.db);
     let mine: bool = db.0.query_row(
         "SELECT EXISTS(SELECT 1 FROM efforts WHERE effort_id = ?1 AND account_id = ?2)",
@@ -645,50 +639,6 @@ fn chrono_day(ms: i64) -> String {
     format!("{:04}-{:02}-{:02}", if m <= 2 { y + 1 } else { y }, m, d)
 }
 
-/// One flag per person per effort; enough flags hide it from leaderboards for review.
-async fn flag_effort(
-    State(s): State<Shared>,
-    headers: HeaderMap,
-    Path(effort): Path<String>,
-) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
-    let db = lock(&s.db);
-    let owner: Option<String> =
-        db.0.query_row(
-            "SELECT account_id FROM efforts WHERE effort_id = ?1",
-            [&effort],
-            |r| r.get(0),
-        )
-        .optional()?;
-    match owner {
-        None => return Err(not_found("no such effort")),
-        Some(o) if o == c.account_id => return Err(bad("you cannot flag your own effort")),
-        _ => {}
-    }
-    db.0.execute(
-        "INSERT OR IGNORE INTO effort_flags (effort_id, account_id) VALUES (?1, ?2)",
-        params![effort, c.account_id],
-    )?;
-    let flags: i64 = db.0.query_row(
-        "SELECT COUNT(*) FROM effort_flags WHERE effort_id = ?1",
-        [&effort],
-        |r| r.get(0),
-    )?;
-    let hidden: i64 = db.0.query_row(
-        "SELECT hidden FROM efforts WHERE effort_id = ?1",
-        [&effort],
-        |r| r.get(0),
-    )?;
-    if flags >= FLAGS_TO_HIDE && hidden == 0 {
-        // Hidden with a verdict this node signs, like every other hide, so phones can check it.
-        crate::safety::set_hidden(&db, &s.server_key, "effort", &effort, true).map_err(|_| {
-            eprintln!("waypoint-server: an effort hide could not be signed");
-            ApiError::internal()
-        })?;
-    }
-    Ok(StatusCode::NO_CONTENT)
-}
-
 // ---- public routes ----
 
 #[derive(Deserialize)]
@@ -729,11 +679,10 @@ struct RouteOut {
 
 async fn publish_route(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path(id): Path<String>,
     Json(req): Json<PublishRoute>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     if !valid_id(&id) {
         return Err(bad("bad route id"));
     }
@@ -868,11 +817,10 @@ async fn find_routes(
 
 async fn withdraw_route(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path(id): Path<String>,
     body: axum::body::Bytes,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let db = lock(&s.db);
     let mine: bool = db.0.query_row(
         "SELECT EXISTS(SELECT 1 FROM public_routes WHERE route_id = ?1 AND owner_id = ?2)",
@@ -943,10 +891,9 @@ struct ChallengeOut {
 
 async fn create_challenge(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Json(req): Json<NewChallenge>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     if !valid_id(&req.id) {
         return Err(bad("bad challenge id"));
     }
@@ -1153,11 +1100,10 @@ struct Entry {
 
 async fn enter_challenge(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path(id): Path<String>,
     Json(req): Json<Entry>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let db = lock(&s.db);
     let ch =
         challenge_out(&db, &c.account_id, &id)?.ok_or_else(|| not_found("no such challenge"))?;

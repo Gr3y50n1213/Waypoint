@@ -10,7 +10,7 @@
 
 use crate::db::Db;
 use crate::groups::followers_scope;
-use crate::routes::{authenticate, decode, ApiError, ApiResult, Caller, Shared};
+use crate::routes::{authenticate, decode, ApiError, ApiResult, Caller, Shared, SignedIn};
 use crate::social::Relation;
 use crate::{lock, now_ms};
 use axum::extract::{DefaultBodyLimit, Path, Query, State};
@@ -395,11 +395,10 @@ struct Store {
 
 async fn store(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path(id): Path<String>,
     Json(req): Json<Store>,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     if !valid_id(&id) {
         return Err(bad("bad post id"));
     }
@@ -524,11 +523,10 @@ async fn store(
 
 async fn remove(
     State(s): State<Shared>,
-    headers: HeaderMap,
+    SignedIn(c): SignedIn,
     Path(id): Path<String>,
     body: axum::body::Bytes,
 ) -> Result<StatusCode, ApiError> {
-    let c = authenticate(&s, &headers)?;
     let db = lock(&s.db);
     match db.post(&id)? {
         Some(p) if p.owner_id == c.account_id => {

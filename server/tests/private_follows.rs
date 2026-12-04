@@ -606,3 +606,33 @@ async fn medals_show_only_when_chosen_in_the_clear_when_public_and_locked_when_p
     assert_eq!(view["locked"]["medals_epoch"], 1);
     assert!(view["locked"]["medals"].is_string());
 }
+
+#[tokio::test]
+async fn one_sender_cannot_fill_up_someones_inbox_for_everyone() {
+    let s = Server::with("inbox-flood", |mut c| {
+        c.trust_cloudflare = true;
+        c
+    });
+    s.person("olive").await;
+    let leave = |from: &'static str| {
+        let s = &s;
+        async move {
+            s.call_with(
+                Method::POST,
+                "/v1/inbox/olive",
+                Some(json!({"note": b64(&[7u8; 64])})),
+                None,
+                &[("cf-connecting-ip", from)],
+            )
+            .await
+            .0
+        }
+    };
+    // The inbox takes unsigned notes, and what one account may receive is shared by everyone who
+    // writes to it: without a share for each sender, three senders could shut all others out.
+    for n in 0..30 {
+        assert_eq!(leave("192.0.2.1").await, StatusCode::NO_CONTENT, "note {n}");
+    }
+    assert_eq!(leave("192.0.2.1").await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(leave("192.0.2.2").await, StatusCode::NO_CONTENT);
+}

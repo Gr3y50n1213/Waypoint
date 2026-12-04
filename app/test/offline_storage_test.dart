@@ -433,9 +433,10 @@ void main() {
     test('around a place: wide far out, narrow close in, hundreds of pictures a layer', () {
       final tiles = MapDownloader.packTiles(48.6, 2.02);
       expect(tiles.map((t) => t.$1).toSet(), {for (var z = 6; z <= 16; z++) z});
-      expect(tiles.length, inInclusiveRange(350, 800));
+      // A whole cell and its margin, so no request points at the place itself.
+      expect(tiles.length, inInclusiveRange(350, 900));
       final z16 = tiles.where((t) => t.$1 == 16).length;
-      expect(z16, inInclusiveRange(100, 300));
+      expect(z16, inInclusiveRange(100, 450));
     });
 
     test('where the phone is is saved once, then not again', () async {

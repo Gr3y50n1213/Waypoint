@@ -12,6 +12,7 @@ import 'package:waypoint_app/theme.dart';
 import 'package:waypoint_app/track_map.dart';
 
 import 'support/fake_backend.dart';
+import 'support/fake_social.dart';
 
 const swiss = MapRegion(
   name: 'swiss_test.pmtiles',
@@ -115,6 +116,7 @@ void main() {
     final d = AppDeps(
       backend: b,
       clubs: c,
+      social: FakeSocial(),
       maps: MapRegions(b, scan: (_) async => [swiss], remove: (_) async {}),
     );
     await t.pumpWidget(
@@ -368,5 +370,28 @@ void main() {
     await t.tap(find.text('Shortest'));
     await t.pumpAndSettle();
     expect(find.text('Closest'), findsNothing);
+  });
+
+  testWidgets('a shared route of someone else can be reported', (t) async {
+    final r = await open(t);
+    await searchExplore(t);
+    expect(find.byTooltip('More actions'), findsNothing);
+    await t.tap(find.text('Lake loop'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('More actions'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Report route'));
+    await t.pumpAndSettle();
+    expect(find.text('Report this route'), findsOneWidget);
+    await t.tap(find.text('Spam or scam'));
+    await t.pump();
+    await t.ensureVisible(find.text('Send report'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Send report'));
+    await t.pumpAndSettle();
+    expect(
+      (r.d.social as FakeSocial).log,
+      contains('report route p1 Spam or scam [spam]'),
+    );
   });
 }

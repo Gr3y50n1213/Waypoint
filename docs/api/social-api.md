@@ -67,7 +67,7 @@ button yet; one would hide posts and notices on the phone.
 |---|---|
 | `POST /v1/conversations` `{id, members: [usernames], envelopes}` | Direct (one other) or group (up to 50). Each other member must follow you or be followed by you; no blocks. Epoch 1's envelopes for everyone, you included |
 | `GET /v1/conversations`, `GET /v1/conversations/{id}` | List with unread counts; detail with read markers of members who share them |
-| `PUT /v1/conversations/{id}/messages/{message id}` `{epoch, body, signature}` | Must use the current epoch. Sending the same id again returns its place (`seq`) |
+| `PUT /v1/conversations/{id}/messages/{message id}` `{epoch, body, signature}` | Must use the current epoch. Sending the same id again returns its place (`seq`); an id already used by someone else or in another conversation is 409 |
 | `GET /v1/conversations/{id}/messages?after=` | In order, 100 at a time |
 | `POST .../read` `{seq}`, `PUT .../settings` `{muted, receipts}`, `POST .../leave` | Leaving marks the key for rotation; the last one out deletes the conversation |
 | `POST .../members` `{username}`, `DELETE .../members/{username}` | Group admins |
@@ -80,7 +80,7 @@ button yet; one would hide posts and notices on the phone.
 | `GET /v1/segments?bbox=min_lat,min_lon,max_lat,max_lon`, `GET /v1/segments/{id}`, `DELETE` | Area at most 2 degrees each way. Delete only while nobody else has an effort on it |
 | `PUT /v1/segments/{id}/efforts/{effort id}` `{elapsed_ms, day, display_name, signature}` | Matched on the phone; only the time, the day and a chosen name, never the track. Refused when faster than believable for the sport |
 | `GET /v1/segments/{id}/leaderboard?period=all|year|month` | Each person's best, top 100 plus your own place |
-| `POST /v1/efforts/{id}/flag` | Five flags hide an effort for review |
+| (removed 2026-12-03) | Segment times are reported with `POST /v1/reports`, kind `effort`, weighed like every other report. The old address let five new accounts hide any time |
 | `PUT` / `GET` / `DELETE /v1/routes/{id}` `{name, sport, body, points}`, `GET /v1/routes?bbox=` | Public routes |
 | `POST /v1/challenges` `{id, title, kind, sport, target, starts_ms, ends_ms, club_id?}` | kind: distance (m), time (s), climb (m), count |
 | `GET /v1/challenges`, `GET /v1/challenges/{id}`, `PUT` / `DELETE .../entry` `{display_name, value, updated_ms, signature}`, `GET .../standings` | |
@@ -145,7 +145,7 @@ Blurs, hides and their notices happen at a random moment within the hour after t
 - Suspended accounts: on `suspended: true` at sign-in (or on `GET /v1/me`), show the appeal-only screen (docs/api/suspended-session.md).
 
 ## Export
-`GET /v1/me/export`: everything the server holds about the account as one JSON document, sealed items as stored. Encrypted backups are listed by id and fetched with `GET /v1/blobs/{id}`.
+`GET /v1/me/export`: everything the server holds about the account as one JSON document, sealed items as stored. Encrypted backups are listed by id and fetched with `GET /v1/blobs/{id}`. 10 an hour for each account.
 
 ## Deletion
 `DELETE /v1/me` (a recent login) removes the account and, through the database's cascades, its profile, photos, identity keys, follows, blocks, follower keys, posts (and everyone's cheers and comments on them), its own cheers and comments, notifications, club memberships, events, RSVPs, conversation memberships and the messages it sent, efforts, public routes, challenge entries, push targets, email, and sessions. Clubs and conversations it started go on for the others. Segments it drew stay for others without its name. Tested: no table holds the account id afterwards. The one exception, by design, is the ledger (`docs/api/account-protocol.md`): an account that has ledger entries keeps them (its random ID, public keys, name label and days), plus a Delete entry the node adds, since the log is append-only.

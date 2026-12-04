@@ -344,34 +344,61 @@ pub fn keep_held_of_club(db: &Db, scope: &str, now: i64) -> rusqlite::Result<usi
 
 /// A child-safety hold on a profile: its bio, avatar and cover are copied into the evidence
 /// store as they are (sealed ones stay sealed), then cleared from the profile at once, so nobody
-/// sees them and its owner cannot destroy them. The owner may put up new ones, checked as usual.
-/// Kept by account id, never by username, which a new account may take once this one is gone.
+/// sees them and its owner cannot destroy them. The owner may put up new ones, checked as usual;
+/// a copy already kept is never replaced by a later one. Kept by account id, never by username,
+/// which a new account may take once this one is gone. Whether a copy can be read as it is gets
+/// settled now (`readable`), so a later switch to private or a deleted account changes nothing.
 fn hold_profile(db: &Db, account: &str, now: i64) -> rusqlite::Result<()> {
-    for (kind, body, epoch) in [
+    let taken: bool = db.0.query_row(
+        "SELECT EXISTS(SELECT 1 FROM held_evidence WHERE item_id = ?1 AND kind LIKE 'profile%')",
+        [account],
+        |r| r.get(0),
+    )?;
+    let later = if taken {
+        format!("#{now}")
+    } else {
+        String::new()
+    };
+    for (kind, body, epoch, readable) in [
         (
             "profile",
             "CAST(COALESCE(bio_locked, bio_sealed, bio) AS BLOB)",
             "bio_locked_epoch",
+            "is_public AND bio_locked IS NULL AND bio_sealed IS NULL",
         ),
-        ("profile_avatar", "avatar", "avatar_epoch"),
-        ("profile_cover", "cover", "cover_epoch"),
+        (
+            "profile_avatar",
+            "avatar",
+            "avatar_epoch",
+            "avatar_epoch = 0",
+        ),
+        ("profile_cover", "cover", "cover_epoch", "cover_epoch = 0"),
     ] {
         db.0.execute(
             &format!(
-                "INSERT OR REPLACE INTO held_evidence
-                   (kind, item_id, post_id, author_id, epoch, body, signature, created_ms, copied_ms)
-                 SELECT ?1, ?2, '', account_id, {epoch}, {body}, x'', updated_ms, ?4
+                "INSERT OR IGNORE INTO held_evidence
+                   (kind, item_id, post_id, author_id, epoch, body, signature, created_ms, copied_ms, readable)
+                 SELECT ?1, ?2, '', account_id, {epoch}, {body}, x'', updated_ms, ?4, {readable}
                  FROM profiles WHERE account_id = ?3 AND {body} IS NOT NULL"
             ),
-            params![kind, account, account, now],
+            params![format!("{kind}{later}"), account, account, now],
         )?;
     }
     crate::safety::clear_profile_media(db, account)
 }
 
+/// Whether there is anything on the profile for a hold to take down.
+fn profile_has_content(db: &Db, account: &str) -> rusqlite::Result<bool> {
+    db.0.query_row(
+        "SELECT EXISTS(SELECT 1 FROM profiles WHERE account_id = ?1 AND (avatar IS NOT NULL
+           OR cover IS NOT NULL OR bio != '' OR bio_sealed IS NOT NULL OR bio_locked IS NOT NULL))",
+        [account],
+        |r| r.get(0),
+    )
+}
+
 /// Evidence rows of a held item: a profile's are its bio, avatar and cover.
-const EVIDENCE_OF: &str =
-    "(kind = ?1 OR (?1 = 'profile' AND kind IN ('profile_avatar', 'profile_cover')))";
+const EVIDENCE_OF: &str = "(kind = ?1 OR (?1 = 'profile' AND kind LIKE 'profile%'))";
 
 /// How long the evidence store keeps a copy whose hold was confirmed (18 U.S.C. 2258A(h)).
 pub const EVIDENCE_MS: i64 = 365 * DAY_MS;
@@ -875,6 +902,26 @@ pub fn on_report(
             )?;
         }
         if held {
+            // A profile is emptied, not hidden, so its owner can put things up again while the
+            // hold stands: another qualifying member's first report of it empties it again,
+            // keeping what was there.
+            if kind == "profile"
+                && qualifies
+                && first_child_report(db, report_id, &reporter, &kind, &id)?
+                && may_start_hold(db, &reporter, &kind, &id, now)?
+                && profile_has_content(db, &owner)?
+            {
+                hold_profile(db, &owner, now)?;
+                log(
+                    db,
+                    &kind,
+                    &id,
+                    "child_hold",
+                    "another member's report: what was put up since was taken down too",
+                    now,
+                )?;
+                crate::cybertip_cases::more_kept(db, &kind, &id, now)?;
+            }
             confirm_if_agreed(db, &kind, &id, now)?;
             return Ok(wake);
         }
@@ -914,6 +961,22 @@ pub fn on_report(
         }
     }
     schedule(s, db, &kind, &id, now)
+}
+
+/// Whether this is the reporter's first child-safety report of the item.
+fn first_child_report(
+    db: &Db,
+    report_id: &str,
+    reporter: &str,
+    kind: &str,
+    id: &str,
+) -> rusqlite::Result<bool> {
+    db.0.query_row(
+        "SELECT NOT EXISTS(SELECT 1 FROM reports WHERE reporter_id = ?1 AND target_kind = ?2
+           AND target_id = ?3 AND code = 'child' AND report_id != ?4)",
+        params![reporter, kind, id, report_id],
+        |r| r.get(0),
+    )
 }
 
 /// Weighs the item at once, or, with a delay set (`moderation_delay_ms`, an hour), at a random
@@ -1624,6 +1687,13 @@ pub fn start_upkeep(s: Shared) {
     });
 }
 
+/// Notes a tidying step that failed; it is tried again at the next upkeep.
+fn logged<T>(what: &str, done: rusqlite::Result<T>) {
+    if let Err(e) = done {
+        eprintln!("waypoint-server: upkeep, {what}: {e}");
+    }
+}
+
 /// One round of the upkeep. Returns the accounts to wake with a notification.
 fn upkeep(s: &Shared, db: &Db, now: i64) -> rusqlite::Result<Vec<String>> {
     let copy = crate::cluster::is_copy(&db.0).unwrap_or(true);
@@ -1633,6 +1703,12 @@ fn upkeep(s: &Shared, db: &Db, now: i64) -> rusqlite::Result<Vec<String>> {
         eprintln!("waypoint-server: the list of deletions could not be tidied: {e}");
     }
     if !copy {
+        // What has run out goes on time, not only when someone next signs in, uploads or shares:
+        // sign-ins past their end, photos whose post never came, live shares gone quiet.
+        // One of these failing (a busy database) must not put off the holds and evidence below.
+        logged("ended sign-ins", db.purge_expired(now));
+        logged("unused photos", db.clear_orphans(None, now));
+        logged("quiet live shares", crate::live::tidy(db, now));
         close_confirmed(db, now)?;
         purge_evidence(db, now)?;
         trim_log(db, now)?;
@@ -3208,6 +3284,175 @@ mod tests {
             .collect()
     }
 
+    fn fill_profile(s: &Shared, public: bool, avatar: u8) {
+        lock(&s.db)
+            .0
+            .execute(
+                "INSERT INTO profiles (account_id, display_name, bio, is_public, findable, avatar)
+                 VALUES ('pat', 'Pat', 'hi', ?1, 1, ?2)
+                 ON CONFLICT(account_id) DO UPDATE SET bio = 'hi', is_public = ?1, avatar = ?2",
+                params![public, vec![avatar]],
+            )
+            .unwrap();
+    }
+
+    fn avatar_of_pat(s: &Shared) -> Option<Vec<u8>> {
+        lock(&s.db)
+            .0
+            .query_row(
+                "SELECT avatar FROM profiles WHERE account_id = 'pat'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap()
+    }
+
+    /// A profile is emptied, not hidden, so its owner can put things up again while the hold
+    /// stands. Another member's report empties it again and keeps that too.
+    #[test]
+    fn a_held_profile_filled_again_is_emptied_again_by_another_member_and_both_are_kept() {
+        let s = server("profile-again");
+        for who in ["pat", "rep", "two"] {
+            account(&lock(&s.db), who, NOW - 300 * DAY_MS);
+        }
+        fill_profile(&s, true, 1);
+        report_kind(&s, "rep", "profile", "pat", "child", NOW);
+        assert_eq!(avatar_of_pat(&s), None);
+
+        fill_profile(&s, true, 9);
+        report_kind(&s, "rep", "profile", "pat", "child", NOW + 1);
+        assert_eq!(
+            avatar_of_pat(&s),
+            Some(vec![9]),
+            "one each, not again and again"
+        );
+        report_kind(&s, "two", "profile", "pat", "child", NOW + 2);
+        assert_eq!(avatar_of_pat(&s), None, "emptied again");
+
+        let material = crate::cybertip_cases::gather(&lock(&s.db), "profile", "pat")
+            .unwrap()
+            .unwrap();
+        let mut avatars: Vec<Vec<u8>> = material
+            .files
+            .iter()
+            .filter(|f| f.name.starts_with("avatar"))
+            .map(|f| f.bytes.clone())
+            .collect();
+        avatars.sort();
+        assert_eq!(avatars, [vec![1u8], vec![9u8]], "neither copy replaced");
+        let mut names: Vec<&str> = material.files.iter().map(|f| f.name.as_str()).collect();
+        let all = names.len();
+        names.sort_unstable();
+        names.dedup();
+        assert_eq!(names.len(), all, "no two files share a name");
+
+        lapse_holds(&lock(&s.db), NOW + HOLD_MS).unwrap();
+        let left: i64 = lock(&s.db)
+            .0
+            .query_row("SELECT COUNT(*) FROM held_evidence", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(left, 0, "without three members every copy goes");
+    }
+
+    /// The report may already be made when the owner puts something up again: what is then taken
+    /// down is reported too, in a case of its own.
+    #[test]
+    fn what_is_taken_down_after_the_report_was_made_is_reported_too() {
+        let s = server("profile-after-sent");
+        // Made in different months: three of them are enough to keep a hold.
+        for (i, who) in ["pat", "rep", "two", "three", "four", "five"]
+            .iter()
+            .enumerate()
+        {
+            account(&lock(&s.db), who, NOW - (400 - 40 * i as i64) * DAY_MS);
+        }
+        fill_profile(&s, true, 1);
+        for (i, who) in ["rep", "two", "three"].into_iter().enumerate() {
+            report_kind(&s, who, "profile", "pat", "child", NOW + i as i64);
+        }
+        let cases = || -> Vec<(String, String)> {
+            let db = lock(&s.db);
+            let mut st =
+                db.0.prepare("SELECT item_id, state FROM cybertip_cases ORDER BY case_id")
+                    .unwrap();
+            st.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+                .unwrap()
+                .map(Result::unwrap)
+                .collect()
+        };
+        assert_eq!(cases(), [("pat".to_string(), "queued".to_string())]);
+        lock(&s.db)
+            .0
+            .execute("UPDATE cybertip_cases SET state = 'sent'", [])
+            .unwrap();
+
+        fill_profile(&s, true, 9);
+        report_kind(&s, "four", "profile", "pat", "child", NOW + 10);
+        assert_eq!(avatar_of_pat(&s), None);
+        let after = cases();
+        assert_eq!(after.len(), 2);
+        assert_eq!(after[1].1, "queued");
+        let follow = crate::cybertip_cases::gather(&lock(&s.db), "profile", &after[1].0)
+            .unwrap()
+            .expect("the follow-up has something to send");
+        assert_eq!(follow.account_id.as_deref(), Some("pat"));
+        assert!(follow
+            .files
+            .iter()
+            .any(|f| f.name.starts_with("avatar") && f.bytes == [9u8]));
+
+        // A case still waiting takes later copies along: no third case.
+        fill_profile(&s, true, 7);
+        report_kind(&s, "five", "profile", "pat", "child", NOW + 20);
+        assert_eq!(cases().len(), 2);
+    }
+
+    /// What can be read is settled when the copy is taken: a later switch to private, or the
+    /// account going, must not turn a public photo into an "encrypted" one.
+    #[test]
+    fn a_held_profiles_files_stay_readable_as_they_were_when_copied() {
+        for (public, bio_readable) in [(true, true), (false, false)] {
+            let s = server(if public {
+                "readable-public"
+            } else {
+                "readable-private"
+            });
+            for who in ["pat", "rep"] {
+                account(&lock(&s.db), who, NOW - 300 * DAY_MS);
+            }
+            fill_profile(&s, public, 1);
+            if !public {
+                // A private profile's report comes from someone who can see it.
+                lock(&s.db)
+                    .0
+                    .execute(
+                        "UPDATE profiles SET findable = 1 WHERE account_id = 'pat'",
+                        [],
+                    )
+                    .unwrap();
+            }
+            report_kind(&s, "rep", "profile", "pat", "child", NOW);
+            lock(&s.db)
+                .0
+                .execute("DELETE FROM profiles WHERE account_id = 'pat'", [])
+                .unwrap();
+            let material = crate::cybertip_cases::gather(&lock(&s.db), "profile", "pat")
+                .unwrap()
+                .unwrap();
+            let readable = |start: &str| {
+                material
+                    .files
+                    .iter()
+                    .find(|f| f.name.starts_with(start))
+                    .unwrap()
+                    .readable
+            };
+            assert!(readable("avatar"), "a photo with no key is plain");
+            assert_eq!(readable("bio"), bio_readable);
+            assert_eq!(material.public, public);
+        }
+    }
+
     #[test]
     fn a_child_safety_report_on_a_profile_keeps_its_photos_sealed_and_clears_them_at_once() {
         let s = server("profile-hold");
@@ -3929,5 +4174,32 @@ mod tests {
         // The first strike fades after 90 days: three left, the suspension lifts.
         assert_eq!(lift_suspensions(&db, NOW + 81 * DAY_MS).unwrap(), 1);
         assert!(!db.is_suspended("ana").unwrap());
+    }
+
+    #[test]
+    fn what_has_run_out_goes_within_the_hour_with_nobody_there() {
+        let s = server("hourly-sweep");
+        let now = now_ms() as i64;
+        let day = DAY_MS;
+        account(&lock(&s.db), "ana", now - 90 * day);
+        public_post(&s, "ana", "p1");
+        let db = lock(&s.db);
+        let run = |sql: &str| db.0.execute(sql, []).unwrap();
+        run(&format!("INSERT INTO sessions (token_hash, account_id, created_ms, expires_ms) VALUES (x'01', 'ana', 0, {}), (x'02', 'ana', 0, {})", now - 1, now + day));
+        // Photos: one whose post never came, one still young, one whose post is there.
+        run(&format!("INSERT INTO media (media_id, owner_id, post_id, bytes, size, created_ms) VALUES ('lost', 'ana', 'none', x'00', 1, {}), ('young', 'ana', 'none', x'00', 1, {}), ('kept', 'ana', 'p1', x'00', 1, 0)", now - 2 * day, now - 1000));
+        run(&format!("INSERT INTO live_shares (share_id, owner_id, created_ms, last_ms) VALUES ('quiet', 'ana', 0, {}), ('on', 'ana', 0, {})", now - day, now - 1000));
+        upkeep(&s, &db, now).unwrap();
+        let left = |sql: &str| -> Vec<String> {
+            let mut q = db.0.prepare(sql).unwrap();
+            let r = q.query_map([], |r| r.get(0)).unwrap();
+            r.collect::<Result<_, _>>().unwrap()
+        };
+        assert_eq!(left("SELECT hex(token_hash) FROM sessions"), ["02"]);
+        assert_eq!(
+            left("SELECT media_id FROM media ORDER BY media_id"),
+            ["kept", "young"]
+        );
+        assert_eq!(left("SELECT share_id FROM live_shares"), ["on"]);
     }
 }

@@ -22,7 +22,11 @@ enum ReportKind {
   comment('comment', 'comment'),
   message('message', 'message'),
   club('club', 'club'),
-  event('event', 'event');
+  event('event', 'event'),
+  segment('segment', 'segment'),
+  time('effort', 'time'),
+  route('route', 'route'),
+  challenge('challenge', 'challenge');
 
   const ReportKind(this.wire, this.word);
   final String wire;

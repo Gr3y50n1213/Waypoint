@@ -588,8 +588,16 @@ async fn join(
     if club.hidden && m.as_ref().map(|m| m.status.as_str()) != Some("active") {
         return Err(not_found());
     }
-    let status = match (&m, club.join_policy.as_str()) {
-        (Some(m), _) if m.status == "active" || m.status == "requested" => m.status.clone(),
+    // Already in, or already asked: nothing is written. Writing it again made an owner or an
+    // admin an ordinary member, and a club without an owner cannot be deleted or hidden.
+    if let Some(m) = &m {
+        if m.status == "active" || m.status == "requested" {
+            return Ok(Json(JoinOut {
+                status: m.status.clone(),
+            }));
+        }
+    }
+    let status: String = match (&m, club.join_policy.as_str()) {
         (Some(m), _) if m.status == "invited" => "active".into(),
         (None, "open") => "active".into(),
         (None, "request") => "requested".into(),

@@ -548,23 +548,31 @@ class MapDownloader extends ChangeNotifier {
     ];
   }
 
-  /// The pictures saved around a place: wide and far out, narrower closer in (radius in km
-  /// per zoom): about 500 per layer at 35 degrees from the equator and 700 at 49, since the
-  /// same ground takes more pictures farther from it.
+  /// The pictures saved around a place: those of the cell it is in ([MapStore.cellOf]) and a
+  /// margin around that cell, wide and far out, narrower closer in (margin in km per zoom):
+  /// about 700 per layer at 35 degrees from the equator and 850 to 900 at 49, since the same
+  /// ground takes more pictures farther from it. Only the cell decides, so the requests do not point
+  /// at the place itself, which may be where someone lives.
   static List<(int, int, int)> packTiles(double lat, double lon) {
-    double radius(int z) => switch (z) {
-      <= 11 => 25,
-      12 => 20,
-      13 => 12,
-      14 => 8,
-      15 => 5,
-      _ => 3,
+    double margin(int z) => switch (z) {
+      <= 11 => 22,
+      12 => 17,
+      13 => 10,
+      14 => 6,
+      15 => 3,
+      _ => 1.5,
     };
+    final (cy, cx) = MapStore.cellOf(lat, lon);
+    const per = MapStore.cellsPerDegree;
+    final south = cy / per, north = (cy + 1) / per;
+    final west = cx / per, east = (cx + 1) / per;
+    // The edge farther from the equator, where a kilometre is the most degrees of longitude.
+    final far = math.max(south.abs(), north.abs());
     final out = <(int, int, int)>[];
     for (var z = 6; z <= 16; z++) {
-      final r = radius(z);
+      final r = margin(z);
       final dLat = r / 111.32;
-      final dLon = r / (111.32 * math.cos(lat * math.pi / 180).clamp(0.05, 1));
+      final dLon = r / (111.32 * math.cos(far * math.pi / 180).clamp(0.05, 1));
       final n = 1 << z;
       int tx(double lo) => ((lo + 180) / 360 * n).floor().clamp(0, n - 1);
       int ty(double la) {
@@ -574,8 +582,8 @@ class MapDownloader extends ChangeNotifier {
         return ((1 - s / math.pi) / 2 * n).floor().clamp(0, n - 1);
       }
 
-      for (var x = tx(lon - dLon); x <= tx(lon + dLon); x++) {
-        for (var y = ty(lat + dLat); y <= ty(lat - dLat); y++) {
+      for (var x = tx(west - dLon); x <= tx(east + dLon); x++) {
+        for (var y = ty(north + dLat); y <= ty(south - dLat); y++) {
           out.add((z, x, y));
         }
       }

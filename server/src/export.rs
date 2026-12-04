@@ -124,8 +124,13 @@ pub fn export_of(db: &Db, account_id: &str) -> rusqlite::Result<Value> {
     Ok(Value::Object(m))
 }
 
+/// Downloads one account may ask for in an hour: each is the whole file, built in memory.
+const EXPORTS_PER_HOUR: u32 = 10;
+
 async fn export(State(s): State<Shared>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
     let c = crate::routes::authenticate_appeal_only(&s, &headers)?;
+    let account = crate::ratelimit::ClientAddr(c.account_id.clone());
+    crate::ratelimit::costly(&s, Some(&account), "export", EXPORTS_PER_HOUR)?;
     let db = lock(&s.db);
     Ok(Json(export_of(&db, &c.account_id)?))
 }

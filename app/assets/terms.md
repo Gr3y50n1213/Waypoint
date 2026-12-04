@@ -1,6 +1,6 @@
 # Terms of use
 
-**Draft, 16 November 2026, not yet reviewed by a lawyer and not yet in force.** Items in square brackets are still to be filled in. These terms take effect on [OWNER: the date they take effect].
+**Draft, 3 December 2026, not yet reviewed by a lawyer and not yet in force.** Items in square brackets are still to be filled in. These terms take effect on [OWNER: the date they take effect].
 
 ## The short version
 Waypoint is free. What you record and post stays yours. Follow the [community rules](rules.md). The service is run with care, but it comes with no guarantees, so keep the copy on your phone, which is always the full one. Anyone can tell us about illegal content on the [report page](report.md).
@@ -20,8 +20,8 @@ Waypoint is free. What you record and post stays yours. Follow the [community ru
 ## The service
 - Waypoint records your activities on your phone, keeps a locked backup if you make an account, and lets you share with the people you choose.
 - It is free and has no paid features. Storage allowances are the same for everyone and are shown in the app.
-- Features may change. We say so in the app and on this website before anything you rely on is removed.
-- We may stop the service. If we do, we give at least 90 days' notice in the app and here, so you can export your data. Your phone keeps its full copy either way.
+- Features may change. We say so on this website before anything you rely on is removed. [NEEDS CODE: a notice in the app.]
+- We may stop the service. If we do, we give at least 90 days' notice here, [NEEDS CODE: and in the app,] so you can export your data. Your phone keeps its full copy either way.
 
 ## Your content
 - You own what you record and post.
@@ -43,7 +43,7 @@ The [community rules](rules.md) are part of these terms. They apply to everythin
 - Most of what you share is locked, and nobody running Waypoint can read it. We can act only on what is public, and on what someone who received it chooses to report.
 - Signed-in members can report anything in the app. Anyone, with or without an account, can send a notice about illegal content on the [report page](report.md).
 - Possible actions: blurring or hiding an item, a warning ("strike", which stops counting after 90 days), limits on posting for a time, a suspension, or closing an account.
-- Some actions can be taken automatically, from reports weighted by how reliable each reporter has been, if the server's operator turns this on. No person at Waypoint opens or reads reported content to decide what to do. Child-safety reports are not decided by scores: a qualifying report hides the item at once and keeps a copy as evidence; if at least three independent members report it within 30 days, the server sends it to the authorities itself. The photo check on your phone only warns, and blurs on your own screen; it never removes anything by itself.
+- Actions are taken automatically, from reports weighted by how reliable each reporter has been, unless the server's operator switches this off. No person at Waypoint opens or reads reported content to decide what to do. Child-safety reports are not decided by scores: a qualifying report hides the item at once and keeps a copy as evidence; if at least three independent members report it within 30 days, the copy is kept and the server sends it to the authorities itself; if they do not, the copy is deleted. [OWNER: the server sends the report only once the operator is registered with NCMEC (the code is built, ADR 0034, and off until then); do not publish this line before the registration.] The photo check on your phone only warns, and blurs on your own screen; it never removes anything by itself.
 - When we act on your content or account, we tell you what we did, which rule or law it was about, the facts we relied on, whether the decision was automatic, and how to appeal. [NEEDS CODE: today the poster is told of hides made by reports, with the rule and how to appeal, but not of blurs, of a child-safety hold that is confirmed, or of the operator's own hides and suspensions (compliance review 3.1).]
 - Appeals: you can appeal a decision that hid your content, in the app, once, within 30 days. An appeal is a second automatic count that uses only the reports of long-standing members. No person decides it, and there is no way to ask for one. A member whose account is suspended can still sign in to appeal, and to download their data or delete the account. [LAWYER: GDPR article 22 may require a person to look on request; if so this term must change.] The system answers an appeal at once.
 - If you are in the EU and disagree with our decision, you can also use an out-of-court dispute settlement body certified under the Digital Services Act, or go to court. [LAWYER: confirm what to say for a micro or small provider, which is exempt from DSA articles 20 and 21. If article 20 applies to the operator, it needs complaints decided under supervision of qualified staff, which ADR 0029 does not provide.]
@@ -62,7 +62,7 @@ People who repeatedly infringe copyright lose their account. Three complete copy
 
 ## Your account ending
 - You can [delete your account](delete-account.md) at any time. Your phone keeps its own copy until you remove it.
-- We may suspend or close an account that seriously or repeatedly breaks these terms, the community rules or the law, after a warning where that is reasonable. The system tells you why and how to appeal, unless the law forbids it or telling you would put someone at risk.
+- We may suspend or close an account that seriously or repeatedly breaks these terms, the community rules or the law, after a warning where that is reasonable. The system tells you why and how to appeal, unless the law forbids it or telling you would put someone at risk. [NEEDS CODE: not yet for what the operator does by command.]
 - If we close your account, you can still export the activities on your phone.
 
 ## No guarantees
@@ -73,7 +73,7 @@ People who repeatedly infringe copyright lose their account. Three complete copy
 - To the extent the law allows, we are not liable for indirect losses, or for any loss above the equivalent of 100 euros, because the service is free.
 
 ## Changes
-We announce changes to these terms in the app and here at least 30 days before they take effect, unless the law requires a faster change or the change is needed to stop abuse. If you do not agree, you can delete your account before the change takes effect.
+We announce changes to these terms here at least 30 days before they take effect [NEEDS CODE: and in the app], unless the law requires a faster change or the change is needed to stop abuse. If you do not agree, you can delete your account before the change takes effect.
 
 ## Law and disputes
 - These terms are governed by the law of [OWNER: the country or state whose law governs, decided with a lawyer].

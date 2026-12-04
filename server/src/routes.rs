@@ -118,6 +118,13 @@ async fn security_headers(mut r: Response) -> Response {
 #[derive(Debug)]
 pub struct ApiError(StatusCode, &'static str, Option<u64>, Option<i64>);
 
+/// What went wrong, for the host's command line.
+impl std::fmt::Display for ApiError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.1)
+    }
+}
+
 impl ApiError {
     pub(crate) fn new(status: StatusCode, msg: &'static str) -> Self {
         ApiError(status, msg, None, None)

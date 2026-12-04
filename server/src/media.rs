@@ -118,13 +118,26 @@ impl crate::db::Db {
             .map(|r| r.is_some())
     }
 
-    /// Removes an account's items whose post never arrived.
-    fn clear_orphans(&self, owner_id: &str, now: i64) -> rusqlite::Result<usize> {
-        self.0.execute(
-            "DELETE FROM media WHERE owner_id = ?1 AND created_ms < ?2
-               AND NOT EXISTS (SELECT 1 FROM posts p WHERE p.post_id = media.post_id)",
-            params![owner_id, now - ORPHAN_MS],
-        )
+    /// Removes the items whose post never arrived: one account's, or with none everyone's.
+    pub(crate) fn clear_orphans(
+        &self,
+        owner_id: Option<&str>,
+        now: i64,
+    ) -> rusqlite::Result<usize> {
+        let before = now - ORPHAN_MS;
+        match owner_id {
+            // Through the owner's index: this runs at every upload.
+            Some(owner) => self.0.execute(
+                "DELETE FROM media WHERE owner_id = ?1 AND created_ms < ?2
+                   AND NOT EXISTS (SELECT 1 FROM posts p WHERE p.post_id = media.post_id)",
+                params![owner, before],
+            ),
+            None => self.0.execute(
+                "DELETE FROM media WHERE created_ms < ?1
+                   AND NOT EXISTS (SELECT 1 FROM posts p WHERE p.post_id = media.post_id)",
+                [before],
+            ),
+        }
     }
 }
 
@@ -154,7 +167,7 @@ async fn store(
     }
     let db = lock(&s.db);
     let now = now_ms() as i64;
-    db.clear_orphans(&c.account_id, now)?;
+    db.clear_orphans(Some(&c.account_id), now)?;
     if let Some((owner, post)) = db.media_owner_post(&id)? {
         if owner != c.account_id {
             return Err(ApiError::new(StatusCode::CONFLICT, "that id is taken"));

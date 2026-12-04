@@ -922,3 +922,27 @@ async fn outside_the_united_states_terrain_and_satellite_come_from_the_world_sou
     }
     assert_eq!(elevation_hits.load(Ordering::SeqCst), 2);
 }
+
+/// Anyone may ask for a square with no account, so what asking can put on the disk has an end:
+/// past twice the storage setting no new square is cut. Kept squares are still sent.
+#[tokio::test]
+async fn new_squares_stop_at_twice_the_storage_setting() {
+    let dir = std::env::temp_dir().join(format!("waypoint-maps-full-{}", std::process::id()));
+    let src = source(&dir);
+    let s = Server::with("maps-full", |mut c| {
+        c.map_source = Some(src.to_string_lossy().into_owned());
+        c.map_max_zoom = 4;
+        c.map_storage_bytes = 10;
+        c
+    });
+    let kept = s.dir.join("maps");
+    std::fs::create_dir_all(&kept).unwrap();
+    std::fs::write(kept.join("n01e001.pmtiles"), [0u8; 100]).unwrap();
+    let (status, retry, body) = fetch(&s, None, "n48e002").await;
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
+    assert!(retry.is_some(), "with when to try again");
+    assert!(String::from_utf8_lossy(&body).contains("full"));
+    assert!(!kept.join("n48e002.pmtiles").exists());
+    assert_eq!(fetch(&s, None, "n01e001").await.0, StatusCode::OK);
+    let _ = std::fs::remove_dir_all(&dir);
+}

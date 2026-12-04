@@ -640,6 +640,22 @@ class MediaCache {
     }
   }
 
+  /// Removes everything opened here (signing out).
+  Future<void> clear() async {
+    _known.clear();
+    try {
+      final dir = await _cacheDir();
+      if (dir.isEmpty) return;
+      await for (final e in Directory(dir).list()) {
+        if (e is File) await e.delete();
+      }
+    } on BackendError catch (e) {
+      AppLog.add('media cache', e);
+    } on FileSystemException catch (e) {
+      AppLog.add('media cache', e);
+    }
+  }
+
   /// Keeps the cache under [maxBytes], removing the least recently used first.
   Future<void> _trim(String dir) async {
     try {

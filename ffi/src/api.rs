@@ -204,7 +204,7 @@ fn import_samples(a: &Value) -> R {
 /// most points kept from one: a bigger file is refused before it is read, so a wrong or hostile
 /// file cannot run the phone out of memory.
 const MAX_IMPORT_BYTES: u64 = 128 << 20;
-const MAX_IMPORT_POINTS: usize = 2_000_000;
+pub(crate) const MAX_IMPORT_POINTS: usize = 2_000_000;
 
 /// Reads a file to import, refusing it unread when it is larger than [MAX_IMPORT_BYTES].
 fn read_import(path: &str) -> Result<Vec<u8>, String> {
@@ -260,7 +260,7 @@ fn import_bytes(
 
 /// A name from a file, made safe to show: control and invisible characters removed, line
 /// breaks turned into spaces, at most 120 characters.
-fn plain_name(raw: &str) -> String {
+pub(crate) fn plain_name(raw: &str) -> String {
     let s: String = raw
         .chars()
         .map(|c| {
@@ -284,6 +284,25 @@ fn plain_name(raw: &str) -> String {
     } else {
         s
     }
+}
+
+/// The longest notes kept from a file.
+const MAX_IMPORTED_NOTES: usize = 20_000;
+
+/// Notes from a file, made safe to show: line breaks and tabs stay, other control characters
+/// and the characters that flip the direction of text go, and the length is bounded.
+pub(crate) fn plain_notes(raw: &str) -> String {
+    let s: String = raw
+        .chars()
+        .filter(|c| {
+            (!c.is_control() || matches!(u32::from(*c), 0x09 | 0x0A))
+                && !matches!(
+                    u32::from(*c),
+                    0x061C | 0x200E | 0x200F | 0x202A..=0x202E | 0x2066..=0x2069
+                )
+        })
+        .collect();
+    s.trim().chars().take(MAX_IMPORTED_NOTES).collect()
 }
 
 /// Most points kept of a track in the list view: enough to draw a thumbnail and to tell

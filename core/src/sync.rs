@@ -368,7 +368,12 @@ fn read_signed<'a>(
     public
         .verify(HEADER_LABEL, h, sig)
         .map_err(|_| SyncError::Signature)?;
-    let header: Header = postcard::from_bytes(h).map_err(|_| SyncError::Format)?;
+    let (header, extra): (Header, &[u8]) =
+        postcard::take_from_bytes(h).map_err(|_| SyncError::Format)?;
+    // Its fields and nothing more: a deletion's header is kept without counting against anyone.
+    if !extra.is_empty() {
+        return Err(SyncError::Format);
+    }
     if header.account_id != account_id || header.kind != kind.as_str() || header.id != id {
         return Err(SyncError::Signature);
     }
@@ -530,6 +535,32 @@ mod signed_tests {
                 Err(SyncError::Signature)
             );
         }
+    }
+
+    /// The server keeps deletions for free, so a header holds its fields and nothing more.
+    #[test]
+    fn a_header_with_bytes_added_after_its_fields_is_refused_even_when_signed() {
+        let me = Identity::generate().unwrap();
+        let header = Header {
+            account_id: "acc".into(),
+            kind: Kind::Activity.as_str().into(),
+            id: "a1".into(),
+            counter: 2,
+            body: None,
+        };
+        let build = |extra: usize| {
+            let mut h = postcard::to_stdvec(&header).unwrap();
+            h.resize(h.len() + extra, 0);
+            let sig = me.sign(HEADER_LABEL, &h).unwrap();
+            let mut out = Vec::new();
+            put_part(&mut out, &h);
+            put_part(&mut out, &sig);
+            out
+        };
+        let check = |t: &[u8]| check_tombstone(&me.public(), "acc", Kind::Activity, "a1", t);
+        assert_eq!(check(&build(0)), Ok(2));
+        assert_eq!(check(&build(1)), Err(SyncError::Format));
+        assert_eq!(check(&build(8_000)), Err(SyncError::Format));
     }
 
     #[test]

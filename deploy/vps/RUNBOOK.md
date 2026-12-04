@@ -203,6 +203,8 @@ check fails it prints how to go back.
    deploy/vps/wp.sh doctor
    ```
 4. Delete the folder, which holds the server's secrets: `sudo rm -rf /home/waypoint/restore`.
+5. Tell members they will be asked to sign in again: a restore ends every sign-in, because the
+   backup also holds sign-ins that have ended since it was made.
 
 The server keeps its own key and everyone's logins, because both come from the backup. Accounts
 deleted after the backup was made are deleted again at that first start, as far as the backup knows

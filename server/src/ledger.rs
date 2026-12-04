@@ -71,6 +71,21 @@ impl Ledger {
         })
     }
 
+    /// Takes in entries another program wrote to the database: the host's `admin delete`
+    /// closes an account's chain beside the running server.
+    fn catch_up(&mut self, db: &crate::db::Db) -> rusqlite::Result<()> {
+        // The last number, not a count: this runs for requests that need no sign-in.
+        let held: i64 = db.0.query_row(
+            "SELECT COALESCE(MAX(idx) + 1, 0) FROM ledger_entries",
+            [],
+            |r| r.get(0),
+        )?;
+        if held as u64 != self.log.size() {
+            self.reload(db)?;
+        }
+        Ok(())
+    }
+
     /// Rebuilds the tree from the entries in the database (after a copy took the primary's).
     pub(crate) fn reload(&mut self, db: &crate::db::Db) -> rusqlite::Result<()> {
         self.log = Log::from_leaves(db.ledger_leaves()?);
@@ -175,6 +190,13 @@ pub(crate) fn standalone_nodes(key: &Identity, public_url: Option<&str>) -> Vec<
     )]
 }
 
+/// Takes the database's write lock before anything of the account is read. The host's
+/// `admin delete` is another program writing this log: an entry must be made from what is there
+/// once it has finished, or one account could get two entries with the same number.
+fn writing(db: &crate::db::Db) -> rusqlite::Result<rusqlite::Transaction<'_>> {
+    rusqlite::Transaction::new_unchecked(&db.0, rusqlite::TransactionBehavior::Immediate)
+}
+
 /// Writes one accepted entry, the label it holds and the account's new state, inside the
 /// caller's transaction. Returns the entry's leaf hash, to add to the log once committed.
 fn store(
@@ -238,6 +260,7 @@ pub(crate) fn submit(
     if en.day != day {
         return Err(refused("the entry's day must be today"));
     }
+    let tx = writing(db)?;
     if db.ledger_entries_today(caller_account, day)? >= ENTRIES_PER_DAY {
         return Err(ApiError::rate_limited(
             "too many account changes today",
@@ -321,8 +344,8 @@ pub(crate) fn submit(
             ));
         }
     }
+    ledger.catch_up(db)?;
     let index = ledger.log.size();
-    let tx = db.0.unchecked_transaction()?;
     let leaf = store(&tx, index, caller_account, day, bytes, new_label, &after)?;
     // What the entry means for sessions on this node.
     let newest = after.devices.last().map(|(fp, _)| *fp);
@@ -401,6 +424,7 @@ pub(crate) fn record_deletion(
     nodes: &[TrustedNode],
     account_id: &str,
 ) -> Result<(), ApiError> {
+    let tx = writing(db)?;
     let Some(state) = state_of(db, account_id)?.filter(|st| !st.deleted) else {
         return Ok(());
     };
@@ -416,8 +440,8 @@ pub(crate) fn record_deletion(
     };
     let after = account_log::apply(Some(&state), &e, nodes).map_err(|_| ApiError::internal())?;
     let bytes = e.encode().map_err(|_| ApiError::internal())?;
+    ledger.catch_up(db)?;
     let index = ledger.log.size();
-    let tx = db.0.unchecked_transaction()?;
     let leaf = store(&tx, index, account_id, day, &bytes, None, &after)?;
     tx.commit()?;
     ledger.log.push_leaf(leaf);
@@ -487,8 +511,10 @@ struct HeadOut {
 }
 
 async fn head(State(s): State<Shared>) -> ApiResult<HeadOut> {
-    let l = lock(&s.ledger);
+    let mut l = lock(&s.ledger);
     let db = lock(&s.db);
+    // What another program added (the host's command line) is in the head too.
+    l.catch_up(&db)?;
     let h = current_head(&l, &db, &s.server_key, now_ms())?;
     let bytes = postcard::to_stdvec(&h).map_err(|_| ApiError::internal())?;
     Ok(Json(HeadOut {
@@ -537,8 +563,9 @@ struct AccountOut {
 }
 
 async fn account(State(s): State<Shared>, Path(id): Path<String>) -> ApiResult<AccountOut> {
-    let l = lock(&s.ledger);
+    let mut l = lock(&s.ledger);
     let db = lock(&s.db);
+    l.catch_up(&db)?;
     let h = current_head(&l, &db, &s.server_key, now_ms())?;
     let size = h.head.size;
     let entries = db

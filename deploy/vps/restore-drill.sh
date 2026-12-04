@@ -38,11 +38,11 @@ docker image inspect "$image" >/dev/null 2>&1 || {
 
 say "1. Restoring $(basename "$folder") into a scratch volume"
 docker volume create "$id" >/dev/null
-docker run --rm -e WAYPOINT_DATA=/data -v "$id":/data -v "$folder":/restore:ro \
+docker run --rm --network none -e WAYPOINT_DATA=/data -v "$id":/data -v "$folder":/restore:ro \
   "$image" restore /restore || { say "FAIL the restore command failed"; exit 1; }
 
 say "2. Starting a scratch server on the restored data"
-docker run -d --name "$id" -e WAYPOINT_DATA=/data -e WAYPOINT_BIND=0.0.0.0:8787 \
+docker run -d --name "$id" --network none -e WAYPOINT_DATA=/data -e WAYPOINT_BIND=127.0.0.1:8787 \
   -e WAYPOINT_CLIENT_IP_HEADER=x-real-ip \
   -v "$id":/data --read-only --tmpfs /tmp --cap-drop ALL \
   --security-opt no-new-privileges:true "$image" serve >/dev/null

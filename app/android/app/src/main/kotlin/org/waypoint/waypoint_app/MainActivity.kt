@@ -119,10 +119,13 @@ class MainActivity : FlutterActivity() {
             if (LaunchTargets.fresh(savedInstanceState != null, intent.flags)) launchOf(intent) else null
         super.onCreate(savedInstanceState)
         // Exported tracks and pictures are temporary copies for sharing: those older than ten
-        // minutes go when the app starts, not only at the next export (security check, L9).
+        // minutes go when the app starts, not only at the next export (security check, L9). So
+        // does a copy of an imported file left by an app closed in the middle of the import.
         if (savedInstanceState == null) {
             val old = System.currentTimeMillis() - 10 * 60_000L
-            File(cacheDir, "exports").listFiles()?.filter { it.lastModified() < old }?.forEach { it.delete() }
+            for (dir in listOf("exports", "import")) {
+                File(cacheDir, dir).listFiles()?.filter { it.lastModified() < old }?.forEach { it.delete() }
+            }
         }
     }
 
@@ -198,6 +201,7 @@ class MainActivity : FlutterActivity() {
                             p.apply()
                             NewsWorker.schedule(this, on && server.startsWith("https://"))
                             WaypointPush.set(this, on && server.startsWith("https://"))
+                            if (call.argument<Boolean>("forget") == true) NewsWorker.forget(this)
                             // One check now as well, so news from before this start is caught up.
                             if (on && server.startsWith("https://")) NewsWorker.now(this)
                             result.success(null)
@@ -1026,7 +1030,7 @@ class MainActivity : FlutterActivity() {
 
     /**
      * Copies [text] marked as sensitive (Android 13 and newer hide it from the clipboard preview)
-     * and clears it after a minute if it is still what is on the clipboard.
+     * and clears it after a minute ([clearCopyLater]).
      */
     private fun copySensitive(text: String) {
         val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
@@ -1035,10 +1039,7 @@ class MainActivity : FlutterActivity() {
             putBoolean("android.content.extra.IS_SENSITIVE", true)
         }
         cm.setPrimaryClip(clip)
-        mainHandler.postDelayed({
-            val now = cm.primaryClip?.getItemAt(0)?.text?.toString()
-            if (now == text && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) cm.clearPrimaryClip()
-        }, CLIP_CLEAR_MS)
+        clearCopyLater(cm, text)
     }
 
     /** Export all: the system "save as" picker for one .zip, written once a place is chosen. */
@@ -1490,8 +1491,8 @@ class MainActivity : FlutterActivity() {
     private fun mapsDir(): File = File(filesDir, "maps").also { it.mkdirs() }
 
     /**
-     * Copies a chosen PMTiles map file into the app's private maps folder. The file is checked
-     * for the PMTiles signature first, so a wrong file is refused instead of kept.
+     * Copies a chosen PMTiles map file into the app's private maps folder. The PMTiles signature
+     * is read before anything is copied, so a wrong file is refused without filling the phone.
      */
     private fun importMapUri(uri: Uri): String {
         var name = "map.pmtiles"
@@ -1505,12 +1506,21 @@ class MainActivity : FlutterActivity() {
         val tmp = File(mapsDir(), "$safe.part")
         try {
             contentResolver.openInputStream(uri)?.use { input ->
-                tmp.outputStream().use { input.copyTo(it) }
+                val head = ByteArray(7)
+                var got = 0
+                while (got < head.size) {
+                    val n = input.read(head, got, head.size - got)
+                    if (n < 0) break
+                    got += n
+                }
+                if (got < head.size || String(head, Charsets.US_ASCII) != "PMTiles") {
+                    throw CoreException("That file is not a PMTiles map")
+                }
+                tmp.outputStream().use { out ->
+                    out.write(head)
+                    input.copyTo(out)
+                }
             } ?: throw CoreException("could not open the chosen file")
-            val magic = tmp.inputStream().use { s -> ByteArray(7).also { s.read(it) } }
-            if (String(magic, Charsets.US_ASCII) != "PMTiles") {
-                throw CoreException("That file is not a PMTiles map")
-            }
             val dest = File(mapsDir(), safe)
             if (!tmp.renameTo(dest)) throw CoreException("could not save the map file")
             return JSONObject().put("name", safe).toString()

@@ -178,6 +178,16 @@ async fn page(State(a): State<Admin>, headers: HeaderMap, Query(q): Query<PageQu
         };
         html += &format!("<p class=\"{class}\">Backups: {}.</p>", esc(&b.line(now)));
     }
+    if let Some(o) = crate::ops::offsite_status(&a.state.config) {
+        let now = crate::now_ms();
+        let class = if o.needs_attention(now) {
+            "warn"
+        } else {
+            "meta"
+        };
+        let line = o.line_as("off-site copy", now);
+        html += &format!("<p class=\"{class}\">Off site: {}.</p>", esc(&line));
+    }
     if let Some(d) = &q.done {
         html += &format!("<div class=\"done\">{}</div>", esc(d));
     }
