@@ -13,7 +13,7 @@ crc32fast = "1.5.4"
 # Compressing backups before they are locked (plan-e2.md); the same pinned, pure-Rust build the
 # bridge already uses (no C code).
 flate2 = { version = "=1.1.10", default-features = false, features = ["rust_backend"] }
-curve25519-dalek = "4.1"
+curve25519-dalek = "5.0"
 fitparser = "0.11.0"
 getrandom = "0.4.3"
 hkdf = "0.12"
