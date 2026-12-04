@@ -7,7 +7,6 @@ version = 2
 ignore = [
     { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5 timing, through opaque-ke and voprf; the OPAQUE suite is Ristretto255 with Argon2, so the flagged code is not on the sign-in path" },
     { id = "RUSTSEC-2026-0543", reason = "chrono is marked unmaintained (informational, no flaw)" },
-    { id = "RUSTSEC-2026-0592", reason = "url 2.5.8, Url::origin() on nested blob URLs; never called on outside input. 2.5.9 can be taken from 2026-12-04" },
     { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek AVX-512 backend only: 4.x needs a nightly compiler and 5.0 needs an explicit cfg or target features; builds use stable with neither" },
 ]
 
