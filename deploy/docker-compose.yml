@@ -125,7 +125,7 @@ services:
   # network, so the tunnel's "http://localhost:8787" reaches the server.
   tunnel:
     profiles: ["tunnel"]
-    image: cloudflare/cloudflared:2026.10.7
+    image: cloudflare/cloudflared:2026.11.2
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     network_mode: "service:waypoint"
